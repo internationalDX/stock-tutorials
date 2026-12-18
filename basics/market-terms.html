@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>交易规则与常见名词</title>
+<meta name="description" content="A 股交易规则与常见行情名词速查：涨跌幅、换手率、成交量、委托类型、T+1 与费用构成。">
+<link rel="stylesheet" href="../assets/module.css">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">🌱 新手入门</span>
+    <div class="nav-links">
+      <a href="#price">价格类</a>
+      <a href="#trade">交易类</a>
+      <a href="#fee">费用构成</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">BASICS · 速查表</div>
+  <h1>交易规则与常见名词</h1>
+  <p>把行情软件里那些缩写和术语翻译成人话。看不懂名词，后面所有分析都无从谈起。</p>
+</header>
+
+<div class="wrap">
+
+  <section class="section" id="price">
+    <h2>价格类名词</h2>
+    <p class="section-sub">一根 K 线包含的四个价格，是所有技术分析的最小单位</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>名词</th><th>含义</th><th>关注点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>开盘价</td><td>每个交易日第一笔成交的价格</td><td>受隔夜信息与集合竞价影响</td></tr>
+          <tr><td>收盘价</td><td>当日最后一笔成交价</td><td>多数指标的计算基准</td></tr>
+          <tr><td>最高 / 最低价</td><td>当日成交区间的上下沿</td><td>反映当日多空争夺的幅度</td></tr>
+          <tr><td>涨跌幅</td><td>相对前一交易日收盘价的变化百分比</td><td>不同板块涨跌停幅度不同</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info">
+      <b>小技巧</b>
+      看盘时先看「收盘价相对前收的位置」，再看「当日振幅」，能快速判断这根 K 线的多空力量。
+    </div>
+  </section>
+
+  <section class="section" id="trade">
+    <h2>交易类名词</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>名词</th><th>含义</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>集合竞价</td><td>开盘与收盘前的一段时间内集中撮合，产生开盘价 / 收盘价</td></tr>
+          <tr><td>连续竞价</td><td>盘中逐笔撮合，价格优先、时间优先</td></tr>
+          <tr><td>限价委托</td><td>指定价格或更好价格成交，未成交则挂单等待</td></tr>
+          <tr><td>市价委托</td><td>以对手方最优价格立即成交，速度快但价格不确定</td></tr>
+          <tr><td>T+1</td><td>当日买入的股票，下一交易日才能卖出</td></tr>
+          <tr><td>换手率</td><td>成交量 / 流通股本，衡量筹码活跃程度</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn">
+      <b>易混淆</b>
+      「成交量」是手数（1 手 = 100 股），「成交额」是金额。讨论放量时要说清楚用的是哪个口径。
+    </div>
+  </section>
+
+  <section class="section" id="fee">
+    <h2>费用构成</h2>
+    <p class="section-sub">交易成本会直接吞掉短线收益，先算清楚再动手</p>
+    <ul>
+      <li><strong>佣金</strong>：券商收取，通常有最低收费门槛，可协商。</li>
+      <li><strong>印花税</strong>：卖出时按成交额单边收取。</li>
+      <li><strong>过户费</strong>：按成交金额收取，比例较低。</li>
+      <li><strong>滑点</strong>：实际成交价与预期价的偏差，流动性差时更明显。</li>
+    </ul>
+    <div class="code">示例计算（数值仅作演示，实际费率以券商与交易所规则为准）
+买入成本 = 成交额 × (佣金率 + 过户费率)
+卖出成本 = 成交额 × (佣金率 + 过户费率 + 印花税率)
+来回总成本 ≈ 成交额 × (两边佣金 + 过户费 + 印花税)</div>
+    <div class="placeholder">
+      <b>待补充</b>：后续会加入「不同持有周期的成本占比对比」与「频繁交易对年化收益的侵蚀估算」。
+    </div>
+  </section>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});</script>
+</body>
+</html>

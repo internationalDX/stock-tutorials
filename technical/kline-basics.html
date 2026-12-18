@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K 线基础：一根 K 线包含什么</title>
+<meta name="description" content="K 线的四个价格、影线与实体的含义，以及单根 K 线与组合形态的解读思路。">
+<link rel="stylesheet" href="../assets/module.css">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">📈 技术面分析</span>
+    <div class="nav-links">
+      <a href="#anatomy">结构</a>
+      <a href="#read">读法</a>
+      <a href="#combo">组合</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">TECHNICAL · K 线</div>
+  <h1>K 线基础</h1>
+  <p>一根 K 线压缩了某个周期内的多空全过程。读懂它，才谈得上读图。</p>
+</header>
+
+<div class="wrap">
+
+  <section class="section" id="anatomy">
+    <h2>一根 K 线的结构</h2>
+    <p class="section-sub">实体表示开收之间的争夺，影线表示过程里的尝试</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>部分</th><th>含义</th><th>解读方向</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>实体</td><td>开盘价与收盘价之间的区间</td><td>实体越长，单边力量越强</td></tr>
+          <tr><td>上影线</td><td>最高价与实体上沿的距离</td><td>越长说明上方抛压越明显</td></tr>
+          <tr><td>下影线</td><td>最低价与实体下沿的距离</td><td>越长说明下方承接越积极</td></tr>
+          <tr><td>颜色</td><td>收盘价高于 / 低于开盘价</td><td>A 股习惯：红涨绿跌</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info">
+      <b>周期决定含义</b>
+      日线的一根 K 线是 1 天，周线是 1 周。同样的形态在不同周期上的可靠性完全不同。
+    </div>
+  </section>
+
+  <section class="section" id="read">
+    <h2>三种典型读法</h2>
+    <h3>长实体</h3>
+    <p>多空一方完全占优，常出现在突破或趋势加速段，但也可能是情绪极值。</p>
+    <h3>长影线</h3>
+    <p>过程中被反向力量打了回来，说明该价位有明显对手盘，可作为短期支撑 / 压力的线索。</p>
+    <h3>小实体 + 长影线</h3>
+    <p>分歧加剧、方向不明，通常意味着变盘窗口临近，此时更应等待确认而非抢跑。</p>
+    <div class="code">判断顺序建议（示意）
+1. 这根 K 线在什么位置（高位 / 低位 / 突破位 / 密集区）
+2. 对应的成交量是否配合
+3. 与前后 K 线是否构成结构（更高的高点 / 更低的低点）
+单看一根 K 线的信息量，往往不足以支撑交易决定。</div>
+  </section>
+
+  <section class="section" id="combo">
+    <h2>组合形态</h2>
+    <p class="section-sub">组合的价值在于给出「确认」，但确认永远滞后于价格</p>
+    <ul>
+      <li><strong>吞没形态</strong>：后一根实体完全覆盖前一根，方向反转的初步信号。</li>
+      <li><strong>十字星</strong>：开收几乎相等，多空平衡，需结合位置与量能判断。</li>
+      <li><strong>连续小实体</strong>：常见于缩量整理，往往是变盘前的蓄势。</li>
+    </ul>
+    <div class="placeholder">
+      <b>待补充</b>：后续会补充带标注的 K 线示意图，以及每个形态的历史有效性统计方法。
+    </div>
+    <div class="callout risk">
+      <b>风险提示</b>
+      形态识别存在主观性，同一张图不同人可能得出不同结论。请务必配合明确的止损规则使用。
+    </div>
+  </section>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});</script>
+</body>
+</html>

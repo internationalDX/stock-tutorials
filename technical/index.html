@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术面分析 · 读懂价格与成交量的语言</title>
+<meta name="module:title" content="技术面分析">
+<meta name="module:icon" content="📈">
+<meta name="module:desc" content="K 线、成交量、均线与常见形态，理解价格行为背后的多空博弈与趋势结构。">
+<meta name="module:tags" content="K线,均线,量价">
+<meta name="module:accent" content="#ffb020">
+<meta name="module:order" content="3">
+<link rel="stylesheet" href="../assets/module.css">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">📈 技术面分析</span>
+    <div class="nav-links">
+      <a href="#s1">定位</a>
+      <a href="#s2">三大要素</a>
+      <a href="#s3">常用工具</a>
+      <a href="#s4">使用纪律</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">LEVEL 03 · TECHNICAL</div>
+  <h1>技术面分析</h1>
+  <p>技术面研究的是「价格怎么走」。它不预测未来，只帮你识别当前处于什么结构，以及在哪里进、在哪里退。</p>
+  <div class="stats">
+    <div class="stat"><b>3</b><span>核心要素</span></div>
+    <div class="stat"><b>4</b><span>常用工具</span></div>
+    <div class="stat"><b>2</b><span>示例页面</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="section" id="s1">
+    <h2>技术面的定位</h2>
+    <p class="section-sub">它是执行工具，不是预测工具</p>
+    <div class="cards">
+      <div class="mini">
+        <h4>能解决</h4>
+        <p>什么时候进场、止损放在哪、仓位如何随趋势调整。</p>
+      </div>
+      <div class="mini">
+        <h4>不能解决</h4>
+        <p>这家公司值多少钱、行业会不会被颠覆。</p>
+      </div>
+    </div>
+    <div class="callout info">
+      <b>常见组合</b>
+      用基本面选池子，用技术面找入场与离场时机，是个人投资者比较容易落地的分工方式。
+    </div>
+  </section>
+
+  <section class="section" id="s2">
+    <h2>三大要素</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>要素</th><th>看什么</th><th>典型判断</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>价格</td><td>K 线形态、高低点结构</td><td>是否形成更高的高点和更高的低点</td></tr>
+          <tr><td>成交量</td><td>放量与缩量的位置</td><td>上涨放量、下跌缩量通常更健康</td></tr>
+          <tr><td>时间</td><td>周期选择与调整持续长度</td><td>日线定方向，分钟线找细节</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="s3">
+    <h2>常用工具</h2>
+    <ul>
+      <li><strong>均线（MA）</strong>：把趋势钝化，便于判断方向与动态支撑位。</li>
+      <li><strong>成交量</strong>：验证价格变化的可信度，量价背离值得警惕。</li>
+      <li><strong>支撑与压力</strong>：前期密集成交区往往形成心理与筹码的双重关卡。</li>
+      <li><strong>形态</strong>：箱体、趋势通道、头肩形态等，本质是对多空力量对比的描述。</li>
+    </ul>
+  </section>
+
+  <section class="section" id="s4">
+    <h2>使用纪律</h2>
+    <ol>
+      <li>指标只用 1～2 个，参数越多越容易过拟合。</li>
+      <li>先定周期再定信号，别在日线看多时用 5 分钟线止损。</li>
+      <li>任何信号都要配套明确的止损位，否则只是一厢情愿。</li>
+      <li>信号需要样本验证：翻历史图，统计信号出现后的分布。</li>
+    </ol>
+    <div class="placeholder">
+      <b>待补充</b>：本页为架构演示用的占位骨架，后续会补充「均线系统实战」「量价关系图谱」等小节与图表。
+    </div>
+    <div class="callout risk">
+      <b>风险提示</b>
+      技术指标全部由历史价格计算得出，历史不会简单重复，任何形态都可能失效。
+    </div>
+  </section>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});</script>
+</body>
+</html>

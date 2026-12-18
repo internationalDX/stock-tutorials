@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STOCKDOCS · 炒股教学文档库</title>
+<meta name="description" content="系统化炒股教学文档：从交易规则、基本面分析到技术面与风险管理，持续更新。">
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>📈</text></svg>">
+</head>
+<body>
+
+<!-- 背景层 -->
+<canvas id="bgfx"></canvas>
+<div class="scanlines"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- 顶部 HUD 状态条 -->
+<div class="hud-bar">
+  <span class="hud-left"><i class="dot"></i> SYSTEM ONLINE</span>
+  <span class="hud-mid">仅供学习 · 不构成投资建议</span>
+  <span class="hud-right" id="hudClock">--:--:--</span>
+</div>
+
+<!-- 主视觉 -->
+<header class="hero">
+  <p class="eyebrow">// STOCK ACADEMY · 炒股教学文档库</p>
+  <h1 class="title" data-text="STOCKDOCS">STOCKDOCS</h1>
+  <p class="subtitle">从交易规则到交易体系 · 把决策依据写成可复用的规则</p>
+
+  <div class="hero-meta">
+    <span>MODULES <b id="moduleCount">00</b></span>
+    <span>STATUS <b class="ok">DEPLOYED</b></span>
+    <span>LAST SYNC <b id="lastSync">--</b></span>
+  </div>
+
+  <div class="scroll-hint">SCROLL ↓</div>
+</header>
+
+<!-- 装饰性跑马灯：展示学习主题，非实时行情 -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>交易规则</span><span class="u">量价关系 <i>↗</i></span><span>K 线形态</span>
+    <span class="d">支撑压力 <i>↘</i></span><span>财报三张表</span><span class="u">ROE <i>↗</i></span>
+    <span>PE / PB 估值</span><span>仓位管理</span><span class="d">止损纪律 <i>↘</i></span>
+    <span>交易心理</span><span class="u">回测验证 <i>↗</i></span><span>复盘笔记</span>
+    <span>交易规则</span><span class="u">量价关系 <i>↗</i></span><span>K 线形态</span>
+    <span class="d">支撑压力 <i>↘</i></span><span>财报三张表</span><span class="u">ROE <i>↗</i></span>
+    <span>PE / PB 估值</span><span>仓位管理</span><span class="d">止损纪律 <i>↘</i></span>
+    <span>交易心理</span><span class="u">回测验证 <i>↗</i></span><span>复盘笔记</span>
+  </div>
+</div>
+
+<main>
+  <section class="section-head">
+    <h2>教学模块</h2>
+    <p>选择一个模块，按顺序往下学</p>
+  </section>
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+  <section class="section-head">
+    <h2>规划中</h2>
+    <p>后续陆续上线，目录建好后会自动出现在上方</p>
+  </section>
+  <section class="grid" id="planned"></section>
+
+  <section class="notice">
+    <div class="notice-inner">
+      <h3>⚠ 风险提示</h3>
+      <p>本站所有内容均为个人学习整理的交易知识，只讲方法与原理，不构成任何投资建议，也不推荐具体标的。</p>
+      <p>市场有风险，任何策略都存在亏损可能；实盘前请先用小资金或模拟盘验证，并自行承担决策结果。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© <span id="year"></span> STOCKDOCS</span>
+  <span>POWERED BY GITHUB PAGES</span>
+</footer>
+
+<script src="./assets/catalog.js"></script>
+<script src="./assets/main.js"></script>
+</body>
+</html>

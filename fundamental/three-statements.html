@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三张报表怎么读</title>
+<meta name="description" content="利润表、资产负债表、现金流量表的阅读顺序与相互勾稽关系，附常见陷阱清单。">
+<link rel="stylesheet" href="../assets/module.css">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">📊 基本面分析</span>
+    <div class="nav-links">
+      <a href="#order">阅读顺序</a>
+      <a href="#check">勾稽关系</a>
+      <a href="#trap">常见陷阱</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">FUNDAMENTAL · 财报</div>
+  <h1>三张报表怎么读</h1>
+  <p>三张表不是三份独立文件，而是同一家公司经营活动的三个侧面。读的关键是让它们互相印证。</p>
+</header>
+
+<div class="wrap">
+
+  <section class="section" id="order">
+    <h2>阅读顺序</h2>
+    <p class="section-sub">建议：先看现金流，再看资产，最后看利润</p>
+    <ol>
+      <li><strong>现金流量表</strong>：先确认公司赚的是不是真钱，经营现金流是否长期为正。</li>
+      <li><strong>资产负债表</strong>：再看家底与负债，判断会不会因为资金链断裂而出局。</li>
+      <li><strong>利润表</strong>：最后看增长的来源，是提价、放量，还是靠费用压缩。</li>
+    </ol>
+    <div class="callout info">
+      <b>为什么先看现金流</b>
+      利润可以通过会计政策调节，现金流入相对更难伪装。利润与现金流长期背离，是最值得警惕的信号之一。
+    </div>
+  </section>
+
+  <section class="section" id="check">
+    <h2>三张表的勾稽关系</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>关系</th><th>含义</th><th>异常信号</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>收入 ↔ 应收账款</td><td>卖出去的钱收回来了吗</td><td>收入增长但应收暴增</td></tr>
+          <tr><td>净利润 ↔ 经营现金流</td><td>利润是否落袋为安</td><td>连续多年现金流远低于净利润</td></tr>
+          <tr><td>资本开支 ↔ 折旧</td><td>是维持还是扩张</td><td>长期资本开支远低于折旧</td></tr>
+          <tr><td>有息负债 ↔ 货币资金</td><td>借钱的同时是否存着大量现金</td><td>高息借款与高额存款并存</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="code">快速自查（示意）
+1. 净利润连续 3 年增长，但经营现金流为负 → 去看应收账款与存货
+2. 货币资金很高，同时有息负债很高 → 去查资金是否受限
+3. 毛利率显著高于同行且无解释 → 去核对收入确认政策</div>
+  </section>
+
+  <section class="section" id="trap">
+    <h2>常见陷阱</h2>
+    <ul>
+      <li><strong>一次性收益</strong>：靠卖资产、政府补助撑起的利润不可持续。</li>
+      <li><strong>会计估计变更</strong>：折旧年限、坏账计提比例的调整会直接影响利润。</li>
+      <li><strong>并表与口径</strong>：增长率要用可比口径，注意并购带来的收入虚增。</li>
+    </ul>
+    <div class="placeholder">
+      <b>待补充</b>：后续会加入真实案例拆解（脱敏处理），以及一份可复用的财报自查清单。
+    </div>
+    <div class="callout risk">
+      <b>声明</b>
+      本页所有示例均为教学用途，不指向任何具体上市公司，也不构成投资建议。
+    </div>
+  </section>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});</script>
+</body>
+</html>
