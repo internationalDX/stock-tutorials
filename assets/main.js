@@ -45,9 +45,11 @@ function renderModules(modules) {
   if (!grid) return;
   const list = modules && modules.length ? modules : FALLBACK_MODULES;
   grid.innerHTML = list.map(m => `
-    <a class="card" href="${escapeHtml(m.path)}" style="--accent:${escapeHtml(m.accent || "var(--cyan)")}">
-      <span class="card-arrow">→</span>
-      <div class="card-icon">${escapeHtml(m.icon)}</div>
+    <a class="card" href="${escapeHtml(m.path)}" style="--accent:${escapeHtml(m.accent || "var(--brand)")}">
+      <div class="card-top">
+        <span class="card-icon">${escapeHtml(m.icon)}</span>
+        <span class="card-arrow">→</span>
+      </div>
       <h3>${escapeHtml(m.title)}</h3>
       <p>${escapeHtml(m.desc)}</p>
       <div class="card-tags">${(m.tags || []).map(t => `<span>${escapeHtml(t)}</span>`).join("")}</div>
@@ -73,15 +75,17 @@ function renderPlanned(modules) {
   );
   el.innerHTML = list.map(p => `
     <div class="card soon">
-      <div class="card-icon">${escapeHtml(p.icon)}</div>
+      <div class="card-top">
+        <span class="card-icon">${escapeHtml(p.icon)}</span>
+      </div>
       <h3>${escapeHtml(p.title)}</h3>
       <p>${escapeHtml(p.desc)}</p>
-      <div class="card-tags"><span>COMING SOON</span></div>
+      <div class="card-tags"><span>待上线</span></div>
     </div>
   `).join("");
 }
 
-/* ========== HUD 时钟 ========== */
+/* ========== 顶部状态条时钟 ========== */
 function startClock() {
   const el = document.getElementById("hudClock");
   if (!el) return;
@@ -103,65 +107,6 @@ function fillMeta() {
   if (year) year.textContent = new Date().getFullYear();
 }
 
-/* ========== 鼠标光晕 ========== */
-function initCursorGlow() {
-  const glow = document.getElementById("cursorGlow");
-  if (!glow) return;
-  window.addEventListener("mousemove", e => {
-    glow.style.left = e.clientX + "px";
-    glow.style.top = e.clientY + "px";
-  });
-  window.addEventListener("mouseleave", () => { glow.style.opacity = "0"; });
-  window.addEventListener("mouseenter", () => { glow.style.opacity = "1"; });
-}
-
-/* ========== Canvas 背景：漂浮光点 ========== */
-function initBackdrop() {
-  const canvas = document.getElementById("bgfx");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  let w, h, dots = [];
-
-  const resize = () => {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-    const count = Math.min(120, Math.floor((w * h) / 16000));
-    dots = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 1.5 + 0.3,
-      vx: (Math.random() - 0.5) * 0.16,
-      vy: (Math.random() - 0.5) * 0.16,
-      a: Math.random() * 0.5 + 0.15
-    }));
-  };
-
-  const draw = () => {
-    ctx.clearRect(0, 0, w, h);
-    for (const p of dots) {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0) p.x = w;
-      if (p.x > w) p.x = 0;
-      if (p.y < 0) p.y = h;
-      if (p.y > h) p.y = 0;
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(34,211,238,${p.a})`;
-      ctx.shadowBlur = 8;
-      ctx.shadowColor = "rgba(34,211,238,.5)";
-      ctx.fill();
-    }
-    ctx.shadowBlur = 0;
-    requestAnimationFrame(draw);
-  };
-
-  window.addEventListener("resize", resize);
-  resize();
-  draw();
-}
-
 /* ========== 自动收录：从仓库目录生成模块列表 ========== */
 function discoverModules() {
   if (!window.STOCKDOCS) return;
@@ -181,7 +126,5 @@ document.addEventListener("DOMContentLoaded", () => {
   renderPlanned([]);
   startClock();
   fillMeta();
-  initCursorGlow();
-  initBackdrop();
   discoverModules();
 });
