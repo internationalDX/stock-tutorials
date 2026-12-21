@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>缠论 · 用几何语言拆解走势</title>
+<meta name="module:title" content="缠论">
+<meta name="module:icon" content="🌀">
+<meta name="module:desc" content="把缠中说禅的走势分解逻辑做成可交互的图解：分型、笔、线段，逐根 K 线看清楚。">
+<meta name="module:tags" content="分型,笔,线段,级别,买卖点">
+<meta name="module:accent" content="#5ad1c4">
+<meta name="module:order" content="4">
+<link rel="stylesheet" href="../assets/module.css">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">🌀 缠论</span>
+    <div class="nav-links">
+      <a href="#s1">这是什么</a>
+      <a href="#s2">核心概念</a>
+      <a href="#s3">学习路径</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">LEVEL 04 · CHAN LUN</div>
+  <h1>缠论</h1>
+  <p>把"走势"拆成一套几何语言：分型 → 笔 → 线段 → 走势中枢。不预测涨跌，只描述"当前走势走到哪了"。本模块把第一课的分型做成了可交互图解，逐根 K 线看清楚顶与底是怎么被确认的。</p>
+  <div class="stats">
+    <div class="stat"><b>3</b><span>根 K 线定一个分型</span></div>
+    <div class="stat"><b>2</b><span>基本形态</span></div>
+    <div class="stat"><b>1</b><span>交互演示页</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="section" id="s1">
+    <h2>这是什么</h2>
+    <p class="section-sub">缠中说禅（李彪）提出的一套走势分析体系，自称"市场哲学的数学原理"</p>
+    <p>它的特点是<strong>精细化、数学化</strong>：所有结论都要从最基础的 K 线关系一步步推导出来，不靠"感觉"。其中贯穿始终的第一原则是——<strong>一切结论都必须放在某个"级别"里说</strong>，离开级别谈涨跌没有意义。</p>
+
+    <div class="callout info">
+      <b>为什么先学级别</b>
+      同一批 K 线，在年线上可能是"一直上涨"，在月线上却是"下跌"，在日线上"盘整"。所以讲走势时，一定要先讲清楚你在哪个周期级别里看。
+    </div>
+  </section>
+
+  <section class="section" id="s2">
+    <h2>核心概念速览</h2>
+    <p class="section-sub">后续课程会逐个展开，先建立全局地图</p>
+    <div class="cards">
+      <div class="mini">
+        <h4>分型</h4>
+        <p>相邻三根 K 线的最高点/最低点关系，是缠论最底层的积木。本模块第一页详解。</p>
+      </div>
+      <div class="mini">
+        <h4>包含关系</h4>
+        <p>两根 K 线一根完全包住另一根，要先按规则合并，否则分型会算错。</p>
+      </div>
+      <div class="mini">
+        <h4>笔</h4>
+        <p>相邻的顶分型与底分型之间的连线，是走势的最小摆动单元。</p>
+      </div>
+      <div class="mini">
+        <h4>线段</h4>
+        <p>至少三笔构成，是更高级别的走势片段，也是中枢的基本构件。</p>
+      </div>
+      <div class="mini">
+        <h4>走势中枢</h4>
+        <p>重叠区间构成的"筹码密集带"，是判断走势类型（趋势 / 盘整）的核心。</p>
+      </div>
+      <div class="mini">
+        <h4>一/二/三买卖点</h4>
+        <p>由中枢的突破与回抽位置定义的三类入场点，必须放在对应级别里使用。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="s3">
+    <h2>学习路径</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>顺序</th><th>内容</th><th>你要掌握的判定标准</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>①</td><td>分型（本课）</td><td>能在连续 K 线里认出顶分型与底分型</td></tr>
+          <tr><td>②</td><td>辨别真假顶底分型</td><td>第三根 K 线是否跌破/升破关键位置</td></tr>
+          <tr><td>③</td><td>包含关系处理</td><td>按上涨/下跌方向合并被包住的 K 线</td></tr>
+          <tr><td>④</td><td>画笔、画线段</td><td>按顶底分型交替规则连线</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <b>仓位习惯（出自原课件的个人理解）</b>
+      原文按操作级别给了仓位上限参考：1 分钟级别 ≤ 20%，5 分钟级别 ≤ 50%，30 分钟级别约 80%。级别越小越容易被 T+1 关在里面，这只是参考，不是建议。
+    </div>
+
+    <div class="callout risk">
+      <b>声明</b>
+      本页为教学整理，结构参考《缠论秘籍》公开课件的知识框架；所有图形为模拟数据，不指向任何真实标的，也不构成投资建议。
+    </div>
+  </section>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});</script>
+</body>
+</html>
