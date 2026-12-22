@@ -27,7 +27,9 @@
     ".sd-page-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--cyan,#22d3ee);opacity:.55;transition:.25s}" +
     ".sd-page-card:hover .sd-page-arrow{opacity:1;transform:translate(2px,-50%)}" +
     ".sd-page-badge{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:10px;" +
-    "font-weight:700;color:var(--cyan,#22d3ee);border:1px solid rgba(34,211,238,.35);vertical-align:1px}";
+    "font-weight:700;color:var(--cyan,#22d3ee);border:1px solid rgba(34,211,238,.35);vertical-align:1px}" +
+    ".sd-page-label{display:inline-block;margin-right:7px;padding:1px 6px;border-radius:6px;font-size:10px;" +
+    "font-weight:600;color:#93a8bd;border:1px solid rgba(148,163,184,.3);background:rgba(148,163,184,.08);vertical-align:1px}";
 
   function escapeHtml(s) {
     return global.STOCKDOCS.escapeHtml(s);
@@ -81,8 +83,11 @@
     const prefix = moduleRootPrefix(data.dir);
     const cards = data.pages.map(function (page) {
       const current = isCurrentPage(data.dir, page.file, page.isIndex);
+      const label = page.label
+        ? '<span class="sd-page-label">' + escapeHtml(page.label) + '</span>'
+        : '';
       return '<a class="sd-page-card" href="' + escapeHtml(prefix + page.file) + '">' +
-        '<span class="sd-page-name">' + escapeHtml(page.title) +
+        '<span class="sd-page-name">' + label + escapeHtml(page.title) +
         (current ? '<span class="sd-page-badge">当前</span>' : '') + '</span>' +
         '<span class="sd-page-file">' + escapeHtml(page.file) + '</span>' +
         '<span class="sd-page-arrow">→</span></a>';

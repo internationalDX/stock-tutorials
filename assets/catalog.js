@@ -218,6 +218,23 @@
     return text.split(/\s*[·|｜—]\s*/)[0].trim();
   }
 
+  /* 把「课次 · 篇名」这类标题拆成「标签 + 篇名」，避免整条标题只剩课次 */
+  function splitTitle(raw) {
+    const text = String(raw || "").replace(/\s+/g, " ").trim();
+    if (!text) return { label: "", title: "" };
+    let label = "";
+    let rest = text;
+    const lead = text.match(/^([^·|｜—]{1,20})\s*[·|｜—]\s*(.+)$/);
+    if (lead) { label = lead[1].trim(); rest = lead[2].trim(); }
+    const num = rest.match(/^((?:之[一二三四五六七八九十]{1,3}|技·\d{1,2})\s*[：:]\s*)([\s\S]+)$/);
+    if (num) {
+      const tag = num[1].replace(/\s*[：:]\s*$/, "").trim();
+      label = label ? label + " · " + tag : tag;
+      rest = num[2].trim();
+    }
+    return { label: label, title: rest };
+  }
+
   function parseTags(raw) {
     return String(raw || "").split(/[,，、|]/)
       .map(function (s) { return s.trim(); })
@@ -345,10 +362,15 @@
         home: siteBase(repo),
         pages: mod.files.map(function (file, i) {
           const meta = metas[i];
+          const parsed = splitTitle(meta && meta.title);
+          const isIndex = file.toLowerCase() === "index.html";
+          let label = parsed.label;
+          if (isIndex && !meta) label = "";
           return {
             file: file,
-            isIndex: file.toLowerCase() === "index.html",
-            title: (meta && (meta.moduleTitle || cleanTitle(meta.title))) || prettyFile(file)
+            isIndex: isIndex,
+            label: (meta && meta.moduleTitle) ? "" : label,
+            title: (meta && meta.moduleTitle) || parsed.title || prettyFile(file)
           };
         })
       };
