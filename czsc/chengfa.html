@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第零课 · 之十：甄别失效的数学原则</title>
+<meta name="description" content="《教你炒股票9》导读：任何介入程序都会失效，单个程序很难低于 10%；三个相互独立的程序相乘，可把组合失效率压到个位数。">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+/* ===== 本页专属：演示与课程导航 ===== */
+.demo{
+  margin:22px 0 10px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:linear-gradient(160deg,rgba(10,20,24,.85),rgba(5,7,14,.85));
+  padding:18px;
+}
+.demo-stage{
+  position:relative;
+  border-radius:10px;
+  background:rgba(2,6,12,.7);
+  border:1px solid rgba(90,209,196,.15);
+  overflow:hidden;
+}
+.demo-stage svg{display:block;width:100%;height:auto}
+.demo-controls{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.slider-row{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.slider-row span:first-child{width:120px;flex:0 0 auto;color:#c7d4e6}
+.slider-row input[type=range]{flex:1;accent-color:#5ad1c4;height:16px}
+.slider-row b{width:56px;text-align:right;color:var(--cyan)}
+.demo-readout{
+  margin-top:12px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.9;
+  color:var(--muted);
+}
+.demo-readout b{color:var(--text)}
+.lesson-nav{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  margin:10px 0 0;padding:16px 0 0;border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:12px;
+}
+.lesson-nav a{color:var(--cyan);text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.4)}
+.lesson-nav a:hover{border-bottom-style:solid}
+.lesson-nav span{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">🌀 缠论 · 第零课</span>
+    <div class="nav-links">
+      <a href="#fail">为什么会失效</a>
+      <a href="#exit">先学会退出</a>
+      <a href="#math">乘法原则</a>
+      <a href="#indep">三个独立程序</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 第零课 · 之十</div>
+  <h1>甄别失效的数学原则</h1>
+  <p>《教你炒股票》第 9 篇。承接上一篇的"只做能搞的"，这一篇回答：<strong>能搞的突然不搞了怎么办</strong>，以及为什么要把几个互相独立的程序乘起来用。</p>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 位置与转写 ============ -->
+  <section class="section" id="why">
+    <h2>本篇解决什么问题</h2>
+    <p class="section-sub">108 课第 9 篇：从"分类"走到"组合筛选"</p>
+
+    <p>上一篇定下了"只做能搞的"，但仍有一个绕不开的漏洞：条件成立之后，行情可能很快就走坏，介入变成套牢。原文用两性比喻把这件事写成"甄别早泄男"，本页沿用上一篇的转写方式：</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>原文的比喻</th><th>本页的中性说法</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>早泄 / 早泄率</td><td>失效 / 失效率（介入后很快走坏）</td></tr>
+          <tr><td>不应期</td><td>调整期</td></tr>
+          <tr><td>高潮迭起</td><td>主升表现</td></tr>
+          <tr><td>介入程序</td><td>介入程序（原文原词，本页保留）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 为什么会失效 ============ -->
+  <section class="section" id="fail">
+    <h2>为什么"失效"特别难识别</h2>
+    <p class="section-sub">"确定能搞的突然就变成不能搞了"</p>
+
+    <p>原文的判断是：任何操作程序都必然面对失效问题，没有任何程序能保证所选标的百分之百走好。难的地方在于——长期没表现的标的，不介入也能看出来；<b>而"介入后很快失效"必须真的下手才知道</b>，而且这次行不代表下次行。</p>
+
+    <p>所以原文说，许多"高手"宣称出现某种情况股票就会涨，但任何一种情况都有很高比例会立刻失效，确定能搞的突然变成不能搞，介入直接变成套牢。</p>
+
+    <div class="callout info">
+      <b>原文摘录（按原意转写）</b>
+      "早泄"出现的根本原因在于介入程序出现破缺，出现程序所不能概括的异常情况，这对所有程序都是必然存在的。
+    </div>
+  </section>
+
+  <!-- ============ 先学会退出 ============ -->
+  <section class="section" id="exit">
+    <h2>第一反应不是加码，是退出</h2>
+    <p class="section-sub">"一旦出现失效现象，必须马上退出"</p>
+
+    <p>原文把严格资金管理放在第一位：一旦出现失效现象就立刻退出；即使随后又走强，也必须这样做。理由很实在——失效之后通常需要一段较长的调整期，等它再走好，时间成本已经付出；而可以参与的机会并不止一个。</p>
+
+    <p>它还补了一句：如果有严格的分批介入与退出程序，这件事会简单得多；资金管理涉及面很广，留待后文。</p>
+
+    <div class="callout warn">
+      <b>这一条是全篇最可执行的部分</b>
+      分类标准决定"做不做"，退出规则决定"亏多少"。原文在这里没有给参数，只给了方向：立即执行、不问原因。
+    </div>
+  </section>
+
+  <!-- ============ 乘法原则 ============ -->
+  <section class="section" id="math">
+    <h2>乘法原则：三个普通程序叠起来</h2>
+    <p class="section-sub">单程序很难低于 10%；三个 30%–40% 的程序相乘只剩 3.6%</p>
+
+    <p>原文先给出一个不太乐观的结论：孤立的程序很难把失效率压得很低。它拿抛硬币举例——正面买、背面不买也算一个程序，失效率至少 50%；并说如果某个程序的失效率能低于 10%，那就是超一流水平，基本不存在。</p>
+
+    <p>但数学上有个办法：如果几个程序<b>互相独立</b>，把它们同时作为条件，组合失效率就是各自失效率相乘。原文的例子是 30%、40%、30% 三个很普通的程序，组合后是 30%×40%×30% = <b>3.6%</b>——干 100 次，失效不到 4 次。</p>
+
+    <div class="demo">
+      <div class="demo-stage">
+        <svg viewBox="0 0 720 210" role="img" aria-label="三个独立程序串联，失效率相乘">
+          <g fill="none" stroke="rgba(90,209,196,.28)">
+            <rect x="50"  y="55" width="160" height="80" rx="10"/>
+            <rect x="280" y="55" width="160" height="80" rx="10"/>
+            <rect x="510" y="55" width="160" height="80" rx="10"/>
+          </g>
+          <g font-family="monospace" text-anchor="middle">
+            <g fill="#94a3b8" font-size="11.5">
+              <text x="130" y="80">程序 A · 技术面</text>
+              <text x="360" y="80">程序 B · 比价/资金</text>
+              <text x="590" y="80">程序 C · 广义基本面</text>
+            </g>
+            <g fill="#5ad1c4" font-size="15" font-weight="bold">
+              <text x="130" y="112" id="pA">30%</text>
+              <text x="360" y="112" id="pB">40%</text>
+              <text x="590" y="112" id="pC">30%</text>
+            </g>
+          </g>
+          <g stroke="#5ad1c4" stroke-width="1" stroke-opacity=".45" fill="#5ad1c4">
+            <line x1="215" y1="95" x2="272" y2="95"/><polygon points="272,95 264,90 264,100"/>
+            <line x1="445" y1="95" x2="502" y2="95"/><polygon points="502,95 494,90 494,100"/>
+          </g>
+          <text x="360" y="172" fill="#5ad1c4" font-size="13" font-family="monospace" text-anchor="middle" id="pTotal">组合失效率 3.6%</text>
+          <text x="360" y="194" fill="#5b6b85" font-size="11" font-family="monospace" text-anchor="middle" id="pPer">100 次介入，约 4 次失效</text>
+        </svg>
+      </div>
+      <div class="demo-controls">
+        <div class="slider-row">
+          <span>程序 A 失效率</span>
+          <input id="sA" type="range" min="5" max="60" step="5" value="30">
+          <b id="vA">30%</b>
+        </div>
+        <div class="slider-row">
+          <span>程序 B 失效率</span>
+          <input id="sB" type="range" min="5" max="60" step="5" value="40">
+          <b id="vB">40%</b>
+        </div>
+        <div class="slider-row">
+          <span>程序 C 失效率</span>
+          <input id="sC" type="range" min="5" max="60" step="5" value="30">
+          <b id="vC">30%</b>
+        </div>
+      </div>
+      <div class="demo-readout" id="mathReadout">
+        拖三个滑块看组合结果：单个程序 30%–40% 都很普通，<b>相乘之后能压到个位数</b>——前提是三者真的互相独立。
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <b>数学是真的，独立性是前提</b>
+      3.6% 只在三个条件互相独立时成立。如果三个程序其实在测同一件事，相乘就是自欺欺人。
+    </div>
+  </section>
+
+  <!-- ============ 三个独立程序 ============ -->
+  <section class="section" id="indep">
+    <h2>三个独立程序怎么找</h2>
+    <p class="section-sub">原文给了三个方向，并强调它们必须互不相关</p>
+
+    <ol>
+      <li><b>技术面</b>：各种技术指标都来自价与量，彼此并不独立——所以只选一个即可。原文说，水平高一点的人，一张带均线和成交量的 K 线图比任何技术指标都有意义。</li>
+      <li><b>比价与资金系统</b>：任何个股都不独立，处在市场的比价关系里；与市场资金流向相关的系统，都不能与它独立。</li>
+      <li><b>广义基本面</b>：不是单指公司盈利，而是"市场参与者与人性"层面——比如发行方不愿让自家股票长期破发、认沽权证基本不会兑现之类。这类判断需要对参与者心理有更多理解。</li>
+    </ol>
+
+    <p>原文警告：三个程序必须互相独立；把不独立的程序叠加毫无意义——就像有人告诉你鼻子大不会怎样、耳朵大不会怎样、胡子多不会怎样，按这三条挑人毫无用处。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>常见错误组合</th><th>为什么无效</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>MACD + KDJ + RSI</td><td>同源（都来自价量），不独立，相乘没有意义</td></tr>
+          <tr><td>成交量放大 + 资金流入指标</td><td>本质是同一件事的两面</td></tr>
+          <tr><td>热点板块 + 板块内个股强度</td><td>后者是前者的子集，仍不独立</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 文末回复 ============ -->
+  <section class="section" id="reply">
+    <h2>文末回复：比价不是"追热点"</h2>
+    <p class="section-sub">"是你在使消息，而不要被消息使"</p>
+
+    <p>读者问"市场比价系统"是不是指当下热点，比如先炒银行大盘股、再炒二线蓝筹。原文明确否定：不是。比价关系是市场的整体结构，要把握它必须对总体结构有理解，比价关系的变动是最重要的部分。</p>
+
+    <p>关于"散户消息面差"，原文的回答是：很多消息根本不是什么秘密，关键要用心；不是瞎听消息，而是分析消息——要用消息，不要被消息用。</p>
+  </section>
+
+  <!-- ============ 接第一课 ============ -->
+  <section class="section" id="bridge">
+    <h2>为什么最后还是要回到 K 线</h2>
+    <p class="section-sub">三个程序里最可复用的那个，是结构判定</p>
+
+    <p>原文列出的三个独立程序里，技术面那一条实际上被它自己说成"一张带均线和成交量的 K 线图就够了"。要从这张图里读出可判定、可复现的信息，就得先把高低点关系定义清楚——这正是第一课的内容：分型、包含处理、顶底成立与失效的量化门槛。</p>
+
+    <div class="callout info">
+      <b>下一篇</b>
+      <a href="./chongkan.html">第零课 · 之十一：为何时隔四年重看股票</a>——观念层的最后一篇；之后进入 <a href="./fenxing.html">第一课 · 分型</a>。
+    </div>
+  </section>
+
+  <div class="callout risk">
+    <b>风险提示</b>
+    本页为导读与中性化改写，原文以两性比喻表达，本页不引用露骨原文。乘法原则是概率计算，不保证任何单次结果；内容不构成投资建议。市场有风险，决策请自行承担。
+  </div>
+  <div class="lesson-nav">
+    <a href="./nenggao.html">← 之九：只做「能搞的」</a>
+    <a href="./preface.html">开篇索引 · 10/11</a>
+    <a href="./chongkan.html">之十一：时隔四年重看股票 →</a>
+  </div>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>
+document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});
+
+/* ============ 乘法原则计算器 ============ */
+(function(){
+  var sA = document.getElementById("sA"), sB = document.getElementById("sB"), sC = document.getElementById("sC");
+  if (!sA) return;
+  var vA = document.getElementById("vA"), vB = document.getElementById("vB"), vC = document.getElementById("vC");
+  var pA = document.getElementById("pA"), pB = document.getElementById("pB"), pC = document.getElementById("pC");
+  var pTotal = document.getElementById("pTotal");
+  var pPer = document.getElementById("pPer");
+  var readout = document.getElementById("mathReadout");
+
+  function calc(){
+    var a = Number(sA.value) / 100, b = Number(sB.value) / 100, c = Number(sC.value) / 100;
+    var t = a * b * c;
+    vA.textContent = sA.value + "%";
+    vB.textContent = sB.value + "%";
+    vC.textContent = sC.value + "%";
+    pA.textContent = sA.value + "%";
+    pB.textContent = sB.value + "%";
+    pC.textContent = sC.value + "%";
+    pTotal.textContent = "组合失效率 " + (t * 100).toFixed(1) + "%";
+    pPer.textContent = "100 次介入，约 " + Math.max(1, Math.round(t * 100)) + " 次失效";
+    readout.innerHTML = "三个条件同时成立才介入：单个失效率 " + sA.value + "% / " + sB.value + "% / " + sC.value +
+      "%，组合后 <b>" + (t * 100).toFixed(1) + "%</b>。相乘能生效，全靠三者互相独立。";
+  }
+
+  [sA, sB, sC].forEach(function(el){ el.addEventListener("input", calc); });
+  calc();
+})();
+</script>
+</body>
+</html>

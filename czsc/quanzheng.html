@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第零课 · 之七：如何在五粮液、包钢权证上提款</title>
+<meta name="description" content="《教你炒股票6》导读：认购+认沽并存时，两个行权价之差就是认购权证的安全底线，以及「30% 风险赌 300% 利润」的思路。">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+/* ===== 本页专属：示意图与课程导航 ===== */
+.demo{
+  margin:22px 0 10px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:linear-gradient(160deg,rgba(10,20,24,.85),rgba(5,7,14,.85));
+  padding:18px;
+}
+.demo-stage{
+  position:relative;
+  border-radius:10px;
+  background:rgba(2,6,12,.7);
+  border:1px solid rgba(90,209,196,.15);
+  overflow:hidden;
+}
+.demo-stage svg{display:block;width:100%;height:auto}
+.demo-readout{
+  margin-top:12px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.9;
+  color:var(--muted);
+}
+.demo-readout b{color:var(--text)}
+.lesson-nav{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  margin:10px 0 0;padding:16px 0 0;border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:12px;
+}
+.lesson-nav a{color:var(--cyan);text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.4)}
+.lesson-nav a:hover{border-bottom-style:solid}
+.lesson-nav span{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">🌀 缠论 · 第零课</span>
+    <div class="nav-links">
+      <a href="#machine">提款机</a>
+      <a href="#logic">安全底线</a>
+      <a href="#case">两个案例</a>
+      <a href="#limit">局限</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 第零课 · 之七</div>
+  <h1>如何在五粮液、包钢权证上提款</h1>
+  <p>《教你炒股票》第 6 篇，是这组文章里第一篇给出<strong>可计算标准</strong>的：认购与认沽并存时，两个行权价之差就是认购权证的安全底线。</p>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 位置 ============ -->
+  <section class="section" id="why">
+    <h2>从"拆观念"到"找机会"</h2>
+    <p class="section-sub">108 课第 6 篇：第一次出现能算出来的数字</p>
+
+    <p>前五篇都在纠正姿态，这一篇开始动手：先设一个前提（安全），再用条款算出一个底线价格，然后等价格接近底线。</p>
+
+    <p>需要说明的是，这是 2006 年的备兑权证案例。A 股现在已基本没有当年那种"认购 + 认沽"可交易组合，所以这一课的价值在<strong>"先算安全底线，再谈收益"的思路</strong>，不是照搬品种。</p>
+  </section>
+
+  <!-- ============ 提款机 ============ -->
+  <section class="section" id="machine">
+    <h2>市场是提款机，但要等时机</h2>
+    <p class="section-sub">"时机到了就去提款，时机不到就让它搁在那"</p>
+
+    <p>原文的比喻延续了第零课第一篇：先把市场看成提款机——但提款有个前提，<strong>得像去银行提款一样安全</strong>。原话说得很直白：不是什么机会都要搞，连"G 点"也要先确认是安全、干净的。</p>
+
+    <div class="callout info">
+      <b>原文摘录</b>
+      对于本ID来说，这股票市场就如同提款机，时机到了，就去提款，时机不到，就让他搁在那。
+    </div>
+
+    <p>原文还强调"不是瞎搞，要清清楚楚地搞"：能说清为什么安全、安全线在哪，才叫清楚。</p>
+  </section>
+
+  <!-- ============ 安全底线 ============ -->
+  <section class="section" id="logic">
+    <h2>认购 + 认沽 → 算出一条安全底线</h2>
+    <p class="section-sub">核心逻辑：企业不愿让认沽兑现</p>
+
+    <p>原文的推理链很短，但很硬：</p>
+    <ol>
+      <li>有些公司同时发行<b>认购权证</b>（行权价 X，可按 X 买入正股）和<b>认沽权证</b>（行权价 Y，可按 Y 卖出正股）。</li>
+      <li>认沽一旦兑现，公司要掏真金白银按 Y 接走股票；不兑现，认沽就是一张空头支票。</li>
+      <li>所以除非行情特别差，公司不会让认沽兑现——它会把股价维持在 Y 之上。</li>
+      <li>于是对认购权证来说，<b>Y − X</b> 就是一条几乎不会跌破的底线：股价在 Y 之上时，认购权证至少值 Y − X。</li>
+    </ol>
+
+    <div class="demo">
+      <div class="demo-stage">
+        <svg viewBox="0 0 720 260" role="img" aria-label="认购与认沽行权价之差构成认购权证的安全底线">
+          <!-- 左：正股价格轴 -->
+          <line x1="200" y1="40" x2="200" y2="220" stroke="rgba(199,212,230,.35)" stroke-width="1"/>
+          <line x1="180" y1="80"  x2="240" y2="80"  stroke="#ff6b7a" stroke-width="1.5"/>
+          <line x1="180" y1="160" x2="240" y2="160" stroke="#5ad1c4" stroke-width="1.5"/>
+          <text x="250" y="76"  fill="#ff6b7a" font-size="11.5" font-family="monospace">认沽行权价 Y</text>
+          <text x="250" y="156" fill="#5ad1c4" font-size="11.5" font-family="monospace">认购行权价 X</text>
+          <line x1="210" y1="80" x2="210" y2="160" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="218" y="124" fill="#94a3b8" font-size="11" font-family="monospace">Y − X</text>
+          <text x="200" y="244" fill="#5b6b85" font-size="11" font-family="monospace" text-anchor="middle">正股价格</text>
+
+          <!-- 右：认购权证价格轴 -->
+          <line x1="520" y1="40" x2="520" y2="220" stroke="rgba(199,212,230,.35)" stroke-width="1"/>
+          <line x1="500" y1="160" x2="560" y2="160" stroke="#5ad1c4" stroke-width="1.5"/>
+          <rect x="500" y="160" width="60" height="60" fill="rgba(46,230,168,.10)"/>
+          <text x="500" y="146" fill="#5ad1c4" font-size="11.5" font-family="monospace">安全底线（权证价）</text>
+          <text x="500" y="196" fill="#94a3b8" font-size="11" font-family="monospace">跌破才谈得上风险</text>
+          <text x="520" y="244" fill="#5b6b85" font-size="11" font-family="monospace" text-anchor="middle">认购权证价格</text>
+
+          <!-- 中间箭头 -->
+          <g stroke="#5ad1c4" stroke-width="1" stroke-opacity=".5" fill="#5ad1c4">
+            <line x1="330" y1="120" x2="470" y2="120"/>
+            <polygon points="470,120 462,115 462,125"/>
+          </g>
+          <text x="400" y="110" fill="#5ad1c4" font-size="11" font-family="monospace" text-anchor="middle">价差折算</text>
+        </svg>
+      </div>
+      <div class="demo-readout">
+        左边是正股的两个行权价，右边是认购权证的价格轴：<b>Y − X 折算过去，就是权证几乎不会跌破的底线</b>。价格贴到底线附近时，风险被压到很小，而上方空间不封顶——这就是原文说的"像去银行提款一样安全"。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 两个案例 ============ -->
+  <section class="section" id="case">
+    <h2>两个案例：五粮液与包钢</h2>
+    <p class="section-sub">2006 年 4 月的布局</p>
+
+    <p>原文说，2006 年 4 月他选择五粮液、包钢的认购权证，理由就是上面那条：两家都是既有认购又有认沽，认沽行权价与认购行权价之间的差价，构成认购权证最安全的底线——五粮液 <b>1.02 元</b>、包钢 <b>0.43 元</b>；他分别"在 1 元多和 4 毛多"买入。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>标的</th><th>原文给出的安全底线</th><th>原文的买入位置</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>五粮液认购权证（YGC1）</td><td>1.02 元</td><td>1 元多</td></tr>
+          <tr><td>包钢认购权证（JTB1）</td><td>0.43 元</td><td>4 毛多</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>文末回复里的补充：武钢的例子</h3>
+    <p>原文末尾回复读者时把标准说得更清楚：不一定真要跌到那条线，它只是底线，基本不会跌破。他举武钢：几乎绝对安全线在 0.21 元，实际在 0.35 元就见底——等于<strong>用最多 30% 的风险去赌 300% 的利润</strong>，所以可以介入。</p>
+
+    <div class="callout info">
+      <b>这段的真正价值</b>
+      不是"权证能提款"，而是<b>先算出下行极限，再比较上行空间</b>。这是风险收益比的最小可用版本，比凭感觉下单强得多。
+    </div>
+  </section>
+
+  <!-- ============ 局限 ============ -->
+  <section class="section" id="limit">
+    <h2>原文自己指出的局限</h2>
+    <p class="section-sub">"小盘的股票，也一样"</p>
+
+    <p>原文对这组交易并不全是夸：唯一遗憾的是盘子都太小，容纳不了太大的资金——"小男人，没什么劲；小盘的股票，也一样"。这句话点出一个现实约束：<strong>安全边际足够大的机会，往往容量很小</strong>；资金体量一大，就没法只做这类交易。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>局限</th><th>对今天的意义</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>依赖"认购 + 认沽"并存的条款结构</td><td>A 股已基本没有这类可交易组合，方法不能照搬</td></tr>
+          <tr><td>盘子小、容量有限</td><td>资金大了必须换方法，不能只找"绝对安全"</td></tr>
+          <tr><td>底线来自"公司不愿兑付认沽"的假设</td><td>假设一旦不成立（如行情极端），底线也会失效</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <b>别当成通用策略</b>
+      这是特定品种（备兑权证）在特定制度下的结构性机会。原文并没有把它推广成"人人可用的提款方法"，后文也转向了走势结构的学习。
+    </div>
+  </section>
+
+  <!-- ============ 接第一课 ============ -->
+  <section class="section" id="bridge">
+    <h2>为什么下一课要回到 K 线</h2>
+    <p class="section-sub">条款套利可遇不可求，通用判断只能靠结构</p>
+
+    <p>第 6 篇的机会来自合约条款，属于"制度性便宜"，一年未必遇到几次、容量也很小。要把"看和干"变成日常可用的东西，只能回到价格本身：先定义高低点关系（分型），再处理包含，最后给成立与失效一个量化门槛。这就是第一课要做的事。</p>
+
+    <div class="callout info">
+      <b>下一篇</b>
+      <a href="./zhonggao.html">第零课 · 之八：给赚了指数亏了钱的一些忠告</a>——从条款机会转到日常的均线、节奏与持有。读完之后进入 <a href="./fenxing.html">第一课 · 分型</a>。
+    </div>
+  </section>
+
+  <div class="callout risk">
+    <b>风险提示</b>
+    本页为历史案例导读，涉及 2006 年的权证品种，相关产品与制度环境已发生变化。文中数字均引自原文，本站不做任何推荐，也不构成投资建议。市场有风险，决策请自行承担。
+  </div>
+  <div class="lesson-nav">
+    <a href="./kanhegan.html">← 之六：市场无须分析</a>
+    <a href="./preface.html">开篇索引 · 7/11</a>
+    <a href="./zhonggao.html">之八：赚指数亏了钱 →</a>
+  </div>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>
+document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第零课 · 之八：给赚了指数亏了钱的一些忠告</title>
+<meta name="description" content="《教你炒股票7》导读：大叔四次错过、牛市节奏与一线股先涨、年线突破回踩选股、30 日线持有与两种卖出情形。">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+/* ===== 本页专属：示意图与课程导航 ===== */
+.demo{
+  margin:22px 0 10px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:linear-gradient(160deg,rgba(10,20,24,.85),rgba(5,7,14,.85));
+  padding:18px;
+}
+.demo-stage{
+  position:relative;
+  border-radius:10px;
+  background:rgba(2,6,12,.7);
+  border:1px solid rgba(90,209,196,.15);
+  overflow:hidden;
+}
+.demo-stage svg{display:block;width:100%;height:auto}
+.demo-readout{
+  margin-top:12px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.9;
+  color:var(--muted);
+}
+.demo-readout b{color:var(--text)}
+.lesson-nav{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  margin:10px 0 0;padding:16px 0 0;border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:12px;
+}
+.lesson-nav a{color:var(--cyan);text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.4)}
+.lesson-nav a:hover{border-bottom-style:solid}
+.lesson-nav span{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">🌀 缠论 · 第零课</span>
+    <div class="nav-links">
+      <a href="#uncle">大叔的四次错过</a>
+      <a href="#rhythm">牛市节奏</a>
+      <a href="#hold">拿住与卖出</a>
+      <a href="#reply">文末回复</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 第零课 · 之八</div>
+  <h1>给赚了指数亏了钱的一些忠告</h1>
+  <p>《教你炒股票》第 7 篇。写于 2006 年 11 月，是这组文章里第一篇<strong>实战忠告</strong>：为什么指数涨了、账户却亏了，以及怎么看节奏、怎么拿、什么时候走。</p>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 位置 ============ -->
+  <section class="section" id="why">
+    <h2>第一篇"实战忠告"</h2>
+    <p class="section-sub">108 课第 7 篇：还没讲分型，但已经开始用均线与箱体</p>
+
+    <p>前六篇基本在讲姿态与机会筛选，这一篇开始谈具体做法：均线（年线、30 日线）、箱体、突破与回踩、放量与背驰。但它仍是"经验型忠告"，没有给出统一定义——这正是第一课之后要补的部分。</p>
+
+    <div class="callout warn">
+      <b>阅读提醒</b>
+      文中所有个股、价位都是 2006 年的历史语境，仅用于说明原文思路，不是推荐；本站不构成任何投资建议。
+    </div>
+  </section>
+
+  <!-- ============ 大叔的四次错过 ============ -->
+  <section class="section" id="uncle">
+    <h2>那位大叔的四次错过</h2>
+    <p class="section-sub">"散户就如浮萍，没根，没主意"</p>
+
+    <p>原文用一个大叔把散户的典型路径演了一遍：4 月权证不敢买，涨疯了才后悔；建议 4 元附近买民生银行，赚几毛钱就跑；国航跌破发行价时提醒他买（还把"李总军人出身、不会让股票破发没面子"这个理由讲给他听），他犹豫很多天才买一点，涨几毛又走；让他 3 元多吸纳北辰实业，4 块不到又跑了。</p>
+
+    <p>唯一赚钱的是年初 3、4 块买的一只自己十分熟悉的北京股票，后来到了 10 块——但即便如此，他也是一有波动就紧张、打电话问怎么办；教他箱形盘整做短差，结果"涨的时候不敢卖，跌的时候不敢买"。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>原文里的情形</th><th>暴露的问题</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>权证不敢买 → 涨疯后悔</td><td>没有依据，只能事后归因</td></tr>
+          <tr><td>4 元买民生，赚几毛就跑</td><td>没有持有标准，赚小钱、亏大钱</td></tr>
+          <tr><td>国航破发要"给面子"才敢买，还犹豫</td><td>要别人给理由才敢动，自己没判断</td></tr>
+          <tr><td>一波动就紧张、涨不敢卖跌不敢买</td><td>把波动当风险，没有可执行的规则</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 牛市节奏 ============ -->
+  <section class="section" id="rhythm">
+    <h2>为什么"赚了指数亏了钱"</h2>
+    <p class="section-sub">对牛市没信心、对节奏没把握</p>
+
+    <p>原文的判断是：主要还是这两条。它把 2006 年那轮行情分成几段——5 月前有色等是预热，之后金融等指数股领涨属于第一阶段；并且举 1996 年为例：深发展涨了很多倍时，还有很多股票没动。一线股先涨，是全世界牛市的共同特征。</p>
+
+    <p>错过了节奏怎么办？原文给了两条路：跟盘技术行的，在回档时跟进强势股（"牛市里，跌就是爹"）；技术不行的，用最简单的一条选股法——</p>
+
+    <ul>
+      <li><b>新股</b>：放量突破上市首日最高价的；</li>
+      <li><b>老股</b>：放量突破年线、随后缩量回调到年线附近的；年线走平后向上拐点的重点看；还在年线下面的先别看。</li>
+    </ul>
+
+    <p>为了说明这条，原文举了宝钢：突破年线后缩量回调，10 月 23 日回调到 4.20 元，当时年线在 4.17 元，随后再放量启动，到 11 月 16 日已 6 元多，"50% 就这么完成了"。它还提醒：大盘股骗线少，小盘股不一定，散户看小盘股要更小心。</p>
+
+    <div class="demo">
+      <div class="demo-stage">
+        <svg viewBox="0 0 720 250" role="img" aria-label="年线突破、缩量回踩、放量启动的示意">
+          <g stroke="rgba(90,209,196,.07)" stroke-width="1">
+            <line x1="0" y1="70"  x2="720" y2="70"/>
+            <line x1="0" y1="140" x2="720" y2="140"/>
+            <line x1="0" y1="210" x2="720" y2="210"/>
+          </g>
+
+          <!-- 年线 -->
+          <line x1="40" y1="200" x2="680" y2="120" stroke="#ffb020" stroke-width="1.5" stroke-opacity=".65" stroke-dasharray="6 5"/>
+          <text x="686" y="118" fill="#ffb020" font-size="11" font-family="monospace" text-anchor="end">年线（250 日）</text>
+
+          <!-- 走势 -->
+          <polyline points="60,205 120,195 180,185 240,175 300,155 340,130 380,140 420,152 460,148 500,130 560,100 640,70"
+                    fill="none" stroke="#5ad1c4" stroke-width="2" stroke-opacity=".6" stroke-linejoin="round"/>
+
+          <!-- 三个阶段标注 -->
+          <circle cx="340" cy="130" r="4" fill="#5ad1c4"/>
+          <text x="340" y="116" fill="#5ad1c4" font-size="11" font-family="monospace" text-anchor="middle">① 放量突破</text>
+
+          <circle cx="420" cy="152" r="4" fill="#94a3b8"/>
+          <text x="420" y="176" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">② 缩量回踩</text>
+
+          <circle cx="500" cy="130" r="4" fill="#ff6b7a"/>
+          <text x="500" y="116" fill="#ff6b7a" font-size="11" font-family="monospace" text-anchor="middle">③ 放量再启动</text>
+
+          <text x="360" y="238" fill="#5b6b85" font-size="11" font-family="monospace" text-anchor="middle">示意：突破 → 回踩不破年线 → 再启动</text>
+        </svg>
+      </div>
+      <div class="demo-readout">
+        原文的选股公式只有三步：<b>放量站上年线 → 缩量回踩不破 → 再放量启动</b>。回踩点越靠近年线，风险越小——宝钢那次回调到 4.20，年线 4.17，就是贴着年线。
+      </div>
+    </div>
+
+    <h3>牛市里还要注意两点</h3>
+    <ul>
+      <li><b>关注成分股</b>：原文说成分股是"大部队在战斗"，游资最终会被消灭，散户别整天跟着散兵游勇。</li>
+      <li><b>别信基本面忽悠</b>：原文的态度很极端——对散户来说基本面只是"由头"，给自己壮胆、忽悠别人用；知道别人心目中的基本面及影响就够了。</li>
+    </ul>
+  </section>
+
+  <!-- ============ 拿住与卖出 ============ -->
+  <section class="section" id="hold">
+    <h2>怎么拿住、什么时候走</h2>
+    <p class="section-sub">"中线如果连三十天线都没跌破，证明走势很强，就要拿着"</p>
+
+    <p>持有标准很简单：中线不破 30 日线就拿着。水平高的可以打短差提高资金利用率，但高位抛掉之后，只要中线图形没走坏，回档一定要买回来，尤其那些还没出现加速的。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>走势类型</th><th>原文的卖出提醒</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>缓慢推升型</td><td>一旦出现加速上涨，就要时刻注意出货机会</td></tr>
+          <tr><td>第一波就火爆型</td><td>调整后第二波若出现背驰或放巨量，一定要小心，找机会走</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>原文也承认这只是"火候"：像煲汤，火候没法教，只能自己在实践里体会；并且强调对抛掉的股票不能有感情。</p>
+  </section>
+
+  <!-- ============ 文末回复 ============ -->
+  <section class="section" id="reply">
+    <h2>文末回复里的两个基本功</h2>
+    <p class="section-sub">年线怎么找、压力位怎么读</p>
+
+    <p>读者问"K 线图哪条是年线"，原文回答：年线一般指 250 日均线，且在各周期图表上都能用（分钟、小时、周、月）。</p>
+
+    <p>对另一只个股（600086），原文示范了怎么列关键位：它连拉 8 个月阳线、从 1 块多到 7 块多，出现调整很正常；长线压力是 <b>70 月均线</b>（2003 年碰线后从 13 元跌到 1 元），当时该线在 8.36 元、每月下降 0.3 元；中线关键位是 <b>5.9 元</b>（5 月线），不能有效跌破；当时是 5.9–7.2 元的箱形，可以按箱体高抛低吸，中线等突破方向。</p>
+
+    <div class="callout info">
+      <b>这段的价值</b>
+      不是结论，而是<b>写法</b>：先定长线压力，再定中线生死线，最后划出当前的箱体区间。一个标的的状态被拆成三个可指认的位置。
+    </div>
+  </section>
+
+  <!-- ============ 接第一课 ============ -->
+  <section class="section" id="bridge">
+    <h2>这些忠告缺一件东西</h2>
+    <p class="section-sub">年线、30 日线、箱体都还是"差不多"的标准</p>
+
+    <p>第 7 篇给了很多可用的经验：年线突破回踩、30 日线持有、两种卖出情形、压力位与箱体。但它们都依赖参数（250 日、30 日）和"火候"这类感觉，换个周期、换个品种就容易失效。</p>
+
+    <p>第一课要做的是把"看"变成定义：相邻三根 K 线的高低点关系（分型）、被包住时的合并规则（包含处理）、顶底成立与失效的量化门槛。有了这一层，均线与箱体的判断才有统一的落脚点。</p>
+
+    <div class="callout info">
+      <b>下一篇</b>
+      <a href="./nenggao.html">第零课 · 之九：只做「能搞的」</a>——把"做不做"变成可判定的分类。读完之后进入 <a href="./fenxing.html">第一课 · 分型</a>。
+    </div>
+  </section>
+
+  <div class="callout risk">
+    <b>风险提示</b>
+    本页为 2006 年历史文章的导读，涉及的个股、价位与行情背景均已过时，仅用于说明原文思路。本站不推荐任何标的，内容不构成投资建议。市场有风险，决策请自行承担。
+  </div>
+  <div class="lesson-nav">
+    <a href="./quanzheng.html">← 之七：权证安全线</a>
+    <a href="./preface.html">开篇索引 · 8/11</a>
+    <a href="./nenggao.html">之九：只做「能搞的」 →</a>
+  </div>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>
+document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});
+</script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 均线的吻：飞吻、唇吻、湿吻</title>
+<meta name="description" content="《教你炒股票11》导读：技术分析的核心是分类；单条均线不够，要均线系统；两条均线的关系按「吻」完全分类为飞吻、唇吻、湿吻，以及它们对转折的意义。">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+/* ===== 本页专属：演示与课程导航 ===== */
+.demo{
+  margin:22px 0 10px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:linear-gradient(160deg,rgba(10,20,24,.85),rgba(5,7,14,.85));
+  padding:18px;
+}
+.demo-stage{
+  position:relative;
+  border-radius:10px;
+  background:rgba(2,6,12,.7);
+  border:1px solid rgba(90,209,196,.15);
+  overflow:hidden;
+}
+.demo-stage svg{display:block;width:100%;height:auto}
+.demo-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dbtn{
+  font-family:var(--mono);font-size:12px;
+  padding:7px 14px;border-radius:8px;cursor:pointer;
+  border:1px solid rgba(90,209,196,.3);
+  background:rgba(90,209,196,.06);color:#a9bccd;
+  transition:all .18s;
+}
+.dbtn:hover{border-color:rgba(90,209,196,.6);color:#d7e3ee}
+.dbtn.on{background:rgba(90,209,196,.16);border-color:#5ad1c4;color:#eaf6f4;box-shadow:0 0 12px rgba(90,209,196,.25)}
+.demo-readout{
+  margin-top:12px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.9;
+  color:var(--muted);
+}
+.demo-readout b{color:var(--text)}
+.lesson-nav{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  margin:10px 0 0;padding:16px 0 0;border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:12px;
+}
+.lesson-nav a{color:var(--cyan);text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.4)}
+.lesson-nav a:hover{border-bottom-style:solid}
+.lesson-nav span{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">🌀 缠论 · 技术前篇</span>
+    <div class="nav-links">
+      <a href="#classify">分类</a>
+      <a href="#system">均线系统</a>
+      <a href="#kiss">三种吻</a>
+      <a href="#meaning">怎么读</a>
+      <a href="#turn">转折</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·1</div>
+  <h1>均线的吻：飞吻、唇吻、湿吻</h1>
+  <p>《教你炒股票》第 11 篇，原文技术分析的第一篇。它没有讲形态，讲的是<strong>分类</strong>：任何技术指标都只是把走势完全分类，而两条均线的关系可以完整切成三种"吻"。</p>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 位置 ============ -->
+  <section class="section" id="where">
+    <h2>为什么它排在分型之前</h2>
+    <p class="section-sub">原文技术线的起点，本站编号「技·1」</p>
+
+    <p>开篇层解决了态度问题，但一直没有回答"用什么工具看"。这篇是原文进入技术内容的第一篇，它给出的答案是：先选一套<b>评价系统</b>，再谈信号。均线系统是最简单的评价系统，而它的全部内容可以归结为两条线之间的关系。</p>
+
+    <p>它与本站第一课（分型）是同一思路的两种落地：均线用"吻"给趋势关系分类，分型用几何给高低点分类。先读这篇，再读分型，会更容易理解"完全分类"到底是什么意思。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>原文用语</th><th>本页的中性说法</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>男上位</td><td>空头排列（短期均线在长期均线下方）</td></tr>
+          <tr><td>女上位</td><td>多头排列（短期均线在长期均线上方）</td></tr>
+          <tr><td>高潮</td><td>随后的一段趋势</td></tr>
+          <tr><td>体位转化</td><td>多空排列互换（趋势转折）</td></tr>
+          <tr><td>NP 的湿吻</td><td>短、中、长各周期均线同时湿吻</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 分类 ============ -->
+  <section class="section" id="classify">
+    <h2>技术分析的核心是分类，不是预言</h2>
+    <p class="section-sub">"技术指标不过是把市场所有可能的走势进行一个完全的分类"</p>
+
+    <p>原文说得很直接：技术分析最核心的思想是分类，而这几乎是玩技术的人都搞不清楚的一点。技术指标发出买入信号，很多人当成"上帝给了暗示"，结果事后复盘都是高手、真正下手就失灵。</p>
+
+    <p>正确的理解是：<b>任何技术指标，只是把走势完全分类，指出在这个指标的视角下什么能搞、什么不能搞</b>。它是否百分百反映实际走势？答案必然是否定的——否则所有人按指标操作，就没有亏钱的人了。</p>
+
+    <div class="callout warn">
+      <b>技术派必须放在三个独立系统里</b>
+      原文承接上一篇：单纯技术派不行，单纯非技术派也不行。技术这套东西只有在三个互相独立的系统里，才能发挥大功效。
+    </div>
+  </section>
+
+  <!-- ============ 均线系统 ============ -->
+  <section class="section" id="system">
+    <h2>单条均线不够，要"均线系统"</h2>
+    <p class="section-sub">强弱是相对的，评价取决于你介入的标准</p>
+
+    <p>最简单也最实用的指标系统是均线系统，但它不精确、骗线多。按"突破某条均线就买、跌破就卖"操作，成功率不会高，均线越短越明显。</p>
+
+    <p>原文说真正有用的是<b>由若干条代表短、中、长期的均线构成的评价系统</b>。任何指标本质上都是评价系统：站在 5 日线上代表用 5 日线看是强势；但同一天可能在 10 日线下方，用 10 日线看就是弱势。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>介入标准</th><th>"强势"指什么</th><th>参数怎么选</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>超短线（有 T+0）</td><td>1 分钟图上显示强势即可介入</td><td>分钟级均线</td></tr>
+          <tr><td>一般波段</td><td>日线短中期均线排列</td><td>5 / 10 / 30 日</td></tr>
+          <tr><td>大资金</td><td>日线 5 日强势都不够看</td><td>更长周期</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>结论是：<b>脱离资金量与操作时间谈强弱没有意义</b>，参数要按自己的实际情况定，道理明白之后应用"完全在于一心"。</p>
+  </section>
+
+  <!-- ============ 三种吻 ============ -->
+  <section class="section" id="kiss">
+    <h2>两条均线的关系，就是一个"吻"</h2>
+    <p class="section-sub">飞吻 / 唇吻 / 湿吻——完全分类</p>
+
+    <p>原文把两条均线的关系做了完全分类。点下面的按钮看三种形态，注意短期均线（青）与长期均线（紫）的相对位置变化：</p>
+
+    <div class="demo">
+      <div class="demo-stage">
+        <svg viewBox="0 0 720 240" role="img" aria-label="三种均线关系的示意图">
+          <g stroke="rgba(90,209,196,.12)" stroke-dasharray="3 5">
+            <line x1="40" y1="60" x2="690" y2="60"/>
+            <line x1="40" y1="120" x2="690" y2="120"/>
+            <line x1="40" y1="180" x2="690" y2="180"/>
+          </g>
+          <path id="pLong" d="" fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round"/>
+          <path id="pShort" d="" fill="none" stroke="#5ad1c4" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="52" y="28" fill="#5ad1c4" font-size="11.5" font-family="monospace">短期均线</text>
+          <text x="132" y="28" fill="#a78bfa" font-size="11.5" font-family="monospace">长期均线</text>
+          <text x="672" y="228" fill="#5b6b85" font-size="10.5" font-family="monospace" text-anchor="end">时间 →</text>
+        </svg>
+      </div>
+      <div class="demo-controls">
+        <button class="dbtn on" id="b1" type="button">飞吻</button>
+        <button class="dbtn" id="b2" type="button">唇吻</button>
+        <button class="dbtn" id="b3" type="button">湿吻</button>
+      </div>
+      <div class="demo-readout" id="kissReadout">
+        <b>飞吻</b>：短期均线略略走平之后，继续按原来的趋势走下去——两者始终不接触，间距只是短暂收窄。
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>类型</th><th>定义（原文）</th><th>特征</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>飞吻</td><td>短期均线略略走平后，继续按原来趋势进行</td><td>不接触，趋势极强时出现，出现几率较少</td></tr>
+          <tr><td>唇吻</td><td>短期均线靠近长期均线但不跌破或升破，然后按原趋势继续</td><td>几乎接触但不穿越，最常见</td></tr>
+          <tr><td>湿吻</td><td>短期均线跌破或升破长期均线，甚至反复缠绕</td><td>穿越、缠绕，胶着</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 怎么读 ============ -->
+  <section class="section" id="meaning">
+    <h2>三种吻分别意味着什么</h2>
+    <p class="section-sub">原文对三种情形都给了倾向性判断</p>
+
+    <ul>
+      <li><b>飞吻</b>：只在趋势特别强烈时出现。原文提醒——太火爆的趋势不可能长久，所以飞吻之后经常跟着震荡。</li>
+      <li><b>唇吻</b>：任何一段基本趋势里最常见的形式。空头排列下，反弹出现唇吻基本就该结束了；多头排列下，调整结束的概率很大，但<b>要预防唇吻演变成湿吻</b>。</li>
+      <li><b>湿吻</b>：出现在一段趋势后较大的调整中，以及趋势转折时。尤其在空头排列下，如果短、中、长各周期均线一起来一次湿吻，原文认为这往往意味着行情要重大转折——空头排列要变多头排列。</li>
+    </ul>
+
+    <div class="callout info">
+      <b>为什么唇吻最需要留意</b>
+      它最常见，也最容易误判：在多头排列里，唇吻是"调整结束"的常见形态；但如果它继续发展成湿吻，性质就从"回调"变成"转折"的开端。判断的关键是<b>有没有穿越</b>。
+    </div>
+  </section>
+
+  <!-- ============ 转折 ============ -->
+  <section class="section" id="turn">
+    <h2>转折几乎都由湿吻引发</h2>
+    <p class="section-sub">两种情形，一种陷阱</p>
+
+    <p>原文说，任何行情转折在很大几率上都由湿吻引发，分两种情况：</p>
+
+    <ol>
+      <li><b>先湿吻，再给一个陷阱</b>：湿吻之后按原趋势来一段大的走势，制造陷阱，然后才真正转折。</li>
+      <li><b>反复湿吻，构造转折箱型</b>：多次湿吻来回缠绕，形成一个转折性的箱体，其后的走势就是多空排列互换。</li>
+    </ol>
+
+    <p>由此推出一条操作含义：空头排列下一旦出现湿吻就要密切注意，特别是长期空头排列之后出现的湿吻，其后的下跌往往反而是介入良机——因为空头陷阱的概率很大。</p>
+
+    <div class="callout warn">
+      <b>原文明确排除的一种情况</b>
+      "这一点对趋势形成的第一次湿吻不成立。"也就是说，趋势刚形成时的那次湿吻不能套用"空头陷阱"的解释，位置不同，含义不同。
+    </div>
+
+    <p>最后一句是原文的总结：湿吻之后必有走势，区别只在于方向；<b>关键是判断方向，而不是纠结有没有</b>。</p>
+  </section>
+
+  <!-- ============ 接第一课 ============ -->
+  <section class="section" id="bridge">
+    <h2>从这里进入第一课</h2>
+    <p class="section-sub">同一套"完全分类"，换到几何上</p>
+
+    <p>这篇把"分类"落到了均线上：两条线的位置关系被切成三种，每种都有明确含义。第一课把同一思路落到 K 线上：三根相邻 K 线的高低点关系，切成顶分型与底分型，再用包含处理把无法判定的一组先合并掉。</p>
+
+    <div class="callout info">
+      <b>下一课</b>
+      <a href="./fenxing.html">第一课 · 分型</a>：级别与三种走势方向、顶底分型定义、包含处理的交互演示、真假分型的量化判定。
+    </div>
+  </section>
+
+  <div class="callout risk">
+    <b>风险提示</b>
+    本页为导读与中性化改写，原文多处使用两性比喻（男上位/女上位/高潮等），本页不引用露骨原文。均线关系只是评价工具，不构成买卖建议。
+  </div>
+
+  <div class="lesson-nav">
+    <a href="./chongkan.html">← 之十一：时隔四年重看股票</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./fenxing.html">第一课 分型 →</a>
+  </div>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>
+document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});
+
+/* ============ 三种吻的演示 ============ */
+(function(){
+  var pShort = document.getElementById("pShort");
+  var pLong  = document.getElementById("pLong");
+  var readout = document.getElementById("kissReadout");
+  var btns = [document.getElementById("b1"), document.getElementById("b2"), document.getElementById("b3")];
+  if (!pShort || !pLong) return;
+
+  var cases = [
+    {
+      short: "M60,140 C150,118 250,104 320,102 C380,101 400,104 430,96 C500,80 600,62 660,50",
+      long:  "M60,172 C160,152 300,140 420,120 C520,104 600,92 660,82",
+      html: "<b>飞吻</b>：短期均线略略走平之后，继续按原来的趋势走下去——两者始终不接触，间距只是短暂收窄。趋势特别强时才出现，随后常有震荡。"
+    },
+    {
+      short: "M60,176 C140,156 220,136 300,126 C340,121 368,118 396,122 C456,136 556,166 660,196",
+      long:  "M60,86 C200,96 330,114 660,132",
+      html: "<b>唇吻</b>：短期均线向下靠近长期均线，几乎接触但没有跌破，随后按原趋势继续下行。空头排列下反弹出现唇吻，基本就该结束了。"
+    },
+    {
+      short: "M60,182 C140,150 200,120 262,100 C312,84 340,96 380,120 C420,144 460,150 500,132 C540,114 580,94 660,66",
+      long:  "M60,142 C180,132 300,122 400,112 C520,100 620,88 660,82",
+      html: "<b>湿吻</b>：短期均线跌破或升破长期均线，并且来回缠绕。趋势后的较大调整、以及转折时最常见；空头排列里出现短中长均线同吻，往往意味着要变天。"
+    }
+  ];
+
+  function apply(i){
+    pShort.setAttribute("d", cases[i].short);
+    pLong.setAttribute("d", cases[i].long);
+    readout.innerHTML = cases[i].html;
+    btns.forEach(function(b, k){ b.classList.toggle("on", k === i); });
+  }
+
+  btns.forEach(function(b, i){
+    if (!b) return;
+    b.addEventListener("click", function(){ apply(i); });
+  });
+
+  apply(0);
+})();
+</script>
+</body>
+</html>
