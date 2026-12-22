@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·4：背驰判定与买点定律</title>
+<meta name="description" content="《教你炒股票14》导读：用周线三吻演示背驰如何判定（价格创新低、MACD 绿柱缩短）；大级别第二类买点由次级别第一类买点构成；以及用次级别买卖点做短差的程序。">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+.demo{margin:22px 0 10px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(160deg,rgba(10,20,24,.85),rgba(5,7,14,.85));padding:18px}
+.dstage{position:relative;border-radius:10px;background:rgba(2,6,12,.7);border:1px solid rgba(90,209,196,.15);overflow:hidden}
+.dstage svg{display:block;width:100%;height:auto}
+.dctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.dbtn{font-family:var(--mono);font-size:12px;padding:7px 14px;border-radius:8px;cursor:pointer;border:1px solid rgba(90,209,196,.3);background:rgba(90,209,196,.06);color:#a9bccd;transition:all .18s}
+.dbtn:hover{border-color:rgba(90,209,196,.6);color:#d7e3ee}
+.dbtn.on{background:rgba(90,209,196,.16);border-color:#5ad1c4;color:#eaf6f4;box-shadow:0 0 12px rgba(90,209,196,.25)}
+.dread{margin-top:12px;font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--muted);min-height:52px}
+.dread b{color:var(--text)}
+.anim{opacity:0;transition:opacity .5s ease}
+.anim.on{opacity:1}
+.pulse{animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{0%,100%{opacity:.35}50%{opacity:1}}
+.lesson-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:10px 0 0;padding:16px 0 0;border-top:1px solid var(--border);font-family:var(--mono);font-size:12px}
+.lesson-nav a{color:var(--cyan);text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.4)}
+.lesson-nav a:hover{border-bottom-style:solid}
+.lesson-nav span{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">🌀 缠论 · 技术前篇</span>
+    <div class="nav-links">
+      <a href="#review">定义复习</a>
+      <a href="#week">周线背驰</a>
+      <a href="#law">买点定律</a>
+      <a href="#swing">短差程序</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·4</div>
+  <h1>背驰判定与买点定律</h1>
+  <p>《教你炒股票》第 14 篇，用一个真实标的的周线走势把前面的均线系统走了一遍。原文标题含双关语，本页转写为<strong>「均线系统的实战复盘：以茅台为例」</strong>。三个关键机制：背驰怎么判、大级别买点怎么落到次级别、短差怎么打。</p>
+</header>
+
+<div class="wrap">
+
+  <section class="section" id="review">
+    <h2>先把六个定义摆在一起</h2>
+    <p class="section-sub">原文在这一篇开头完整复习了一遍</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>概念</th><th>原文定义</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>飞吻</td><td>短期均线略略走平后继续按原来趋势进行</td></tr>
+          <tr><td>唇吻</td><td>短期均线靠近长期均线但不跌破或升破，然后按原趋势继续</td></tr>
+          <tr><td>湿吻</td><td>短期均线跌破或升破长期均线甚至反复缠绕</td></tr>
+          <tr><td>多头排列 / 空头排列</td><td>短期均线在长期均线之上 / 之下</td></tr>
+          <tr><td>第一类买点</td><td>空头排列最后一吻之后出现的背驰式下跌</td></tr>
+          <tr><td>第二类买点</td><td>多头排列第一吻之后出现的下跌</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>原文补充两点：均线系统所说的"缠绕"，<b>包含三种吻</b>（飞吻、唇吻、湿吻），其中湿吻出现几率最大；但在周线、月线这类长期均线系统里，唇吻的例子比例也很大。</p>
+  </section>
+
+  <section class="section" id="week">
+    <h2>周线三吻：背驰怎么判</h2>
+    <p class="section-sub">"绿柱子缩短，而股价继续创新低"</p>
+
+    <p>原文用 5 周与 10 周均线构成的系统看茅台的周线：进入空头排列后一共出现三次吻，只有第三次之后的下跌出现背驰，才构成第一类买点。逐步播放看这个过程：</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 330" role="img" aria-label="周线三次吻与背驰判定演示">
+          <g font-family="monospace">
+            <text x="46" y="22" fill="#5b6b85" font-size="10.5">价格（5/10 周均线系统）</text>
+            <polyline id="wkLong" points="56,64 170,88 268,116 360,132 452,142 560,150 690,158" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
+            <polyline class="anim" id="w1" points="56,88 120,108 176,126 214,136" fill="none" stroke="#5ad1c4" stroke-width="2"/>
+            <polyline class="anim" id="w2" points="214,136 250,130 282,124 330,136 360,150" fill="none" stroke="#5ad1c4" stroke-width="2"/>
+            <polyline class="anim" id="w3" points="360,150 392,146 424,158 462,148" fill="none" stroke="#5ad1c4" stroke-width="2"/>
+            <polyline class="anim" id="w4" points="462,148 500,168 546,182 596,190" fill="none" stroke="#5ad1c4" stroke-width="2"/>
+            <g class="anim" id="k1"><circle cx="214" cy="136" r="3.5" fill="#ffd166"/><text x="214" y="124" fill="#ffd166" font-size="10" text-anchor="middle">吻 1</text></g>
+            <g class="anim" id="k2"><circle cx="360" cy="150" r="3.5" fill="#ffd166"/><text x="360" y="138" fill="#ffd166" font-size="10" text-anchor="middle">吻 2</text></g>
+            <g class="anim" id="k3"><circle cx="462" cy="148" r="3.5" fill="#ffd166"/><text x="462" y="136" fill="#ffd166" font-size="10" text-anchor="middle">吻 3</text></g>
+            <g class="anim" id="w6">
+              <line x1="596" y1="190" x2="596" y2="208" stroke="#ff6b7a" stroke-dasharray="3 3"/>
+              <text x="600" y="204" fill="#ff6b7a" font-size="10.5">创新低</text>
+            </g>
+
+            <line x1="46" y1="240" x2="690" y2="240" stroke="rgba(90,209,196,.2)"/>
+            <text x="46" y="228" fill="#5b6b85" font-size="10.5">MACD 柱</text>
+            <g class="anim" id="m1">
+              <rect x="300" y="240" width="14" height="34" fill="#2ee6a8" opacity=".85"/>
+              <text x="307" y="288" fill="#2ee6a8" font-size="9.5" text-anchor="middle">一组</text>
+            </g>
+            <g class="anim" id="m2">
+              <rect x="576" y="240" width="14" height="18" fill="#2ee6a8" opacity=".85"/>
+              <text x="583" y="272" fill="#2ee6a8" font-size="9.5" text-anchor="middle">更短</text>
+              <text x="470" y="316" fill="#ff6b7a" font-size="10.5">价格更低 + 绿柱更短 = 背驰</text>
+            </g>
+            <g class="anim" id="w7">
+              <circle cx="596" cy="190" r="5" fill="none" stroke="#ffd166" stroke-width="2"/>
+              <text x="606" y="182" fill="#ffd166" font-size="10.5">第一类买点成立</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn" id="playW" type="button">逐步播放</button>
+        <button class="dbtn" id="resetW" type="button">重置</button>
+      </div>
+      <div class="dread" id="readW">点"逐步播放"：空头排列里三次吻，为什么只有第三次之后才算买点。</div>
+    </div>
+
+    <div class="callout warn">
+      <b>第一吻不构成买点</b>
+      原文明确：空头排列后的第一吻，其后的下跌一般不会构成买点，必须是至少第二吻以后。第二吻那次虽然也是湿吻，但之后下跌没有背驰，同样不算。
+    </div>
+  </section>
+
+  <section class="section" id="law">
+    <h2>CZSC 买点定律：把买点都归结到第一类</h2>
+    <p class="section-sub">"大级别的第二类买点，由次一级别相应走势的第一类买点构成"</p>
+
+    <p>周线上的第二类买点，是"多头排列第一吻后的下跌"。问题在于：周线级别上这一吻的调整往往幅度很小，走不出明显的背驰结构，没法用背驰去确认。原文的解法是<b>降低级别</b>——同一段走势在日线上是明显的空头排列，可以在日线上按第一类买点的标准去确认。</p>
+
+    <p>切换下面两个视角看同一段走势：</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 250" role="img" aria-label="周线与日线两级联动的买点演示">
+          <g font-family="monospace">
+            <g id="weekView">
+              <rect x="24" y="34" width="320" height="186" rx="8" fill="none" stroke="rgba(167,139,250,.28)"/>
+              <text x="36" y="26" fill="#a78bfa" font-size="11">周线（大级别）</text>
+              <polyline points="56,176 130,150 200,140 250,152 300,132" fill="none" stroke="#5ad1c4" stroke-width="2"/>
+              <polyline points="56,196 150,182 250,172 320,164" fill="none" stroke="#a78bfa" stroke-width="2"/>
+              <circle cx="200" cy="140" r="4" fill="#ffd166"/>
+              <text x="200" y="128" fill="#ffd166" font-size="10.5" text-anchor="middle">多头第一吻</text>
+              <text x="176" y="212" fill="#8fa3b8" font-size="10">这一吻的跌幅太小，走不出背驰</text>
+            </g>
+            <g id="dayView">
+              <rect x="376" y="34" width="320" height="186" rx="8" fill="none" stroke="rgba(90,209,196,.28)"/>
+              <text x="388" y="26" fill="#5ad1c4" font-size="11">日线（次级别）</text>
+              <polyline points="400,84 460,120 510,140 556,112 600,146 640,126 676,96" fill="none" stroke="#5ad1c4" stroke-width="2"/>
+              <polyline points="400,112 470,140 540,158 600,164 676,140" fill="none" stroke="#a78bfa" stroke-width="2"/>
+              <circle cx="470" cy="140" r="3.5" fill="#ffd166"/>
+              <circle cx="540" cy="158" r="3.5" fill="#ffd166"/>
+              <circle cx="640" cy="164" r="4.5" fill="#ff9f43"/>
+              <text x="640" y="182" fill="#ff9f43" font-size="10" text-anchor="middle">第三次吻后背驰</text>
+              <text x="470" y="212" fill="#8fa3b8" font-size="10">日线第一类买点 = 周线第二类买点</text>
+            </g>
+            <g class="anim on" id="arrowL">
+              <line x1="346" y1="127" x2="374" y2="127" stroke="#5ad1c4" stroke-width="1.4"/>
+              <polygon points="376,127 368,123 368,131" fill="#5ad1c4"/>
+              <text x="360" y="118" fill="#5ad1c4" font-size="9.5" text-anchor="middle">放大</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn on" id="vBoth" type="button">两级并列</button>
+        <button class="dbtn" id="vWeek" type="button">只看周线</button>
+        <button class="dbtn" id="vDay" type="button">只看日线</button>
+        <button class="dbtn" id="playLaw" type="button">播放</button>
+      </div>
+      <div class="dread" id="readLaw">周线看得见"第一吻"，却看不出背驰；换到日线，同一段走势里的第三次吻后背驰清晰可见——这就是定律的用法。</div>
+    </div>
+
+    <div class="callout info">
+      <b>定律的价值</b>
+      有了它，第二类买点不需要单独一套标准：只要到次级别去找对应的第一类买点。<b>所有买点最终都归结到第一类买点</b>——而第一类买点的判据只有一条：最后一吻后的背驰式下跌。
+    </div>
+  </section>
+
+  <section class="section" id="swing">
+    <h2>短差程序：大级别持有，次级别滚动</h2>
+    <p class="section-sub">"大级别买点介入的，在次级别第一类卖点出现时先减仓，其后在次级别第一类买点出现时回补"</p>
+
+    <p>原文把这套玩法分成两种资金规模：50 亿以上，周线买点介入后一直持有，直到卖点出现；10 亿以下，可以在日线级别利用第一类卖点回避大调整、再用第一类买点回补。逐步播放看仓位的变化：</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 300" role="img" aria-label="短差程序的仓位变化演示">
+          <g font-family="monospace">
+            <line x1="60" y1="92" x2="690" y2="92" stroke="rgba(90,209,196,.18)"/>
+            <text x="60" y="82" fill="#5b6b85" font-size="10.5">日线第一类买卖点（周线买点介入之后）</text>
+
+            <g class="anim" id="s1">
+              <circle cx="96" cy="92" r="6" fill="#ff6b7a"/><text x="96" y="70" fill="#ff6b7a" font-size="10" text-anchor="middle">卖 ①</text>
+            </g>
+            <g class="anim" id="s2">
+              <circle cx="196" cy="92" r="6" fill="#2ee6a8"/><text x="196" y="70" fill="#2ee6a8" font-size="10" text-anchor="middle">买 ②</text>
+            </g>
+            <g class="anim" id="s3">
+              <circle cx="300" cy="92" r="6" fill="#ff6b7a"/><text x="300" y="70" fill="#ff6b7a" font-size="10" text-anchor="middle">卖 ③</text>
+            </g>
+            <g class="anim" id="s4">
+              <circle cx="404" cy="92" r="6" fill="#2ee6a8"/><text x="404" y="70" fill="#2ee6a8" font-size="10" text-anchor="middle">买 ④</text>
+            </g>
+            <g class="anim" id="s5">
+              <circle cx="512" cy="92" r="6" fill="#ff6b7a"/><text x="512" y="70" fill="#ff6b7a" font-size="10" text-anchor="middle">卖 ⑤</text>
+            </g>
+            <g class="anim" id="s6">
+              <circle cx="620" cy="92" r="6" fill="#2ee6a8"/><text x="620" y="70" fill="#2ee6a8" font-size="10" text-anchor="middle">买 ⑥</text>
+            </g>
+
+            <line x1="60" y1="250" x2="690" y2="250" stroke="rgba(90,209,196,.3)"/>
+            <text x="60" y="270" fill="#5b6b85" font-size="10.5">仓位</text>
+            <rect id="posBar" x="76" y="130" width="46" height="120" rx="4" fill="rgba(46,230,168,.35)" stroke="#2ee6a8"/>
+            <text id="posTxt" x="99" y="290" fill="#2ee6a8" font-size="11" text-anchor="middle">100%</text>
+
+            <g class="anim" id="hold">
+              <circle cx="660" cy="92" r="5" fill="none" stroke="#ffd166" stroke-width="2" class="pulse"/>
+              <text x="660" y="58" fill="#ffd166" font-size="10" text-anchor="middle">无卖点 → 持有</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn" id="playS" type="button">逐步播放</button>
+        <button class="dbtn" id="resetS" type="button">重置</button>
+      </div>
+      <div class="dread" id="readS">点"逐步播放"：周线买点介入后，日线卖点减仓、日线买点回补，直到某个日线买点之后再也不出现卖点。</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>资金规模</th><th>做法</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>50 亿以上（特别大资金）</td><td>周线买点介入后一直持有，直到周线卖点出现</td></tr>
+          <tr><td>10 亿以下</td><td>用日线第一类卖点回避大调整，再用日线第一类买点回补</td></tr>
+          <tr><td>更小的资金</td><td>按日线找买点，在 30 分钟等更小级别找第一类卖点做短差</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>原文的结论很直接：如果 2005 年 12 月那个日线买点介入，此后日线上再没出现卖点，<b>唯一正确的操作就是坚决持有</b>。最后它补了一句实在话——要多看图，按自己的资金量与性格定操作级别，然后练熟，否则都是纸上谈兵。</p>
+  </section>
+
+  <section class="section" id="bridge">
+    <h2>留待下一课的问题</h2>
+    <p class="section-sub">背驰还没有严格定义</p>
+
+    <p>这一篇反复用到"背驰"，但原文始终用 MACD 柱子的长短在描述它，没有给出定义——下一篇的标题就是《没有趋势，没有背驰》。而在本站的路径上，均线只能给出粗略的"排列 + 缠绕 + 背驰"，要落到"哪一根 K 线算破位"，仍然要回到第一课的几何判定。</p>
+
+    <div class="callout info">
+      <b>下一课</b>
+      <a href="./qushi.html">技·5 · 没有趋势，没有背驰</a>：上涨/下跌/盘整的严格定义、用"吻"过滤高低点、以及 CZSC 趋势力度（面积）如何定义背驰。之后进入 <a href="./fenxing.html">第一课 · 分型</a>。
+    </div>
+  </section>
+
+  <div class="callout risk">
+    <b>风险提示</b>
+    本页为导读与中性化改写（原文标题含双关语，并有大段关于"版权归属"的表态，本页只保留方法）。文中个股、日期与价位均为 2006 年前后的历史语境，仅用于说明原文方法，不构成投资建议。
+  </div>
+
+  <div class="lesson-nav">
+    <a href="./fanghu.html">← 技·3：主动带套与退出的条件</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./qushi.html">技·5 没有趋势，没有背驰 →</a>
+  </div>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>
+document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});
+
+function player(steps, readEl, auto){
+  var timers = [];
+  function reset(){
+    timers.forEach(clearTimeout); timers = [];
+    var stage = readEl.closest(".demo");
+    (stage ? stage.querySelectorAll(".anim") : []).forEach(function(e){ e.classList.remove("on"); });
+    readEl.innerHTML = readEl.getAttribute("data-base");
+    if (auto) auto(null);
+  }
+  function play(){
+    reset();
+    steps.forEach(function(s, k){
+      timers.push(setTimeout(function(){
+        (s.ids || []).forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.add("on"); });
+        if (s.fn) s.fn();
+        readEl.innerHTML = s.text;
+      }, k * 1150));
+    });
+  }
+  return { play: play, reset: reset };
+}
+
+/* ---- 演示 1：周线三吻与背驰 ---- */
+(function(){
+  var read = document.getElementById("readW");
+  read.setAttribute("data-base", read.innerHTML);
+  var p = player([
+    { ids:["w1","k1"], text:"<b>第 1 步 · 进入空头排列</b>　短期均线跌到长期均线之下，随后出现第一次吻。" },
+    { ids:["w2"], text:"<b>第 2 步 · 第一次吻</b>　原文：空头排列后的第一吻，其后的下跌一般不构成买点，至少要等第二吻以后。" },
+    { ids:["w3","k2","m1"], text:"<b>第 3 步 · 第二次吻（湿吻）</b>　其后下跌没有出现背驰，不符合第一类买点的条件，继续等。" },
+    { ids:["w4","k3","w6"], text:"<b>第 4 步 · 第三次吻（较弱湿吻）</b>　其后下跌创出新低，同时 MACD 绿柱比上一次明显缩短。" },
+    { ids:["m2","w7"], text:"<b>第 5 步 · 背驰成立</b>　价格创新低、绿柱却更短 —— 这就是原文判断背驰结束的简单方法：底部出现，第一类买点成立。" }
+  ], read, null);
+  document.getElementById("playW").addEventListener("click", p.play);
+  document.getElementById("resetW").addEventListener("click", p.reset);
+})();
+
+/* ---- 演示 2：周线 / 日线两级 ---- */
+(function(){
+  var read = document.getElementById("readLaw");
+  read.setAttribute("data-base", read.innerHTML);
+  var weekView = document.getElementById("weekView");
+  var dayView = document.getElementById("dayView");
+  var arrow = document.getElementById("arrowL");
+  var btns = { both: document.getElementById("vBoth"), week: document.getElementById("vWeek"), day: document.getElementById("vDay") };
+
+  function show(mode){
+    weekView.style.opacity = mode === "day" ? ".18" : "1";
+    dayView.style.opacity = mode === "week" ? ".18" : "1";
+    arrow.classList.toggle("on", mode === "both");
+    Object.keys(btns).forEach(function(k){ btns[k].classList.toggle("on", k === mode); });
+    if (mode === "week") read.innerHTML = "<b>只看周线</b>：能看到\"多头第一吻\"，但这一吻的跌幅太小，走不出背驰结构 —— 在周线上无法确认买点。";
+    if (mode === "day") read.innerHTML = "<b>只看日线</b>：同一段走势在日线里是明显的空头排列，三次吻之后第三次出现背驰 —— 日线第一类买点清晰可见。";
+    if (mode === "both") read.innerHTML = "<b>两级并列</b>：周线的第二类买点，就是日线的第一类买点。大级别看不出结构时，降低一个级别去找。";
+  }
+  btns.both.addEventListener("click", function(){ show("both"); });
+  btns.week.addEventListener("click", function(){ show("week"); });
+  btns.day.addEventListener("click", function(){ show("day"); });
+
+  var p = player([
+    { ids:["arrowL"], text:"<b>第 1 步</b>　周线上出现多头排列后的第一次吻，其后的下跌幅度很小。" },
+    { ids:[], text:"<b>第 2 步</b>　放大到日线：同一段下跌在日线上是明显的空头排列，出现了三次吻。" },
+    { ids:[], text:"<b>第 3 步</b>　前两次吻之后都没有背驰，第三次吻之后出现明显背驰。" },
+    { ids:[], text:"<b>第 4 步 · 定律</b>　日线的第一类买点成立 —— 而它在周线上对应的，就是第二类买点。" }
+  ], read, null);
+  document.getElementById("playLaw").addEventListener("click", p.play);
+})();
+
+/* ---- 演示 3：短差程序 ---- */
+(function(){
+  var read = document.getElementById("readS");
+  read.setAttribute("data-base", read.innerHTML);
+  var bar = document.getElementById("posBar");
+  var txt = document.getElementById("posTxt");
+  function setPos(pct){
+    var h = Math.round(pct * 1.2);
+    bar.setAttribute("height", h);
+    bar.setAttribute("y", 250 - h);
+    txt.textContent = pct + "%";
+  }
+  var p = player([
+    { ids:[], fn:function(){ setPos(100); }, text:"<b>起点</b>　周线第一类买点介入，满仓持有。此后要盯的是<em>日线</em>的第一类卖点。" },
+    { ids:["s1"], fn:function(){ setPos(40); }, text:"<b>卖 ① · 减仓</b>　日线出现第一类卖点（多头排列多次吻后背驰），先减仓回避大调整 —— 周线上这个调整不一定需要参与。" },
+    { ids:["s2"], fn:function(){ setPos(100); }, text:"<b>买 ② · 回补</b>　日线第一类买点出现，把减掉的仓位补回来。" },
+    { ids:["s3"], fn:function(){ setPos(40); }, text:"<b>卖 ③ · 再减</b>　又一次日线第一类卖点，同样先减仓。" },
+    { ids:["s4"], fn:function(){ setPos(100); }, text:"<b>买 ④ · 回补</b>　日线第一类买点出现，回补。" },
+    { ids:["s5","s6"], fn:function(){ setPos(100); }, text:"<b>卖 ⑤ 与买 ⑥</b>　再来一轮减仓与回补；买 ⑥ 之后，日线上再也没有出现卖点 —— 唯一正确的操作是持有。" },
+    { ids:["hold"], text:"<b>结果</b>　原文说得很干脆：没有卖点就是持有，这就是全部操作。折腾本身不是目的。" }
+  ], read, function(){ setPos(100); });
+  document.getElementById("playS").addEventListener("click", p.play);
+  document.getElementById("resetS").addEventListener("click", p.reset);
+  setPos(100);
+})();
+</script>
+</body>
+</html>

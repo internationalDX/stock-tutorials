@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·10：中枢级别扩张与第三类买卖点</title>
+<meta name="description" content="缠论技术前篇第十讲：中枢延伸、趋势与级别扩张的严格区分，级别延续定理一二，Z 走势段与 GG/DD/ZG/ZD，中心定理一二，第三类买卖点定理与使用要点。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='78' font-size='78'>🌀</text></svg>">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+  .demo{border:1px solid #22303f;border-radius:14px;background:#0d1522;padding:18px 18px 14px;margin:22px 0}
+  .demo-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .dbtn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid #2b3d52;background:#111c2b;color:#9fb3c8;cursor:pointer;transition:all .2s}
+  .dbtn:hover{border-color:#22d3ee;color:#22d3ee}
+  .dbtn.on{background:#22d3ee14;border-color:#22d3ee;color:#22d3ee}
+  .demo-stage{width:100%;overflow:hidden;border-radius:10px;background:#0a121d;border:1px solid #1b2736}
+  .demo-stage svg{display:block;width:100%;height:auto}
+  .demo-caps{display:grid;gap:6px;margin-top:12px}
+  .cap{font-size:12.5px;line-height:1.7;color:#7f93a8;padding:7px 11px;border-left:2px solid #24344a;background:#0b1420;border-radius:0 6px 6px 0;opacity:.35;transition:opacity .35s,border-color .35s,color .35s}
+  .cap.on{opacity:1;border-left-color:#22d3ee;color:#c7d6e5}
+  .demo-readout{margin-top:11px;font-size:13px;color:#8fa6bb;line-height:1.75;min-height:3.4em;border-top:1px dashed #22303f;padding-top:10px}
+  .demo-readout b{color:#22d3ee}
+  .grp{transition:opacity .45s}
+  .ln{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .on .ln{stroke-dasharray:none}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+  .card{border:1px solid #22303f;border-radius:12px;padding:14px 16px;background:#0d1522}
+  .card h4{margin:0 0 8px;font-size:14px;color:#c7d6e5}
+  .card p{margin:0;font-size:13px;line-height:1.8;color:#8fa6bb}
+  table.table-wrap{width:100%}
+  .sup{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid #7c5a1e;color:#e0b153;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow"></div>
+<nav class="topnav">
+  <span class="brand">🌀 缠论 · 技·10</span>
+  <div class="links">
+    <a href="#extend">三种情形</a>
+    <a href="#theorem">级别延续定理</a>
+    <a href="#zn">Z 走势段</a>
+    <a href="#third">第三类买卖点</a>
+    <a href="#use">使用要点</a>
+    <a href="./index.html">缠论目录</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·10</div>
+  <h1>中枢级别扩张与第三类买卖点</h1>
+  <p class="lead">中枢走完之后只有两种可能：延伸，或产生新的同级别中枢。但还有第三种状态——两个中枢的<strong>波动区间</strong>发生了交叉，于是级别升了一档。这一讲把三者严格区分，并由此给出第三类买卖点。</p>
+  <div class="hero-meta">
+    <span>原文：教你炒股票 20</span>
+    <span>类型：定义 · 定理 · 买卖点</span>
+    <span>难度：★★★★</span>
+  </div>
+</header>
+
+<main>
+<section class="section" id="extend">
+  <h2>一、三种情形必须严格区分</h2>
+  <p>中枢由前三个连续次级别走势类型的重叠部分确定。此后：</p>
+  <div class="grid2">
+    <div class="card"><h4>① 延伸</h4><p>围绕中枢的前后两个次级波动，<b>至少有一个触及中枢区间</b>。否则必然产生新的三段重叠、离开原中枢，与延伸矛盾。</p></div>
+    <div class="card"><h4>② 新的同级别中枢（趋势）</h4><p>新中枢与前一中枢<b>没有任何重叠</b>，连「围绕中枢产生的任何瞬间波动」之间也不能重叠。这才是同级别趋势。</p></div>
+    <div class="card"><h4>③ 级别扩张</h4><p>新中枢本身不与前中枢重叠，但它<b>围绕自身的波动触及了前中枢延伸时的某个瞬间波动区间</b>。此时不构成趋势，只产生一个<b>更大级别</b>的中枢。</p></div>
+    <div class="card"><h4>④ 一句话记法</h4><p>看的是「波动区间」有没有交叉，而不是「中枢矩形」有没有交叉。矩形分开、波动交叉——级别升档。</p></div>
+  </div>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="mv1">延伸</button>
+      <button class="dbtn" id="mv2">趋势（无重叠）</button>
+      <button class="dbtn" id="mv3">级别扩张（波动交叉）</button>
+      <button class="dbtn" id="mplay">逐步播放</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 300" preserveAspectRatio="xMidYMid meet">
+        <g id="mA">
+          <text x="20" y="28" fill="#5d7186" font-size="12">① 延伸：每次波动都回到中枢区间</text>
+          <rect x="150" y="130" width="540" height="70" fill="#22d3ee0f" stroke="#22d3ee55" stroke-dasharray="4 4" rx="4"/>
+          <text x="150" y="122" fill="#22d3ee" font-size="11">ZG</text>
+          <text x="150" y="218" fill="#22d3ee" font-size="11">ZD</text>
+          <path class="ln" id="aP1" d="M60 200 L110 165 L150 150 L210 205 L270 140 L330 200 L390 150 L450 205 L510 145 L570 200 L630 155 L690 190" stroke="#e0b153"/>
+          <circle id="aK1" cx="210" cy="205" r="4" fill="#22d3ee" opacity="0"/>
+          <circle id="aK2" cx="270" cy="140" r="4" fill="#22d3ee" opacity="0"/>
+          <text id="aT1" x="300" y="250" fill="#7f93a8" font-size="12" opacity="0">波动始终触及 ZD–ZG → 只有延伸，级别不变</text>
+          <g id="aG3" opacity="0">
+            <text x="600" y="60" fill="#e0b153" font-size="11">中枢未被破坏</text>
+          </g>
+        </g>
+        <g id="mB" opacity="0">
+          <text x="20" y="28" fill="#5d7186" font-size="12">② 趋势：两个同级别中枢，任何波动都不重叠</text>
+          <rect x="60" y="190" width="200" height="60" fill="#22d3ee0f" stroke="#22d3ee55" stroke-dasharray="4 4" rx="4"/>
+          <text x="60" y="182" fill="#22d3ee" font-size="11">中枢 1</text>
+          <rect x="420" y="90" width="200" height="60" fill="#ff6b7a0f" stroke="#ff6b7a66" stroke-dasharray="4 4" rx="4"/>
+          <text x="420" y="82" fill="#ff6b7a" font-size="11">中枢 2</text>
+          <path class="ln" id="bP1" d="M60 220 L130 205 L200 235 L280 170 L340 140 L420 145 L480 110 L540 135 L600 105 L660 120 L720 100" stroke="#e0b153"/>
+          <line id="bL1" x1="420" y1="170" x2="620" y2="170" stroke="#5d7186" stroke-dasharray="3 4" opacity="0"/>
+          <text id="bT1" x="430" y="188" fill="#5d7186" font-size="11" opacity="0">前中枢上方边界与后中枢下方区间不接触</text>
+          <text id="bT2" x="230" y="70" fill="#7f93a8" font-size="12" opacity="0">同级别趋势：两个中枢依次抬高，互不重叠</text>
+        </g>
+        <g id="mC" opacity="0">
+          <text x="20" y="28" fill="#5d7186" font-size="12">③ 级别扩张：中枢不相交，但波动区间交叉</text>
+          <rect x="60" y="200" width="200" height="60" fill="#22d3ee0f" stroke="#22d3ee55" stroke-dasharray="4 4" rx="4"/>
+          <text x="60" y="192" fill="#22d3ee" font-size="11">中枢 1</text>
+          <rect x="430" y="110" width="200" height="55" fill="#ff6b7a0f" stroke="#ff6b7a66" stroke-dasharray="4 4" rx="4"/>
+          <text x="430" y="102" fill="#ff6b7a" font-size="11">中枢 2</text>
+          <path class="ln" id="cP1" d="M60 230 L130 215 L200 245 L290 175 L340 150 L400 160 L430 135 L500 145 L560 130 L620 140 L700 125" stroke="#e0b153"/>
+          <rect id="cR1" x="290" y="160" width="80" height="60" fill="#e0b15322" stroke="#e0b153" stroke-dasharray="3 3" opacity="0"/>
+          <text id="cT1" x="250" y="168" fill="#e0b153" font-size="11" opacity="0">波动区间重叠</text>
+          <text id="cT2" x="330" y="70" fill="#7f93a8" font-size="12" opacity="0">不构成趋势 → 只产生一个更大级别的中枢</text>
+        </g>
+      </svg>
+    </div>
+    <div class="demo-caps" id="capsA">
+      <div class="cap" id="ca1">情形一：价格在 ZD–ZG 之间反复穿越，每个次级波动都触及中枢区间。</div>
+      <div class="cap" id="ca2">情形二：中枢矩形不相交，连围绕中枢的瞬间波动也不接触 → 同级别趋势成立。</div>
+      <div class="cap" id="ca3">情形三：中枢矩形不相交，但围绕后中枢的波动触及了前中枢延伸时的一个波动区间（黄色块）。</div>
+      <div class="cap" id="ca4">结果差别很大：情形二是「同级别趋势的延伸」，情形三是「级别升了一档」。</div>
+    </div>
+    <div class="demo-readout" id="readA">选择上方任一情形，或点「逐步播放」逐条看判定过程。</div>
+  </div>
+
+  <div class="callout info">
+    <strong>原文的涨停例子</strong>：开盘即封涨停，只是「一分钟中枢的延伸」，无论封多久都不会产生更大级别中枢；第二天继续一字涨停，形成一分钟级别的趋势，这个趋势可以无限延伸——只要始终只形成一个一分钟中枢，涨停多少天也构不成五分钟中枢。<b>除非中途打开涨停</b>（出现能触及前中枢波动区间的波动），才可能升档。极端如「每天只成交一次的庄股」同理。
+  </div>
+</section>
+
+<section class="section" id="theorem">
+  <h2>二、两条级别延续定理</h2>
+  <div class="grid2">
+    <div class="card"><h4>定理一：更大级别中枢产生前，该级别走势延续</h4><p>也就是说，在没有出现更大级别中枢之前，走势只能是「只具备该级别中枢的盘整或趋势」的延续。<br>原文的用法：日线中枢都没出现过，就担心周线级别见顶，是次序搞反了——要结束，先得形成更大级别的中枢。</p></div>
+    <div class="card"><h4>定理二：级别扩张的充要条件</h4><p>更大级别中枢产生，<b>当且仅当</b>围绕连续两个同级别中枢所产生的<b>波动区间发生重叠</b>。<br>恒星比喻：中枢像恒星、围绕它的波动像行星；两个恒星系统要合成更大的系统，必须先让外围行星之间发生关系。</p></div>
+  </div>
+  <div class="callout warn">
+    这两条定理的用处不是「预测顶底」，而是给走势的改变一个<b>预先可判定的界</b>：在波动区间没交叉之前，任何「这里一定是大顶」的说法都缺乏结构依据。
+  </div>
+</section>
+
+<section class="section" id="zn">
+  <h2>三、Z 走势段与中枢中心定理</h2>
+  <p>把中枢的形成方向理清，公式可以大幅简化：回升形成的中枢有 <code>a1=b1, b2=c2</code>，回调形成的中枢有 <code>a2=b2, b1=c1</code>，两种情况都能化简为 <code>[max(a2,c2), min(a1,c1)]</code>。</p>
+  <p>与中枢形成方向一致的次级别走势段，记为 <b>Z 走势段</b>（Zn），高低点记为 gn、dn。在此基础上定义四个指标与中枢区间：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>记号</th><th>含义</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td>GG</td><td>max(gn)</td><td>中枢所有 Z 段的最高点</td></tr>
+        <tr><td>G</td><td>min(gn)</td><td>Z 段高点中的最低者</td></tr>
+        <tr><td>DD</td><td>min(dn)</td><td>中枢所有 Z 段的最低点</td></tr>
+        <tr><td>D</td><td>max(dn)</td><td>Z 段低点中的最高者</td></tr>
+        <tr><td>ZG</td><td>min(g1, g2)</td><td>中枢区间上沿</td></tr>
+        <tr><td>ZD</td><td>max(d1, d2)</td><td>中枢区间下沿</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4>中心定理一：延伸的判据</h4><p>中枢延伸 ⟺ 任意区间 [dn, gn] 与 [ZD, ZG] 有重叠。<br>反之，只要存在某个 Zn 使 <code>dn &gt; ZG</code> 或 <code>gn &lt; ZD</code>，就必然产生更高级别的中枢，或形成趋势及其延续。</p></div>
+    <div class="card"><h4>中心定理二：两个中枢的关系</h4><p><code>后GG &lt; 前DD</code> ⟺ 下跌及延续；<code>后DD &gt; 前GG</code> ⟺ 上涨及延续；<br><code>后ZG &lt; 前ZD 且 后GG ≥ 前DD</code>，或 <code>后ZD &gt; 前ZG 且 后DD ≤ 前GG</code> ⟺ 形成更高级别的中枢。</p></div>
+  </div>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="mw1">上涨延续</button>
+      <button class="dbtn" id="mw2">下跌延续</button>
+      <button class="dbtn" id="mw3">形成高级别中枢</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 300" preserveAspectRatio="xMidYMid meet">
+        <line x1="40" y1="270" x2="800" y2="270" stroke="#1b2736"/>
+        <text x="46" y="250" fill="#4b5c6e" font-size="11">前中枢</text>
+        <text x="520" y="250" fill="#4b5c6e" font-size="11">后中枢</text>
+        <rect x="80" y="180" width="200" height="60" fill="#22d3ee12" stroke="#22d3ee66" rx="3"/>
+        <text x="80" y="174" fill="#22d3ee" font-size="10">前GG</text>
+        <text x="80" y="258" fill="#22d3ee" font-size="10">前DD</text>
+        <g id="wUp" opacity="0">
+          <rect x="520" y="70" width="200" height="60" fill="#ff6b7a12" stroke="#ff6b7a66" rx="3"/>
+          <text x="520" y="64" fill="#ff6b7a" font-size="10">后DD</text>
+          <line x1="300" y1="70" x2="520" y2="70" stroke="#2ee6a8" stroke-dasharray="4 4"/>
+          <text x="330" y="120" fill="#2ee6a8" font-size="12">后DD &gt; 前GG → 上涨及延续</text>
+        </g>
+        <g id="wDown" opacity="0">
+          <rect x="520" y="185" width="200" height="60" fill="#ff6b7a12" stroke="#ff6b7a66" rx="3"/>
+          <text x="520" y="178" fill="#ff6b7a" font-size="10">后GG</text>
+          <line x1="300" y1="195" x2="520" y2="195" stroke="#ff6b7a" stroke-dasharray="4 4"/>
+          <text x="330" y="230" fill="#ff6b7a" font-size="12">后GG &lt; 前DD → 下跌及延续</text>
+        </g>
+        <g id="wMix" opacity="0">
+          <rect x="520" y="120" width="200" height="60" fill="#e0b15318" stroke="#e0b15388" rx="3"/>
+          <text x="520" y="114" fill="#e0b153" font-size="10">后GG</text>
+          <rect x="290" y="110" width="220" height="80" fill="#e0b15322" stroke="#e0b153" stroke-dasharray="3 3"/>
+          <text x="300" y="104" fill="#e0b153" font-size="11">波动区间重叠带</text>
+          <text x="330" y="215" fill="#e0b153" font-size="12">区间交叉 → 形成更高级别的中枢</text>
+        </g>
+      </svg>
+    </div>
+    <div class="demo-readout" id="readW">图中越靠上表示价格越高。切换三种关系，看两个中枢的波动区间是否接触。</div>
+  </div>
+</section>
+
+<section class="section" id="third">
+  <h2>四、第三类买卖点定理</h2>
+  <div class="callout info">
+    <strong>定理</strong>：一个次级别走势向上离开中枢，随后以一个次级别走势回试，<b>低点不跌破 ZG</b>，构成第三类买点；向下离开中枢后回抽，<b>高点不升破 ZD</b>，构成第三类卖点。
+  </div>
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="mt1">三买成立</button>
+      <button class="dbtn" id="mt2">三买不成立（跌回 ZG 之下）</button>
+      <button class="dbtn" id="mt3">三卖成立</button>
+      <button class="dbtn" id="mplay2">逐步播放</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 300" preserveAspectRatio="xMidYMid meet">
+        <rect x="80" y="150" width="240" height="70" fill="#22d3ee10" stroke="#22d3ee55" stroke-dasharray="4 4" rx="4"/>
+        <text x="80" y="144" fill="#22d3ee" font-size="11">ZG</text>
+        <text x="80" y="238" fill="#22d3ee" font-size="11">ZD</text>
+        <line x1="60" y1="150" x2="800" y2="150" stroke="#22d3ee55" stroke-dasharray="3 5"/>
+        <line x1="60" y1="220" x2="800" y2="220" stroke="#22d3ee33" stroke-dasharray="3 5"/>
+        <g id="tA">
+          <path class="ln" d="M60 190 L110 210 L160 175 L210 205 L260 180 L320 150 L360 95 L400 70" stroke="#e0b153"/>
+          <path class="ln" id="taP2" d="M400 70 L450 120 L480 135 L520 110 L560 60 L620 45" stroke="#2ee6a8" opacity="0"/>
+          <circle id="taK1" cx="480" cy="135" r="4.5" fill="#2ee6a8" opacity="0"/>
+          <text id="taT1" x="430" y="165" fill="#2ee6a8" font-size="12" opacity="0">回试低点 135 &gt; ZG 150（价格更高）→ 不跌破</text>
+          <text id="taT2" x="600" y="120" fill="#2ee6a8" font-size="12" opacity="0">三买成立</text>
+        </g>
+        <g id="tB" opacity="0">
+          <path class="ln" d="M60 190 L110 210 L160 175 L210 205 L260 180 L320 150 L360 95 L400 70" stroke="#e0b153"/>
+          <path class="ln" id="tbP2" d="M400 70 L450 130 L490 175 L540 200 L600 230" stroke="#ff6b7a" opacity="0"/>
+          <circle id="tbK1" cx="490" cy="175" r="4.5" fill="#ff6b7a" opacity="0"/>
+          <text id="tbT1" x="430" y="255" fill="#ff6b7a" font-size="12" opacity="0">回试跌回 ZG 之下 → 仍在中枢震荡，不构成三买</text>
+        </g>
+        <g id="tC" opacity="0">
+          <path class="ln" d="M60 180 L110 160 L160 200 L210 170 L260 195 L320 220 L360 275 L400 290" stroke="#e0b153"/>
+          <path class="ln" id="tcP2" d="M400 290 L450 240 L480 228 L520 250 L560 290 L620 300" stroke="#2ee6a8" opacity="0"/>
+          <circle id="tcK1" cx="480" cy="228" r="4.5" fill="#2ee6a8" opacity="0"/>
+          <text id="tcT1" x="430" y="205" fill="#2ee6a8" font-size="12" opacity="0">回抽高点 228 &lt; ZD 220（价格更低）→ 不升破</text>
+          <text id="tcT2" x="600" y="200" fill="#2ee6a8" font-size="12" opacity="0">三卖成立</text>
+        </g>
+      </svg>
+    </div>
+    <div class="demo-caps" id="capsT">
+      <div class="cap on" id="ct1">向上离开中枢，回试低点仍在 ZG 之上 → 第三类买点成立。</div>
+      <div class="cap" id="ct2">向上离开后回试跌回 ZG 之下 → 只是回到中枢震荡，第三类买点不成立。</div>
+      <div class="cap" id="ct3">向下离开中枢，回抽高点未升破 ZD → 第三类卖点成立。</div>
+    </div>
+    <div class="demo-readout" id="readT">注意：<b>必须是第一次</b>回试/回抽，反复回试不算。</div>
+  </div>
+</section>
+
+<section class="section" id="use">
+  <h2>五、使用要点与常见误读</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>要点</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>后知后觉</td><td>第三类买卖点比第一、二类晚；好处是不用陪着盘整耗时间，适合短线、技术熟练的资金。</td></tr>
+        <tr><td>必须是第一次</td><td>不是任何回调回抽都是三买三卖，只有<b>第一次</b>离开后的首次回试有效。</td></tr>
+        <tr><td>后面不必然是趋势</td><td>三买之后也可能进入更大级别的盘整；它之所以仍有价值，是因为即使是盘整也会给出高点。</td></tr>
+        <tr><td>应对办法</td><td>一旦确认没有出现趋势，就在盘整的高点出掉——与第一、二类买点的处理原则一致。</td></tr>
+        <tr><td>案例处理</td><td>原文所举的具体个股与日期（2006–2007 年）本页不复述为操作依据，只保留判定逻辑。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout risk">
+    第三类买卖点是结构判据，不是收益承诺。三买后可能直接进入更大级别盘整，也可能失败；任何按此操作的决策与风险由自己承担，本页不构成投资建议。
+  </div>
+</section>
+
+<section class="section" id="bridge">
+  <h2>六、留给自己的两道题</h2>
+  <ol class="step-list">
+    <li>第三类买卖点，是否可能和同级别的第二类买卖点重合？</li>
+    <li>若某只大盘股在某日构成日线三买后一路走强，后来又出现一次「回抽不破 ZD」——那还算三买吗？（提示：看是不是第一次）</li>
+  </ol>
+  <p>下一篇进入第一课的技术核心：<a href="./fenxing.html">分型</a>——把「三根 K 线定顶底」讲成可执行的判定，包含包含处理与真假分型的量化门槛。</p>
+
+  <div class="lesson-nav">
+    <a href="./guanjian.html">← 技·9：学习方法与三个系统</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./fenxing.html">第一课 分型 →</a>
+  </div>
+</section>
+</main>
+
+<footer class="mfoot">
+  <p>本站为个人学习整理，原文版权归原作者。理性看待，独立判断。</p>
+  <p>© <span id="js-year">2026</span> 缠论学习笔记 · 技术前篇 技·10</p>
+</footer>
+
+<script>
+document.getElementById("js-year").textContent = new Date().getFullYear();
+
+var timers = [];
+function clearAll(){ timers.forEach(clearTimeout); timers = []; }
+window.addEventListener("beforeunload", clearAll);
+
+/* 演示一：三种情形 */
+(function(){
+  var A = document.getElementById("mA"), B = document.getElementById("mB"), C = document.getElementById("mC");
+  var caps = { one: ["ca1","ca4"], two: ["ca2","ca4"], three: ["ca3","ca4"] };
+  var read = document.getElementById("readA");
+  var texts = {
+    one: "<b>延伸</b>　价格在 ZD–ZG 之间反复穿越，每个次级波动都与中枢区间重叠 → 只有一个中枢，级别不变。",
+    two: "<b>趋势</b>　两个同级别中枢依次抬高，中枢矩形不交、围绕它们的任何瞬间波动也不接触 → 同级别上涨。",
+    three: "<b>级别扩张</b>　中枢矩形不交，但围绕后中枢的波动碰到了前中枢延伸时的波动区间（黄色块）→ 不构成趋势，而是形成一个更大级别的中枢。"
+  };
+  var mode = "one";
+  function show(m){
+    mode = m;
+    A.setAttribute("opacity", m === "one" ? "1" : "0");
+    B.setAttribute("opacity", m === "two" ? "1" : "0");
+    C.setAttribute("opacity", m === "three" ? "1" : "0");
+    ["ca1","ca2","ca3","ca4"].forEach(function(id){
+      var e = document.getElementById(id);
+      e.classList.toggle("on", caps[m].indexOf(id) >= 0);
+    });
+    read.innerHTML = texts[m];
+    var ids = m === "one" ? ["aK1","aK2","aT1"] : m === "two" ? ["bL1","bT1","bT2"] : ["cR1","cT1","cT2"];
+    ids.forEach(function(id){ var e = document.getElementById(id); if (e) e.setAttribute("opacity", "0"); });
+  }
+  document.getElementById("mv1").addEventListener("click", function(){ show("one"); });
+  document.getElementById("mv2").addEventListener("click", function(){ show("two"); });
+  document.getElementById("mv3").addEventListener("click", function(){ show("three"); });
+  document.getElementById("mplay").addEventListener("click", function(){
+    clearAll();
+    var ids = mode === "one" ? ["aK1","aK2","aT1"] : mode === "two" ? ["bL1","bT1","bT2"] : ["cR1","cT1","cT2"];
+    ids.forEach(function(id){ var e = document.getElementById(id); if (e) e.setAttribute("opacity", "0"); });
+    ids.forEach(function(id, k){
+      timers.push(setTimeout(function(){
+        var e = document.getElementById(id); if (e) e.setAttribute("opacity", "1");
+      }, k * 1100));
+    });
+  });
+  show("one");
+})();
+
+/* 演示二：中心定理二的关系 */
+(function(){
+  var up = document.getElementById("wUp"), dn = document.getElementById("wDown"), mx = document.getElementById("wMix");
+  var read = document.getElementById("readW");
+  var texts = {
+    up: "<b>后DD &gt; 前GG</b>　后中枢的最低点仍高于前中枢的最高点 → 两个中枢的波动区间完全不接触 → 上涨及延续。",
+    dn: "<b>后GG &lt; 前DD</b>　后中枢的最高点低于前中枢的最低点 → 下跌及延续。",
+    mx: "区间<b>交叉</b>　后中枢与前中枢的波动区间发生重叠（黄色带）→ 形成更高级别的中枢，而不是同级别趋势。"
+  };
+  function show(m){
+    up.setAttribute("opacity", m === "up" ? "1" : "0");
+    dn.setAttribute("opacity", m === "dn" ? "1" : "0");
+    mx.setAttribute("opacity", m === "mx" ? "1" : "0");
+    read.innerHTML = texts[m];
+  }
+  document.getElementById("mw1").addEventListener("click", function(){ show("up"); });
+  document.getElementById("mw2").addEventListener("click", function(){ show("dn"); });
+  document.getElementById("mw3").addEventListener("click", function(){ show("mx"); });
+  show("up");
+})();
+
+/* 演示三：第三类买卖点 */
+(function(){
+  var A = document.getElementById("tA"), B = document.getElementById("tB"), C = document.getElementById("tC");
+  var read = document.getElementById("readT");
+  var texts = {
+    buy: "向上离开中枢 → 回试低点仍在 ZG 之上 → <b>第三类买点成立</b>。要点：这是第一次回试。",
+    fail: "向上离开后回试跌回 ZG 之下 → 只是回到原中枢震荡，<b>三买不成立</b>，级别没变。",
+    sell: "向下离开中枢 → 回抽高点未升破 ZD → <b>第三类卖点成立</b>。"
+  };
+  var mode = "buy";
+  function show(m){
+    mode = m;
+    clearAll();
+    A.setAttribute("opacity", m === "buy" ? "1" : "0");
+    B.setAttribute("opacity", m === "fail" ? "1" : "0");
+    C.setAttribute("opacity", m === "sell" ? "1" : "0");
+    ["ct1","ct2","ct3"].forEach(function(id){ document.getElementById(id).classList.remove("on"); });
+    document.getElementById(m === "buy" ? "ct1" : m === "fail" ? "ct2" : "ct3").classList.add("on");
+    read.innerHTML = texts[m];
+    var ids = m === "buy" ? ["taP2","taK1","taT1","taT2"] : m === "fail" ? ["tbP2","tbK1","tbT1"] : ["tcP2","tcK1","tcT1","tcT2"];
+    ids.forEach(function(id){ var e = document.getElementById(id); if (e) e.setAttribute("opacity", "0"); });
+    return ids;
+  }
+  document.getElementById("mt1").addEventListener("click", function(){ show("buy"); });
+  document.getElementById("mt2").addEventListener("click", function(){ show("fail"); });
+  document.getElementById("mt3").addEventListener("click", function(){ show("sell"); });
+  document.getElementById("mplay2").addEventListener("click", function(){
+    var ids = show(mode);
+    ids.forEach(function(id, k){
+      timers.push(setTimeout(function(){
+        var e = document.getElementById(id); if (e) e.setAttribute("opacity", "1");
+      }, k * 1150));
+    });
+  });
+  show("buy");
+})();
+</script>
+</body>
+</html>

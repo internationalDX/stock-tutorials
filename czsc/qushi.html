@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·5：没有趋势，没有背驰</title>
+<meta name="description" content="《教你炒股票15》导读：上涨/下跌/盘整的严格定义；高低点必须用均线的吻过滤；CZSC 趋势力度（面积）与趋势平均力度如何定义背驰。">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+.demo{margin:22px 0 10px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(160deg,rgba(10,20,24,.85),rgba(5,7,14,.85));padding:18px}
+.dstage{position:relative;border-radius:10px;background:rgba(2,6,12,.7);border:1px solid rgba(90,209,196,.15);overflow:hidden}
+.dstage svg{display:block;width:100%;height:auto}
+.dctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.dbtn{font-family:var(--mono);font-size:12px;padding:7px 14px;border-radius:8px;cursor:pointer;border:1px solid rgba(90,209,196,.3);background:rgba(90,209,196,.06);color:#a9bccd;transition:all .18s}
+.dbtn:hover{border-color:rgba(90,209,196,.6);color:#d7e3ee}
+.dbtn.on{background:rgba(90,209,196,.16);border-color:#5ad1c4;color:#eaf6f4;box-shadow:0 0 12px rgba(90,209,196,.25)}
+.dread{margin-top:12px;font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--muted);min-height:52px}
+.dread b{color:var(--text)}
+.anim{opacity:0;transition:opacity .5s ease}
+.anim.on{opacity:1}
+.grp{transition:opacity .35s ease}
+.arrow{stroke-dasharray:5 5;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-10}}
+.pulse{animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{0%,100%{opacity:.35}50%{opacity:1}}
+.lesson-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:10px 0 0;padding:16px 0 0;border-top:1px solid var(--border);font-family:var(--mono);font-size:12px}
+.lesson-nav a{color:var(--cyan);text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.4)}
+.lesson-nav a:hover{border-bottom-style:solid}
+.lesson-nav span{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">🌀 缠论 · 技术前篇</span>
+    <div class="nav-links">
+      <a href="#classify">三种分类</a>
+      <a href="#filter">用吻过滤</a>
+      <a href="#force">趋势力度</a>
+      <a href="#macd">附注</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·5</div>
+  <h1>没有趋势，没有背驰</h1>
+  <p>《教你炒股票》第 15 篇。上一篇反复用到"背驰"却没给定义，这一篇补齐：<strong>先用高低点把走势分成三类，再用均线的"吻"过滤高低点，最后用两吻之间的面积定义力度</strong>。盘整里没有背驰，这句话是全篇的骨架。</p>
+</header>
+
+<div class="wrap">
+
+  <section class="section" id="classify">
+    <h2>三种分类：上涨、下跌、盘整</h2>
+    <p class="section-sub">"所有走势都可以分解成这三种情况"</p>
+
+    <p>原文说，市场里唯一"不患"（不变）的东西，就是走势只有三种：上涨、下跌、盘整。无论主力、散户还是庄家，都逃不过这三种分类交织成的走势。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>类型</th><th>定义（原文）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>上涨</td><td>最近一个高点比前一高点高，且最近一个低点比前一低点高</td></tr>
+          <tr><td>下跌</td><td>最近一个高点比前一高点低，且最近一个低点比前一低点低</td></tr>
+          <tr><td>盘整</td><td>高点比前一高点高 <b>且</b> 低点比前一低点低；或者高点更低 <b>且</b> 低点更高</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>注意：所有分类都建立在<b>一定周期的图表</b>上——日线上的盘整，在 30 分钟图上可能就是上涨或下跌。换下面的按钮看四种形态的高低点关系：</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 250" role="img" aria-label="上涨、下跌、盘整四种形态的高低点判定">
+          <g font-family="monospace">
+            <g class="grp" id="cUp">
+              <polyline points="70,170 140,110 200,140 280,80 360,116 450,54 540,92 620,40" fill="none" stroke="#2ee6a8" stroke-width="2"/>
+              <circle cx="280" cy="80" r="4" fill="#ffd166"/><circle cx="450" cy="54" r="4" fill="#ffd166"/>
+              <circle cx="360" cy="116" r="4" fill="#7dd3fc"/><circle cx="540" cy="92" r="4" fill="#7dd3fc"/>
+              <line class="arrow" x1="288" y1="80" x2="442" y2="56" stroke="#ffd166" stroke-width="1.4"/>
+              <line class="arrow" x1="368" y1="116" x2="532" y2="94" stroke="#7dd3fc" stroke-width="1.4"/>
+              <text x="360" y="222" fill="#2ee6a8" font-size="12" text-anchor="middle">上涨：高点更高，低点也更高</text>
+            </g>
+            <g class="grp" id="cDown" style="opacity:0">
+              <polyline points="70,80 140,140 200,110 280,170 360,134 450,196 540,158 620,210" fill="none" stroke="#ff6b7a" stroke-width="2"/>
+              <circle cx="280" cy="170" r="4" fill="#ffd166"/><circle cx="450" cy="196" r="4" fill="#ffd166"/>
+              <circle cx="360" cy="134" r="4" fill="#7dd3fc"/><circle cx="540" cy="158" r="4" fill="#7dd3fc"/>
+              <line class="arrow" x1="288" y1="170" x2="442" y2="194" stroke="#ffd166" stroke-width="1.4"/>
+              <line class="arrow" x1="368" y1="134" x2="532" y2="156" stroke="#7dd3fc" stroke-width="1.4"/>
+              <text x="360" y="222" fill="#ff6b7a" font-size="12" text-anchor="middle">下跌：高点更低，低点也更低</text>
+            </g>
+            <g class="grp" id="cWide" style="opacity:0">
+              <polyline points="70,130 160,70 240,190 340,60 430,200 530,64 620,180" fill="none" stroke="#a78bfa" stroke-width="2"/>
+              <circle cx="240" cy="60" r="4" fill="#ffd166"/><circle cx="430" cy="64" r="4" fill="#ffd166"/>
+              <circle cx="340" cy="190" r="4" fill="#7dd3fc"/><circle cx="530" cy="180" r="4" fill="#7dd3fc"/>
+              <text x="360" y="232" fill="#a78bfa" font-size="12" text-anchor="middle">盘整（扩张）：高点更高，低点更低</text>
+            </g>
+            <g class="grp" id="cNarrow" style="opacity:0">
+              <polyline points="70,60 150,190 230,84 330,176 420,100 500,164 580,112 640,156" fill="none" stroke="#a78bfa" stroke-width="2"/>
+              <circle cx="230" cy="84" r="4" fill="#ffd166"/><circle cx="420" cy="100" r="4" fill="#ffd166"/>
+              <circle cx="330" cy="176" r="4" fill="#7dd3fc"/><circle cx="500" cy="164" r="4" fill="#7dd3fc"/>
+              <text x="360" y="232" fill="#a78bfa" font-size="12" text-anchor="middle">盘整（收敛）：高点更低，低点更高</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn on" id="bUp" type="button">上涨</button>
+        <button class="dbtn" id="bDown" type="button">下跌</button>
+        <button class="dbtn" id="bWide" type="button">盘整 · 扩张</button>
+        <button class="dbtn" id="bNarrow" type="button">盘整 · 收敛</button>
+      </div>
+      <div class="dread" id="readA">黄点是高点、蓝点是低点，虚线箭头表示"与上一个高低点比较"的方向。四种形态穷尽了所有可能。</div>
+    </div>
+  </section>
+
+  <section class="section" id="filter">
+    <h2>高低点必须用"吻"过滤</h2>
+    <p class="section-sub">"只有在吻前后出现的高、低点才有意义"</p>
+
+    <p>原文说，操作的关键不是记住定义，而是能把握高低点。难点在于：<b>高低点是有级别的</b>——30 分钟图上看到的高点，在周线图上可能什么都没看到。所以必须用均线系统过滤：只有当走势突破了均线，期间的转折点才算本级别的高点或低点。</p>
+
+    <p>而"吻"本身，就是按<b>对原趋势的反抗程度</b>分类的：连短期均线都没突破，期间的高低点在本级别没有意义；突破短期但破不了长期，是飞吻；突破长期立刻形成陷阱，是唇吻；突破长期并出现反复，是湿吻。切换下面的按钮看反抗力度的差别：</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 240" role="img" aria-label="三种吻对应的反抗力度差别">
+          <g font-family="monospace">
+            <path id="kLong" d="" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
+            <path id="kShort" d="" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linecap="round"/>
+            <text id="kName" x="60" y="34" fill="#eaf6f4" font-size="12">飞吻</text>
+            <rect x="150" y="24" width="220" height="12" rx="6" fill="rgba(90,209,196,.12)"/>
+            <rect id="kBar" x="150" y="24" width="30" height="12" rx="6" fill="#5ad1c4"/>
+            <text id="kBarTxt" x="384" y="34" fill="#8fa3b8" font-size="10.5">反抗力度：弱</text>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn on" id="f1" type="button">飞吻</button>
+        <button class="dbtn" id="f2" type="button">唇吻</button>
+        <button class="dbtn" id="f3" type="button">湿吻</button>
+      </div>
+      <div class="dread" id="readB">飞吻：短期均线只是走平，完全没有突破长期均线——反抗力度最弱。</div>
+    </div>
+
+    <div class="callout warn">
+      <b>一切的转折，基本都从湿吻开始</b>
+      原文的原文如此。飞吻、唇吻只是趋势内部的小插曲；只有湿吻代表了足够强的反抗力度，才有可能是转折的起点。
+    </div>
+  </section>
+
+  <section class="section" id="force">
+    <h2>CZSC 趋势力度：用面积定义背驰</h2>
+    <p class="section-sub">"前一吻的结束与后一吻开始，由短期均线与长期均线相交所形成的面积"</p>
+
+    <p>转折只有两种：湿吻后继续原趋势形成陷阱、再回头转折；或者出现盘整，以时间换空间。第一种的最大标志就是<b>背驰</b>。原文强调：<b>没有趋势，没有背驰</b>——盘整里无所谓背驰。</p>
+
+    <p>背驰的判据是两个"吻"之间的面积。逐步播放看面积怎么比：</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 280" role="img" aria-label="两吻之间的面积对比与背驰判定">
+          <g font-family="monospace">
+            <polyline points="56,60 110,104 150,138 190,142 230,146 270,134 300,124 340,150 380,166" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
+            <polyline points="56,88 110,126 150,138 200,150 240,152 280,140 300,126 340,140 380,152" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="150" cy="138" r="4" fill="#ffd166"/><text x="150" y="126" fill="#ffd166" font-size="10" text-anchor="middle">吻 1</text>
+            <circle cx="300" cy="125" r="4" fill="#ffd166"/><text x="300" y="113" fill="#ffd166" font-size="10" text-anchor="middle">吻 2</text>
+
+            <path class="anim" id="ar1" d="M150,142 L200,151 L240,153 L280,141 L300,127 L300,146 L270,135 L230,147 L190,143 Z" fill="rgba(255,209,102,.28)" stroke="#ffd166" stroke-width="1"/>
+            <path class="anim" id="ar2" d="M300,127 L340,141 L380,153 L380,167 L340,151 L300,146 Z" fill="rgba(90,209,196,.28)" stroke="#5ad1c4" stroke-width="1"/>
+
+            <g class="anim" id="cmp">
+              <text x="430" y="60" fill="#8fa3b8" font-size="10.5">力度对比</text>
+              <rect x="430" y="72" width="240" height="10" rx="5" fill="rgba(90,209,196,.1)"/>
+              <rect x="430" y="72" width="200" height="10" rx="5" fill="rgba(255,209,102,.55)"/>
+              <text x="676" y="80" fill="#ffd166" font-size="9.5">第一次</text>
+              <rect x="430" y="94" width="240" height="10" rx="5" fill="rgba(90,209,196,.1)"/>
+              <rect x="430" y="94" width="72" height="10" rx="5" fill="rgba(90,209,196,.55)"/>
+              <text x="512" y="102" fill="#5ad1c4" font-size="9.5">第二次（明显更小）</text>
+            </g>
+
+            <g class="anim" id="bd">
+              <line x1="380" y1="166" x2="380" y2="190" stroke="#ff6b7a" stroke-dasharray="3 3"/>
+              <text x="386" y="186" fill="#ff6b7a" font-size="10.5">创新低</text>
+              <text x="230" y="236" fill="#ff6b7a" font-size="11.5">同向趋势中力度减弱 = 背驰</text>
+            </g>
+            <g class="anim" id="avg">
+              <text x="470" y="140" fill="#7dd3fc" font-size="10.5">平均力度 = 面积 ÷ 时间</text>
+              <text x="470" y="158" fill="#8fa3b8" font-size="10">→ 不用等下一吻就能即时比较</text>
+              <text x="470" y="176" fill="#8fa3b8" font-size="10">→ 两线距离缩短 = 底部将成</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn" id="playF" type="button">逐步播放</button>
+        <button class="dbtn" id="resetF" type="button">重置</button>
+      </div>
+      <div class="dread" id="readC">点"逐步播放"：两段同向趋势的面积差，就是背驰的判据。</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>方法</th><th>怎么算</th><th>优点 / 缺点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>CZSC 趋势力度</td><td>两吻之间两均线围成的面积，前后同向趋势比较</td><td>最稳妥；但必须等下一次接吻才能确认，离真正的转折点已有距离</td></tr>
+          <tr><td>CZSC 趋势平均力度</td><td>面积 ÷ 时间（即时可算），再配合两线距离是否缩短</td><td>基本能同步抓住转折点；但风险稍大、技巧要求高</td></tr>
+          <tr><td>低级别确认</td><td>用同一方法到低一级别图里找转折点</td><td>与真正低点距离不大，是最实用的折中</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout info">
+      <b>只关两条均线和走势</b>
+      原文特别说明：这里所有判断只关系两条均线与走势，与任何技术指标无关。纯两条均线的 K 线图，足以应付最复杂的走势。
+    </div>
+  </section>
+
+  <section class="section" id="macd">
+    <h2>文末附注：MACD 定律与三类买卖点</h2>
+    <p class="section-sub">回复里补充的两条经验规则</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 190" role="img" aria-label="第一类买点在零轴下方背驰，第二类买点在首次上零轴后回抽">
+          <g font-family="monospace">
+            <line x1="50" y1="95" x2="690" y2="95" stroke="rgba(90,209,196,.25)"/>
+            <text x="54" y="88" fill="#5b6b85" font-size="10">0 轴</text>
+            <polyline points="70,110 130,140 190,160 250,146 310,120 370,86 430,74 480,92 530,72 600,60 680,48" fill="none" stroke="#5ad1c4" stroke-width="2"/>
+            <circle cx="190" cy="160" r="5" fill="#ffd166"/>
+            <text x="190" y="180" fill="#ffd166" font-size="10.5" text-anchor="middle">第一类买点：0 轴下背驰</text>
+            <circle cx="480" cy="92" r="5" fill="#2ee6a8"/>
+            <text x="480" y="116" fill="#2ee6a8" font-size="10.5" text-anchor="middle">第二类买点：首次上 0 轴后回抽</text>
+            <circle cx="600" cy="60" r="5" fill="#ff6b7a"/>
+            <text x="600" y="46" fill="#ff6b7a" font-size="10.5" text-anchor="middle">第一类卖点：0 轴上背驰</text>
+          </g>
+        </svg>
+      </div>
+      <div class="dread">
+         <b>MACD 定律（原文回复中的表述）</b>：第一类买点都是在 0 轴之下背驰形成的，第二类买点都是第一次上 0 轴后回抽确认形成的；卖点反之。
+      </div>
+    </div>
+
+    <p>原文在回复中还给了三类买卖点的位置描述：趋势完成的转折点是第 1 买卖点；接下来的第一段回抽，是加码与逃跑的时机，为第 2 买卖点；离开中枢后回抽、但回抽的顶点未落回中枢，是最后的机会，为第 3 买卖点。另外它提醒：三角形整理这类形态要直接看图形，不看均线。</p>
+  </section>
+
+  <section class="section" id="habit">
+    <h2>收尾：习惯比技巧重要</h2>
+    <p class="section-sub">"投资市场，习惯是最重要的"</p>
+
+    <p>这一篇的回复里重述了上一篇的退出规则，并补了一句更根本的：<b>要养成完成整个操作的习惯</b>——没有出现卖出信号就一路持有，不要因为"可能换到更好的"而中途换股，即使事后证明换对了，也只是养成了一个坏习惯。</p>
+
+    <p>还有一条关于"破位"的经验：熟悉走势的人不需要等真的跌破前低才反应，一般来说一半的位置就不会跌破，一旦跌破就说明出问题了；而跌破前低后通常会有反抽，那是最后的走人机会。</p>
+  </section>
+
+  <section class="section" id="bridge">
+    <h2>这里已经埋下了第一课的地基</h2>
+    <p class="section-sub">"最近一个高点、最近一个低点"——这些点就是分型</p>
+
+    <p>整篇的定义都建立在"最近一个高点/低点"之上，但原文没有回答一个问题：<b>什么样的三根 K 线才算一个高点</b>。这正是第一课的内容：顶底分型的几何定义、包含关系的合并处理、以及真假分型的量化门槛。没有这一步，"上涨/下跌/盘整"就无从判起。</p>
+
+    <div class="callout info">
+      <b>下一课</b>
+      <a href="./xiaoshui.html">技·6 · 中小资金的高效买卖法</a>：六种组合逐层排除到唯一形态、三步标准程序与卖点反用。之后进入 <a href="./fenxing.html">第一课 · 分型</a>。
+    </div>
+  </section>
+
+  <div class="callout risk">
+    <b>风险提示</b>
+    本页为导读与中性化改写。原文回复中含大盘点位、权证与个股的即时点评，本页只保留方法，不复述具体标的与价位；内容不构成投资建议。
+  </div>
+
+  <div class="lesson-nav">
+    <a href="./maotai.html">← 技·4：背驰判定与买点定律</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./xiaoshui.html">技·6 高效买卖法 →</a>
+  </div>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>
+document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});
+
+/* ---- 演示 A：三种分类 ---- */
+(function(){
+  var cases = [
+    { g:"cUp",     btn:"bUp",     text:"<b>上涨</b>：最近一个高点比前一高点高，且最近一个低点比前一低点高。两个条件必须同时满足。" },
+    { g:"cDown",   btn:"bDown",   text:"<b>下跌</b>：最近一个高点比前一高点低，且最近一个低点比前一低点低。" },
+    { g:"cWide",   btn:"bWide",   text:"<b>盘整（扩张）</b>：高点更高、低点更低 —— 高低点同时向外扩散，谁也没赢。" },
+    { g:"cNarrow", btn:"bNarrow", text:"<b>盘整（收敛）</b>：高点更低、低点更高 —— 高低点同时向内收缩，等待方向选择。" }
+  ];
+  var read = document.getElementById("readA");
+  var groups = cases.map(function(c){ return document.getElementById(c.g); });
+  var btns = cases.map(function(c){ return document.getElementById(c.btn); });
+  function apply(i){
+    groups.forEach(function(g, k){ g.style.opacity = k === i ? "1" : "0"; });
+    btns.forEach(function(b, k){ b.classList.toggle("on", k === i); });
+    read.innerHTML = cases[i].text;
+  }
+  btns.forEach(function(b, i){ b.addEventListener("click", function(){ apply(i); }); });
+  apply(0);
+})();
+
+/* ---- 演示 B：三种吻的反抗力度 ---- */
+(function(){
+  var cases = [
+    { short:"M60,120 C140,116 200,118 250,126 C300,134 340,140 380,128", long:"M60,140 C160,138 260,136 380,132",
+      w:30, name:"飞吻", bar:"反抗力度：最弱（没有突破长期均线）",
+      text:"<b>飞吻</b>：走势突破短期均线却突破不了长期均线，短期均线只是略略走平再回到原趋势——反抗力度最弱。" },
+    { short:"M60,120 C130,130 180,140 210,146 C240,150 250,144 262,138 C300,128 340,120 380,116", long:"M60,140 C150,138 250,136 380,132",
+      w:80, name:"唇吻", bar:"反抗力度：一般（突破长期均线但立刻成陷阱）",
+      text:"<b>唇吻</b>：走势突破长期均线后马上形成陷阱，短期均线贴着长期均线又回去了——有一点力度，但不够。" },
+    { short:"M60,140 C120,110 170,150 220,112 C270,150 320,108 380,120", long:"M60,140 C150,136 250,134 380,130",
+      w:200, name:"湿吻", bar:"反抗力度：足够强（突破长期均线并反复）",
+      text:"<b>湿吻</b>：走势突破长期均线后出现反复缠绕——力度足够强，一切转折基本都从这里开始。" }
+  ];
+  var kShort = document.getElementById("kShort"), kLong = document.getElementById("kLong");
+  var kName = document.getElementById("kName"), kBar = document.getElementById("kBar"), kBarTxt = document.getElementById("kBarTxt");
+  var read = document.getElementById("readB");
+  var btns = [document.getElementById("f1"), document.getElementById("f2"), document.getElementById("f3")];
+  function apply(i){
+    var c = cases[i];
+    kShort.setAttribute("d", c.short);
+    kLong.setAttribute("d", c.long);
+    kName.textContent = c.name;
+    kBar.setAttribute("width", c.w);
+    kBarTxt.textContent = c.bar;
+    read.innerHTML = c.text;
+    btns.forEach(function(b, k){ b.classList.toggle("on", k === i); });
+  }
+  btns.forEach(function(b, i){ b.addEventListener("click", function(){ apply(i); }); });
+  apply(0);
+})();
+
+/* ---- 演示 C：力度面积与背驰 ---- */
+(function(){
+  var read = document.getElementById("readC");
+  read.setAttribute("data-base", read.innerHTML);
+  var timers = [];
+  var steps = [
+    { ids:["ar1"], text:"<b>第 1 步 · 第一次力度</b>　吻 1 结束到吻 2 开始，两条均线之间围出的面积，就是这一段趋势的力度。" },
+    { ids:["ar2"], text:"<b>第 2 步 · 第二次力度</b>　吻 2 到吻 3 之间再围出一块面积——注意它明显比第一块小。" },
+    { ids:["cmp","bd"], text:"<b>第 3 步 · 背驰成立</b>　同向趋势中，后一段力度比前一段弱，而价格还在创新低 —— 这就是背驰，也是转折的最大标志。" },
+    { ids:["avg"], text:"<b>第 4 步 · 更快的办法</b>　面积 ÷ 时间＝平均力度，当下就能比较，不必等下一次接吻；再配合两线距离缩短，底部基本可以同步确认。" }
+  ];
+  function reset(){
+    timers.forEach(clearTimeout); timers = [];
+    ["ar1","ar2","cmp","bd","avg"].forEach(function(id){ document.getElementById(id).classList.remove("on"); });
+    read.innerHTML = read.getAttribute("data-base");
+  }
+  document.getElementById("playF").addEventListener("click", function(){
+    reset();
+    steps.forEach(function(s, k){
+      timers.push(setTimeout(function(){
+        s.ids.forEach(function(id){ document.getElementById(id).classList.add("on"); });
+        read.innerHTML = s.text;
+      }, k * 1200));
+    });
+  });
+  document.getElementById("resetF").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

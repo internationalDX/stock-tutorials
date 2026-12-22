@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·9：学习方法与三个独立系统</title>
+<meta name="description" content="《教你炒股票19》导读：为什么先放下旧技术分析；固定模式与完全分类的区别；技术分析只是三个独立系统之一；它的意义是描述当下而不是预测。">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+.demo{margin:22px 0 10px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(160deg,rgba(10,20,24,.85),rgba(5,7,14,.85));padding:18px}
+.dstage{position:relative;border-radius:10px;background:rgba(2,6,12,.7);border:1px solid rgba(90,209,196,.15);overflow:hidden;transition:opacity .35s ease}
+.dstage svg{display:block;width:100%;height:auto}
+.dctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.dbtn{font-family:var(--mono);font-size:12px;padding:7px 13px;border-radius:8px;cursor:pointer;border:1px solid rgba(90,209,196,.3);background:rgba(90,209,196,.06);color:#a9bccd;transition:all .18s}
+.dbtn:hover{border-color:rgba(90,209,196,.6);color:#d7e3ee}
+.dbtn.on{background:rgba(90,209,196,.16);border-color:#5ad1c4;color:#eaf6f4;box-shadow:0 0 12px rgba(90,209,196,.25)}
+.dread{margin-top:12px;font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--muted);min-height:52px}
+.dread b{color:var(--text)}
+.anim{opacity:0;transition:opacity .45s ease}
+.anim.on{opacity:1}
+.sys{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.syscard{flex:1 1 180px;font-family:var(--mono);font-size:12px;padding:12px;border-radius:10px;border:1px solid rgba(90,209,196,.25);background:rgba(90,209,196,.05);color:#c6d4e2;transition:all .3s ease}
+.syscard.on{border-color:#ffd166;background:rgba(255,209,102,.13);color:#ffe9b0;box-shadow:0 0 14px rgba(255,209,102,.22)}
+.lesson-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:10px 0 0;padding:16px 0 0;border-top:1px solid var(--border);font-family:var(--mono);font-size:12px}
+.lesson-nav a{color:var(--cyan);text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.4)}
+.lesson-nav a:hover{border-bottom-style:solid}
+.lesson-nav span{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">🌀 缠论 · 技术前篇</span>
+    <div class="nav-links">
+      <a href="#why">先放下旧方法</a>
+      <a href="#mode">模式 vs 分类</a>
+      <a href="#now">当下直观</a>
+      <a href="#sys">三个系统</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·9</div>
+  <h1>学习方法与三个独立系统</h1>
+  <p>《教你炒股票》第 19 篇（转载站编号 5868，篇次是第 19）。这一篇没有新的定义，讲的全是<b>怎么学、怎么摆位置</b>：先把旧技术分析放下，用分类代替模板，用"当下"代替预测。</p>
+</header>
+
+<div class="wrap">
+
+  <section class="section" id="why">
+    <h2>为什么很多人看不懂</h2>
+    <p class="section-sub">"整个推导过程，和几何里的毫无区别"</p>
+
+    <p>原文的判断很直接：前面的内容看不懂，不是定义太难，而是缺少推演的耐心——整套推导就是初中几何的方式，条件、定义、定理、反证，一步一步来。</p>
+
+    <p>原文有一句贬损性的表述（大意是缺少数理训练的人做不好这件事），本页不引用原话，只保留它的可操作部分：<b>读这套东西时，把每一步的"因为—所以"补齐，别跳</b>。</p>
+
+    <div class="callout warn">
+      <b>先放下，再进来</b>
+      原文要求先把以前学过的技术分析方法放在一边：各种指标、波段、波浪、江恩、周期、神经网络……它认为这些方法的共同问题是从"神秘的先验前提"出发，把或然当必然。
+    </div>
+  </section>
+
+  <section class="section" id="mode">
+    <h2>固定模式 vs 完全分类</h2>
+    <p class="section-sub">"把复杂的走势标准化成某种固定的模式"</p>
+
+    <p>原文举了一个具体例子：一只股票新上市后直接向下五波、再反手向上五波形成 V 型，按波浪理论无法解释；而用走势中枢的定理，这是很容易处理的情况。</p>
+
+    <p>下面的图用同一段走势演示两种做法的差别——左边是套模板，右边是分类：</p>
+
+    <div class="demo">
+      <div class="dstage" id="stageA">
+        <svg viewBox="0 0 720 250" role="img" aria-label="套用固定波浪模板与按中枢分类的对比">
+          <g font-family="monospace">
+            <g id="pL">
+              <rect x="20" y="30" width="330" height="190" rx="8" fill="none" stroke="rgba(255,107,122,.28)"/>
+              <text x="32" y="22" fill="#ff6b7a" font-size="11">套固定模板（波浪）</text>
+              <polyline points="50,60 90,110 130,96 170,150 210,140 250,182 300,150 330,110" fill="none" stroke="#8fa3b8" stroke-width="2"/>
+              <g class="anim" id="a1">
+                <text x="88" y="128" fill="#ff6b7a" font-size="9.5" text-anchor="middle">1</text>
+                <text x="128" y="88" fill="#ff6b7a" font-size="9.5" text-anchor="middle">2</text>
+                <text x="168" y="168" fill="#ff6b7a" font-size="9.5" text-anchor="middle">3</text>
+                <text x="208" y="132" fill="#ff6b7a" font-size="9.5" text-anchor="middle">4</text>
+                <text x="248" y="200" fill="#ff6b7a" font-size="9.5" text-anchor="middle">5</text>
+              </g>
+              <g class="anim" id="a2">
+                <text x="300" y="140" fill="#ff6b7a" font-size="14">✕</text>
+                <text x="310" y="145" fill="#ff6b7a" font-size="10">反手向上 5 波，模板里没有位置</text>
+              </g>
+              <g class="anim" id="a3">
+                <text x="185" y="212" fill="#ff6b7a" font-size="10.5" text-anchor="middle">结论：解释不了 → 只能事后改口</text>
+              </g>
+            </g>
+            <g class="grp" id="pR" style="opacity:0">
+              <rect x="370" y="30" width="330" height="190" rx="8" fill="none" stroke="rgba(46,230,168,.28)"/>
+              <text x="382" y="22" fill="#2ee6a8" font-size="11">按中枢分类</text>
+              <polyline points="400,60 440,110 480,96 520,150 560,140 600,182 640,150 670,110" fill="none" stroke="#8fa3b8" stroke-width="2"/>
+              <g class="anim" id="b1">
+                <rect x="440" y="96" width="80" height="44" fill="rgba(255,209,102,.16)" stroke="#ffd166"/>
+                <text x="480" y="123" fill="#ffd166" font-size="9.5" text-anchor="middle">中枢</text>
+              </g>
+              <g class="anim" id="b2">
+                <rect x="560" y="140" width="80" height="42" fill="rgba(255,209,102,.16)" stroke="#ffd166"/>
+                <text x="600" y="166" fill="#ffd166" font-size="9.5" text-anchor="middle">中枢</text>
+              </g>
+              <g class="anim" id="b3">
+                <text x="535" y="212" fill="#2ee6a8" font-size="10.5" text-anchor="middle">结论：下跌→上涨，边界与买点都清楚</text>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn on" id="ma1" type="button">只看模板</button>
+        <button class="dbtn" id="ma2" type="button">只看分类</button>
+        <button class="dbtn" id="ma3" type="button">并列</button>
+        <button class="dbtn" id="playA" type="button">播放</button>
+      </div>
+      <div class="dread" id="readA">左：先假定"必须是五浪推动"，走势不配合就只能事后改口。右：不预设形状，只按三段重叠是否成中枢来分类。</div>
+    </div>
+
+    <p>原文还补了一句很硬的判断：庄家对一般人所认识的技术分析，比谁都精通；<b>技术图形是用来骗人的，越经典的图形越能骗人</b>。庄家唯一逃不掉的，是那些对市场"不患"（不变）的最基本结构。</p>
+  </section>
+
+  <section class="section" id="now">
+    <h2>技术分析的意义：描述当下，不是预测</h2>
+    <p class="section-sub">"不是去预测市场要干什么，而是市场正在干什么"</p>
+
+    <p>原文说，市场上所有的错误都来自同一个地方：离开了当下的直观，用想象和情绪代替它。切换左右两种做法看差别：</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 240" role="img" aria-label="预测未来与描述当下的对比">
+          <g font-family="monospace">
+            <g id="qL">
+              <rect x="20" y="26" width="330" height="184" rx="8" fill="none" stroke="rgba(255,107,122,.25)"/>
+              <text x="32" y="18" fill="#ff6b7a" font-size="11">预测</text>
+              <polyline points="50,140 100,110 150,126 200,90 250,104" fill="none" stroke="#8fa3b8" stroke-width="2"/>
+              <g class="anim" id="n1">
+                <polyline points="250,104 300,74 350,88" fill="none" stroke="#ff6b7a" stroke-width="1.6" stroke-dasharray="5 4"/>
+                <text x="352" y="86" fill="#ff6b7a" font-size="10">涨到多少？</text>
+                <polyline points="250,104 300,140 350,168" fill="none" stroke="#ff6b7a" stroke-width="1.6" stroke-dasharray="5 4"/>
+                <text x="352" y="172" fill="#ff6b7a" font-size="10">跌到多少？</text>
+              </g>
+              <g class="anim" id="n2">
+                <text x="185" y="200" fill="#ff6b7a" font-size="10.5" text-anchor="middle">猜的是"还没发生的事"，永远无位次</text>
+              </g>
+            </g>
+            <g class="grp" id="qR" style="opacity:0">
+              <rect x="370" y="26" width="330" height="184" rx="8" fill="none" stroke="rgba(46,230,168,.25)"/>
+              <text x="382" y="18" fill="#2ee6a8" font-size="11">描述当下</text>
+              <polyline points="400,140 450,110 500,126 550,90 600,104" fill="none" stroke="#8fa3b8" stroke-width="2"/>
+              <g class="anim" id="n3">
+                <rect x="470" y="110" width="60" height="30" fill="rgba(255,209,102,.16)" stroke="#ffd166"/>
+                <text x="500" y="130" fill="#ffd166" font-size="9.5" text-anchor="middle">中枢</text>
+                <text x="500" y="158" fill="#8fa3b8" font-size="9.5" text-anchor="middle">已完成：下跌 + 盘整</text>
+              </g>
+              <g class="anim" id="n4">
+                <rect x="600" y="72" width="80" height="26" rx="5" fill="none" stroke="#2ee6a8"/>
+                <text x="640" y="89" fill="#2ee6a8" font-size="9.5" text-anchor="middle">转化 A：上涨</text>
+                <rect x="600" y="106" width="80" height="26" rx="5" fill="none" stroke="#7dd3fc"/>
+                <text x="640" y="123" fill="#7dd3fc" font-size="9.5" text-anchor="middle">转化 B：盘整</text>
+                <text x="640" y="152" fill="#8fa3b8" font-size="9">只列两种可能，不猜点位</text>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn on" id="mn1" type="button">预测</button>
+        <button class="dbtn" id="mn2" type="button">当下</button>
+        <button class="dbtn" id="mn3" type="button">并列</button>
+        <button class="dbtn" id="playN" type="button">播放</button>
+      </div>
+      <div class="dread" id="readN">左：画箭头猜方向和点位。右：只描述已经完成的结构，以及按定理必然出现的两种转化。</div>
+    </div>
+
+    <p>原文的落点是一句很朴素的话：<b>对于市场来说，干就是一切</b>。战胜市场本质上是战胜自己的贪婪、恐惧与愚蠢——市场只是把这些东西放大给人看。</p>
+  </section>
+
+  <section class="section" id="sys">
+    <h2>技术分析只是三个系统之一</h2>
+    <p class="section-sub">但它对散户是最公平的那一个</p>
+
+    <div class="demo">
+      <div class="sys">
+        <div class="syscard on" id="s1">① 技术分析<br><span style="opacity:.7">价量结构，完全公开</span></div>
+        <div class="syscard" id="s2">② 比价与资金<br><span style="opacity:.7">市场整体结构、资金流向</span></div>
+        <div class="syscard" id="s3">③ 广义基本面<br><span style="opacity:.7">参与者与人性层面</span></div>
+      </div>
+      <div class="dctl">
+        <button class="dbtn on" id="ms1" type="button">技术分析</button>
+        <button class="dbtn" id="ms2" type="button">比价与资金</button>
+        <button class="dbtn" id="ms3" type="button">广义基本面</button>
+      </div>
+      <div class="dread" id="readS">技术分析之所以重要，不是因为最准，而是因为对完全没有消息的人来说，它最公平、最容易得到：走势图对所有人都是第一手、公开的。</div>
+    </div>
+
+    <p>原文强调，三个系统互相独立才有意义（这一点在第 9、11 篇已经讲过）；技术分析的价值在于<b>用最公开的资料得到可靠的操作依据</b>，配合资金管理，就能长期有效。至于"只想挣点钱"的人，它的建议很实在：牛市里买指数基金至少能跟上指数。</p>
+  </section>
+
+  <section class="section" id="bridge">
+    <h2>这一篇留下的作业</h2>
+    <p class="section-sub">用中枢定理去检验波浪理论的一条结论</p>
+
+    <p>原文留的作业是：波浪理论里有个说法，大概意思是"第四浪的调整一般落在第三浪的第四子浪范围内"——要求用走势中枢的相关定理分析这个结论的成立范围与局限，并给出更合理的分析与操作准则。</p>
+
+    <p>这道题的价值在于方法本身：<b>任何"固定形态"的结论，都可以用分类与中枢去检验它成立的条件</b>。而分类所依赖的最小单位——高低点，仍然要由第一课的几何判定给出。</p>
+
+    <div class="callout info">
+      <b>下一课</b>
+      <a href="./kuozhang.html">技·10 · 中枢级别扩张与第三类买卖点</a>：中枢延伸 / 趋势 / 级别扩张的严格区分、级别延续定理、Z 走势段与中心定理、第三类买卖点。之后进入 <a href="./fenxing.html">第一课 · 分型</a>。
+    </div>
+  </section>
+
+  <div class="callout risk">
+    <b>风险提示</b>
+    本页为导读与转写。原文含贬损性表述、个股与大盘点评、以及对其他技术分析流派的评价，本页只保留可操作的方法与结论，不复述原话。内容不构成投资建议。
+  </div>
+
+  <div class="lesson-nav">
+    <a href="./yanshen.html">← 技·8：走势类型的延伸</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./kuozhang.html">技·10 中枢级别扩张 →</a>
+  </div>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>
+document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});
+
+/* 通用时序播放器 */
+function player(ids, steps, readEl, playBtn, resetBtn){
+  var timers = [];
+  function reset(){
+    timers.forEach(clearTimeout); timers = [];
+    ids.forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.remove("on"); });
+    readEl.innerHTML = readEl.getAttribute("data-base");
+  }
+  function play(){
+    reset();
+    var list = typeof steps === "function" ? steps() : steps;
+    list.forEach(function(s, k){
+      timers.push(setTimeout(function(){
+        (s.ids || []).forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.add("on"); });
+        if (s.text) readEl.innerHTML = s.text;
+      }, k * 1250));
+    });
+  }
+  if (playBtn) playBtn.addEventListener("click", play);
+  if (resetBtn) resetBtn.addEventListener("click", reset);
+  return { play: play, reset: reset };
+}
+
+/* ---- 演示 A：模板 vs 分类 ---- */
+(function(){
+  var read = document.getElementById("readA");
+  read.setAttribute("data-base", read.innerHTML);
+  var stage = document.getElementById("stageA");
+  var mode = "left";
+  var pL = document.getElementById("pL"), pR = document.getElementById("pR");
+  var btns = ["ma1","ma2","ma3"].map(function(id){ return document.getElementById(id); });
+  var ids = ["a1","a2","a3","b1","b2","b3"];
+  var steps = [
+    { ids:["a1"], text:"<b>左·第 1 步</b>　先假定「这是五浪推动」，把编号硬套上去——前五段看起来还能对上。" },
+    { ids:["a2"], text:"<b>左·第 2 步</b>　可是它反手又向上走了五波：模板里根本没有这个位置，只能事后改口说「这是失败五浪」。" },
+    { ids:["a3"], text:"<b>左·结论</b>　把复杂的走势标准化成固定模式，遇到不配合的图形就无法解释。" },
+    { ids:["b1"], text:"<b>右·第 1 步</b>　不预设形状：先找三段连续次级别走势的重叠——这里出现了一个中枢（下跌 + 盘整）。" },
+    { ids:["b2"], text:"<b>右·第 2 步</b>　向上之后又出现第二个中枢，位置更高，于是这一段被分类为上涨。" },
+    { ids:["b3"], text:"<b>右·结论</b>　同一段 V 型走势，用中枢定理可以清楚给出下跌与上涨的边界，以及第一类买点的位置。" }
+  ];
+  var p = player(ids, function(){
+    return mode === "left" ? steps.slice(0, 3) : mode === "right" ? steps.slice(3) : steps;
+  }, read, document.getElementById("playA"), null);
+  function show(m){
+    mode = m;
+    pL.style.display = m === "right" ? "none" : "";
+    pR.style.opacity = m === "left" ? "0" : "1";
+    if (m === "left") pR.style.display = "none"; else pR.style.display = "";
+    btns.forEach(function(b, k){ b.classList.toggle("on", (m === "left" && k === 0) || (m === "right" && k === 1) || (m === "both" && k === 2)); });
+    read.innerHTML = m === "left"
+      ? "只看模板：先假定形状，再让走势去符合它——不配合时只能改口。"
+      : m === "right"
+        ? "只看分类：不预设形状，只按「三段重叠是否成中枢」来判断，边界清楚。"
+        : "并列：同一段走势，两种做法的差别一眼可见。点「播放」看逐步过程。";
+  }
+  document.getElementById("ma1").addEventListener("click", function(){ p.reset(); show("left"); });
+  document.getElementById("ma2").addEventListener("click", function(){ p.reset(); show("right"); });
+  document.getElementById("ma3").addEventListener("click", function(){ p.reset(); show("both"); });
+  show("left");
+})();
+
+/* ---- 演示 B：预测 vs 当下 ---- */
+(function(){
+  var read = document.getElementById("readN");
+  read.setAttribute("data-base", read.innerHTML);
+  var qL = document.getElementById("qL"), qR = document.getElementById("qR");
+  var mode = "left";
+  var btns = ["mn1","mn2","mn3"].map(function(id){ return document.getElementById(id); });
+  var ids = ["n1","n2","n3","n4"];
+  var steps = [
+    { ids:["n1"], text:"<b>左·预测</b>　在当下画出几条箭头，猜「涨到多少」「跌到多少」。这些箭头没有依据，只是想象与情绪的延伸。" },
+    { ids:["n2"], text:"<b>左·问题</b>　猜的是还没发生的事，无论对错都无法验证、无法复盘——它永远没有确定的位次。" },
+    { ids:["n3"], text:"<b>右·描述当下</b>　只标出已经完成的结构：下跌 + 一个盘整中枢，这是可验证的事实。" },
+    { ids:["n4"], text:"<b>右·必然的转化</b>　下跌完成后只能转成上涨或盘整——列两种可能，不猜点位，等实际走出来再应对。" }
+  ];
+  var p = player(ids, function(){
+    return mode === "left" ? steps.slice(0, 2) : mode === "right" ? steps.slice(2) : steps;
+  }, read, document.getElementById("playN"), null);
+  function show(m){
+    mode = m;
+    qL.style.display = m === "right" ? "none" : "";
+    qR.style.display = m === "left" ? "none" : "";
+    qR.style.opacity = m === "left" ? "0" : "1";
+    btns.forEach(function(b, k){ b.classList.toggle("on", (m === "left" && k === 0) || (m === "right" && k === 1) || (m === "both" && k === 2)); });
+    read.innerHTML = m === "left"
+      ? "只看预测：箭头画得越远，越没有依据。"
+      : m === "right"
+        ? "只看当下：结构是事实，转化是定理，点位不是。"
+        : "并列：左边在猜未来，右边在描述现在。点「播放」看逐步过程。";
+  }
+  document.getElementById("mn1").addEventListener("click", function(){ p.reset(); show("left"); });
+  document.getElementById("mn2").addEventListener("click", function(){ p.reset(); show("right"); });
+  document.getElementById("mn3").addEventListener("click", function(){ p.reset(); show("both"); });
+  show("left");
+})();
+
+/* ---- 演示 C：三个独立系统 ---- */
+(function(){
+  var cards = ["s1","s2","s3"].map(function(id){ return document.getElementById(id); });
+  var btns = ["ms1","ms2","ms3"].map(function(id){ return document.getElementById(id); });
+  var read = document.getElementById("readS");
+  var texts = [
+    "<b>① 技术分析</b>：价量结构，完全公开、人人第一手。对没有消息的散户来说，这是最公平的系统——它的重要性来自可得性，而不是准确性。",
+    "<b>② 比价与资金</b>：个股处在市场比价关系中，与资金流向相关的系统都不能与之独立。这个系统需要理解市场的整体结构。",
+    "<b>③ 广义基本面</b>：不是公司盈利数据，而是参与者与人性层面（谁不愿意让股价长期破发、谁不愿意兑付）。这需要对人有更多理解。",
+    "原文强调三者必须互相独立，才有第 9 篇讲过的概率意义；技术分析只是其中之一，但它是散户最容易拿到的那一个。"
+  ];
+  function apply(i){
+    cards.forEach(function(c, k){ c.classList.toggle("on", k === i); });
+    btns.forEach(function(b, k){ b.classList.toggle("on", k === i); });
+    read.innerHTML = texts[i];
+  }
+  btns.forEach(function(b, i){ b.addEventListener("click", function(){ apply(i); }); });
+  apply(0);
+  document.getElementById("ms1").addEventListener("click", function(){ apply(0); });
+})();
+</script>
+</body>
+</html>

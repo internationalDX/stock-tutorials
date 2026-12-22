@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·7：走势终完美与走势中枢</title>
+<meta name="description" content="《教你炒股票17》导读：原理一「走势终完美」；走势中枢＝至少三个连续次级别走势类型的重叠部分；盘整与趋势的精确定义；两类买点为何安全。">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+.demo{margin:22px 0 10px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(160deg,rgba(10,20,24,.85),rgba(5,7,14,.85));padding:18px}
+.dstage{position:relative;border-radius:10px;background:rgba(2,6,12,.7);border:1px solid rgba(90,209,196,.15);overflow:hidden}
+.dstage svg{display:block;width:100%;height:auto}
+.dctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.dbtn{font-family:var(--mono);font-size:12px;padding:7px 13px;border-radius:8px;cursor:pointer;border:1px solid rgba(90,209,196,.3);background:rgba(90,209,196,.06);color:#a9bccd;transition:all .18s}
+.dbtn:hover{border-color:rgba(90,209,196,.6);color:#d7e3ee}
+.dbtn.on{background:rgba(90,209,196,.16);border-color:#5ad1c4;color:#eaf6f4;box-shadow:0 0 12px rgba(90,209,196,.25)}
+.dread{margin-top:12px;font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--muted);min-height:52px}
+.dread b{color:var(--text)}
+.anim{opacity:0;transition:opacity .45s ease}
+.anim.on{opacity:1}
+.grp{transition:opacity .35s ease}
+.pulse{animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{0%,100%{opacity:.35}50%{opacity:1}}
+.lesson-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:10px 0 0;padding:16px 0 0;border-top:1px solid var(--border);font-family:var(--mono);font-size:12px}
+.lesson-nav a{color:var(--cyan);text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.4)}
+.lesson-nav a:hover{border-bottom-style:solid}
+.lesson-nav span{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">🌀 缠论 · 技术前篇</span>
+    <div class="nav-links">
+      <a href="#principle">原理一</a>
+      <a href="#center">走势中枢</a>
+      <a href="#type">盘整与趋势</a>
+      <a href="#buy">两类买点</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·7</div>
+  <h1>走势终完美与走势中枢</h1>
+  <p>《教你炒股票》第 17 篇（站内链接编号跳到了 5866，篇次仍是第 17）。这一篇从"走势只有三种"推到一条原理：<strong>任何走势类型终要完成，完成后必然转化为另一种类型</strong>——并第一次给出"走势中枢"的定义，把盘整与趋势变成可以严格判定的东西。</p>
+</header>
+
+<div class="wrap">
+
+  <section class="section" id="principle">
+    <h2>原理一：走势终完美</h2>
+    <p class="section-sub">把静态的"可分解"变成可用的"必然完成"</p>
+
+    <p>起点是上一课的分类：任何级别的所有走势都能分解成趋势与盘整，趋势又分上涨与下跌。原文说这不是空想，是从无数图形里总结出来的，也是技术分析唯一坚实的基础。</p>
+
+    <p>由此得到<b>原理一：任何级别的任何走势类型终要完成</b>——简称为"走势终完美"。它的价值在于把静态分类变成动态判据：既然走势终要完成，那么当下"是延续还是改变"这个问题，就有了可以依赖的东西。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>方面</th><th>含义</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>① 必然完成</td><td>无论是趋势还是盘整，在图形上最终都要走完</td></tr>
+          <tr><td>② 必然转化</td><td>一旦某种走势类型完成，就会转化为其他类型的走势</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>原文反复用一个说法：当下的"延续还是改变"本身没有固定答案，但把它放进"走势终要完成"这个框架里，它就变成了可以处理的对象。（原文用《论语》的"不患/位次"表述，这里直接说结论。）</p>
+  </section>
+
+  <section class="section" id="center">
+    <h2>走势中枢：三段次级别走势的重叠</h2>
+    <p class="section-sub">"被至少三个连续次级别走势类型所重叠的部分"</p>
+
+    <p>要把"完成"这件事说清楚，必须先有中枢。原文的定义是：某级别走势类型中，<b>被至少三个连续次级别走势类型所重叠的部分</b>，称为该级别的走势中枢。</p>
+
+    <p>逐步播放看这个重叠区是怎么出来的——三段价格范围叠在一起，交集就是中枢：</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 270" role="img" aria-label="三段次级别走势的重叠部分构成走势中枢">
+          <g font-family="monospace">
+            <g class="anim" id="z1">
+              <rect x="70" y="70" width="120" height="80" fill="rgba(46,230,168,.08)" stroke="rgba(46,230,168,.3)" stroke-dasharray="3 3"/>
+              <polyline points="70,70 130,120 190,150" fill="none" stroke="#2ee6a8" stroke-width="2"/>
+              <text x="70" y="62" fill="#2ee6a8" font-size="10">次级别走势 1</text>
+            </g>
+            <g class="anim" id="z2">
+              <rect x="190" y="90" width="120" height="60" fill="rgba(125,211,252,.08)" stroke="rgba(125,211,252,.3)" stroke-dasharray="3 3"/>
+              <polyline points="190,150 250,90 310,130" fill="none" stroke="#7dd3fc" stroke-width="2"/>
+              <text x="196" y="84" fill="#7dd3fc" font-size="10">走势 2</text>
+            </g>
+            <g class="anim" id="z3">
+              <rect x="310" y="110" width="120" height="60" fill="rgba(167,139,250,.08)" stroke="rgba(167,139,250,.3)" stroke-dasharray="3 3"/>
+              <polyline points="310,130 370,170 430,110" fill="none" stroke="#a78bfa" stroke-width="2"/>
+              <text x="316" y="104" fill="#a78bfa" font-size="10">走势 3</text>
+            </g>
+
+            <g class="anim" id="z4">
+              <rect x="190" y="110" width="240" height="40" fill="rgba(255,209,102,.18)" stroke="#ffd166" stroke-width="1.6"/>
+              <text x="310" y="135" fill="#ffd166" font-size="11.5" text-anchor="middle">重叠部分 = 走势中枢</text>
+              <line x1="150" y1="110" x2="440" y2="110" stroke="#ffd166" stroke-dasharray="4 4" stroke-width="1"/>
+              <line x1="150" y1="150" x2="440" y2="150" stroke="#ffd166" stroke-dasharray="4 4" stroke-width="1"/>
+              <text x="150" y="106" fill="#ffd166" font-size="9.5" text-anchor="end">中枢上沿</text>
+              <text x="150" y="154" fill="#ffd166" font-size="9.5" text-anchor="end">中枢下沿</text>
+            </g>
+
+            <g class="anim" id="z5">
+              <text x="70" y="212" fill="#8fa3b8" font-size="10.5">三条范围带的交集：上沿取三段高点的最低者，下沿取三段低点的最高者</text>
+              <text x="70" y="234" fill="#5b6b85" font-size="10">若三段完全没有重叠，就不构成中枢</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn" id="playZ" type="button">逐步播放</button>
+        <button class="dbtn" id="resetZ" type="button">重置</button>
+      </div>
+      <div class="dread" id="readZ">点"逐步播放"：三段次级别走势依次出现，最后取它们的共同重叠区，就是中枢。</div>
+    </div>
+
+    <div class="callout warn">
+      <b>递归的底线</b>
+      次级别不能无限往下分。原文说，对最后不可分解的级别，中枢改定义为"至少三个该级别单位 K 线的重叠部分"，实际操作一般把最低级别设成 1 分钟或 5 分钟线。
+    </div>
+  </section>
+
+  <section class="section" id="type">
+    <h2>盘整与趋势：数中枢个数</h2>
+    <p class="section-sub">一个中枢是盘整，两个以上同向中枢是趋势</p>
+
+    <p>有了中枢，盘整与趋势就有了最精确的定义。切换下面的按钮看三种情形：</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 250" role="img" aria-label="盘整一个中枢，趋势两个同向中枢">
+          <g font-family="monospace">
+            <g class="grp" id="tFlat">
+              <polyline points="70,90 130,130 190,96 250,134 310,100" fill="none" stroke="#5ad1c4" stroke-width="2"/>
+              <rect x="120" y="96" width="140" height="38" fill="rgba(255,209,102,.16)" stroke="#ffd166"/>
+              <text x="190" y="120" fill="#ffd166" font-size="10.5" text-anchor="middle">中枢 1</text>
+              <text x="70" y="196" fill="#ffd166" font-size="11.5">盘整：完成的走势类型只包含一个中枢</text>
+            </g>
+            <g class="grp" id="tUp" style="opacity:0">
+              <polyline points="70,170 130,150 190,140 250,120 310,112 370,92 430,84 490,64" fill="none" stroke="#2ee6a8" stroke-width="2"/>
+              <rect x="120" y="140" width="140" height="30" fill="rgba(255,209,102,.16)" stroke="#ffd166"/>
+              <rect x="300" y="92" width="140" height="30" fill="rgba(255,209,102,.16)" stroke="#ffd166"/>
+              <text x="190" y="160" fill="#ffd166" font-size="10.5" text-anchor="middle">中枢 1</text>
+              <text x="370" y="112" fill="#ffd166" font-size="10.5" text-anchor="middle">中枢 2</text>
+              <text x="500" y="80" fill="#2ee6a8" font-size="11.5">上涨：两个依次向上的中枢</text>
+            </g>
+            <g class="grp" id="tDown" style="opacity:0">
+              <polyline points="70,84 130,104 190,112 250,132 310,140 370,160 430,168 490,188" fill="none" stroke="#ff6b7a" stroke-width="2"/>
+              <rect x="120" y="104" width="140" height="30" fill="rgba(255,209,102,.16)" stroke="#ffd166"/>
+              <rect x="300" y="152" width="140" height="30" fill="rgba(255,209,102,.16)" stroke="#ffd166"/>
+              <text x="190" y="124" fill="#ffd166" font-size="10.5" text-anchor="middle">中枢 1</text>
+              <text x="370" y="172" fill="#ffd166" font-size="10.5" text-anchor="middle">中枢 2</text>
+              <text x="500" y="200" fill="#ff6b7a" font-size="11.5">下跌：两个依次向下的中枢</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn on" id="tb1" type="button">盘整（1 个）</button>
+        <button class="dbtn" id="tb2" type="button">上涨（2 个向上）</button>
+        <button class="dbtn" id="tb3" type="button">下跌（2 个向下）</button>
+      </div>
+      <div class="dread" id="readT">判定的动作很简单：数中枢的个数，再看它们的相对位置是不是依次同向。</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>概念</th><th>定义</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>CZSC 盘整</td><td>某完成的走势类型<b>只包含一个</b>走势中枢</td></tr>
+          <tr><td>CZSC 趋势</td><td>某完成的走势类型<b>至少包含两个以上依次同向</b>的走势中枢；向上为上涨，向下为下跌</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="theorem">
+    <h2>原理二与两条分解定理</h2>
+    <p class="section-sub">"不存在没有中枢的走势"</p>
+
+    <p>原文先排除一种情况：某级别走势完全不包含中枢。它说这不可能——任何"向上+向下+向上"必然产生某级别的中枢；没有中枢只意味着图形上只有一次向下然后永远向上（或反之），而这种品种必然最终被取消交易，不是要讨论的一般情况。</p>
+
+    <div class="callout info">
+      <b>原理二</b>
+      任何级别任何完成的走势类型，必然包含一个以上的走势中枢。
+    </div>
+
+    <p>由原理一、原理二和中枢的定义，可以推出两条分解定理：</p>
+
+    <ul>
+      <li><b>分解定理一</b>：任何级别的任何走势，都可以分解成同级别"盘整""下跌""上涨"三种走势类型的连接。</li>
+      <li><b>分解定理二</b>：任何级别的任何走势类型，都至少由三段以上次级别走势类型构成。</li>
+    </ul>
+  </section>
+
+  <section class="section" id="buy">
+    <h2>两类买点为什么是"绝对安全"的</h2>
+    <p class="section-sub">安全性来自"走势终完美"，不是来自概率</p>
+
+    <p>下跌走完只能转成上涨或盘整——所以"下跌完成"这个关节点就是第一类买点。而第二类买点的安全性来自分解定理二：上涨或盘整在图形上必须包含三段以上次级别运动，所以第一类买点之后，后面<b>必然还至少有一段向上的次级别运动</b>。</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 260" role="img" aria-label="下跌完成后第一类买点，次级别回调形成第二类买点，其后必然还有一段向上">
+          <g font-family="monospace">
+            <polyline class="anim" id="b1" points="70,60 130,100 190,92 250,130 310,124" fill="none" stroke="#ff6b7a" stroke-width="2"/>
+            <g class="anim" id="b2">
+              <rect x="150" y="92" width="120" height="36" fill="rgba(255,209,102,.14)" stroke="#ffd166" stroke-dasharray="3 3"/>
+              <text x="210" y="116" fill="#ffd166" font-size="10" text-anchor="middle">中枢</text>
+            </g>
+            <polyline class="anim" id="b3" points="310,124 370,170 430,186" fill="none" stroke="#ff6b7a" stroke-width="2"/>
+            <g class="anim" id="b4">
+              <circle cx="430" cy="186" r="5" fill="#ffd166"/>
+              <text x="430" y="206" fill="#ffd166" font-size="10.5" text-anchor="middle">第一类买点：下跌完成</text>
+            </g>
+            <polyline class="anim" id="b5" points="430,186 490,140 530,158" fill="none" stroke="#2ee6a8" stroke-width="2"/>
+            <g class="anim" id="b6">
+              <circle cx="530" cy="158" r="5" fill="#7dd3fc"/>
+              <text x="530" y="178" fill="#7dd3fc" font-size="10.5" text-anchor="middle">第二类买点：第一次次级别回调</text>
+            </g>
+            <polyline class="anim" id="b7" points="530,158 590,110 650,88" fill="none" stroke="#2ee6a8" stroke-width="2" stroke-dasharray="6 4"/>
+            <g class="anim" id="b8">
+              <text x="656" y="80" fill="#2ee6a8" font-size="10.5" text-anchor="end">必然还有一段向上</text>
+              <text x="656" y="96" fill="#8fa3b8" font-size="9.5" text-anchor="end">（上涨/盘整至少三段次级别）</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn" id="playB" type="button">逐步播放</button>
+        <button class="dbtn" id="resetB" type="button">重置</button>
+      </div>
+      <div class="dread" id="readB">点"逐步播放"：看第二类买点的"安全性"到底是从哪一条定理来的。</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>定律</th><th>内容</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>买卖点定律一</td><td>任何级别的第二类买卖点，都由次级别相应走势的第一类买点构成</td></tr>
+          <tr><td>趋势转折定律</td><td>任何级别的上涨转折都由某级别的第一类卖点构成；任何下跌转折都由某级别的第一类买点构成</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>原文特别注明：这里的"某级别"不一定是次级别——次级别里也可能是第二类买卖点，还可能不同级别同时出现第一类买卖点，形成同步共振。</p>
+  </section>
+
+  <section class="section" id="bridge">
+    <h2>原文留的三道思考题</h2>
+    <p class="section-sub">直接抄下来，值得自己想</p>
+
+    <ol>
+      <li>连接两相邻同级别走势中枢的，一定是趋势吗？一定是次级别的趋势吗？</li>
+      <li>用均线或 MACD 判断力度，一定要在同级别图上吗？同级别的柱子背驰，一定反映某级别趋势间出现背驰吗？</li>
+      <li>盘整的高低点是如何造成的？（提示：用走势中枢与级别去分析。）</li>
+    </ol>
+
+    <p>而这一篇之后，所有讨论的对象都变成了"中枢"与"次级别走势"——这两个东西怎么在图上画出来，就回到了本站第一课的几何判定：分型定高低点，再连成笔与线段。</p>
+
+    <div class="callout info">
+      <b>下一课</b>
+      <a href="./yanshen.html">技·8 · 走势类型的延伸与中枢的生死</a>：中枢区间的严格公式、盘整延伸与趋势延伸、中枢定理一二三（连接 / 维持 / 破坏）。之后进入 <a href="./fenxing.html">第一课 · 分型</a>。
+    </div>
+  </section>
+
+  <div class="callout risk">
+    <b>风险提示</b>
+    本页为导读与转写。原文含大量《论语》式的哲学表述与自我评价，本页只保留定义、原理与定理；文中案例的个股与代码未复述。内容不构成投资建议。
+  </div>
+
+  <div class="lesson-nav">
+    <a href="./xiaoshui.html">← 技·6：中小资金的高效买卖法</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./yanshen.html">技·8 走势类型的延伸 →</a>
+  </div>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>
+document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});
+
+/* ---- 演示 A：中枢的形成 ---- */
+(function(){
+  var read = document.getElementById("readZ");
+  read.setAttribute("data-base", read.innerHTML);
+  var ids = ["z1","z2","z3","z4","z5"];
+  var timers = [];
+  var steps = [
+    { ids:["z1"], text:"<b>第 1 步 · 第一段次级别走势</b>　先画出第一个次级别走势，同时标出它占据的价格范围（虚线框）。" },
+    { ids:["z2"], text:"<b>第 2 步 · 第二段</b>　第二段必须与第一段有重叠，否则后面不可能形成中枢。" },
+    { ids:["z3"], text:"<b>第 3 步 · 第三段</b>　第三段也画进来，此时得到三条价格范围带。" },
+    { ids:["z4"], text:"<b>第 4 步 · 取交集</b>　上沿取三段高点的最低者，下沿取三段低点的最高者——这块重叠区就是走势中枢。" },
+    { ids:["z5"], text:"<b>注意</b>　中枢的定义要求<b>至少三段</b>连续次级别走势有重叠；完全无重叠就不构成中枢。" }
+  ];
+  function reset(){
+    timers.forEach(clearTimeout); timers = [];
+    ids.forEach(function(id){ document.getElementById(id).classList.remove("on"); });
+    read.innerHTML = read.getAttribute("data-base");
+  }
+  document.getElementById("playZ").addEventListener("click", function(){
+    reset();
+    steps.forEach(function(s, k){
+      timers.push(setTimeout(function(){
+        s.ids.forEach(function(id){ document.getElementById(id).classList.add("on"); });
+        read.innerHTML = s.text;
+      }, k * 1200));
+    });
+  });
+  document.getElementById("resetZ").addEventListener("click", reset);
+})();
+
+/* ---- 演示 B：盘整与趋势 ---- */
+(function(){
+  var read = document.getElementById("readT");
+  read.setAttribute("data-base", read.innerHTML);
+  var groups = ["tFlat","tUp","tDown"].map(function(id){ return document.getElementById(id); });
+  var btns = ["tb1","tb2","tb3"].map(function(id){ return document.getElementById(id); });
+  var texts = [
+    "<b>盘整</b>：完成的走势类型里只有一个中枢。走势在同一个区间里来回，不产生新的同向中枢。",
+    "<b>上涨</b>：至少两个依次向上的中枢——第二个中枢整体比第一个高。注意判据是中枢的相对位置，不是某几根 K 线的新高。",
+    "<b>下跌</b>：至少两个依次向下的中枢。下跌里同样可以有反弹，只要反弹没造出更高的中枢，就还是下跌。"
+  ];
+  function apply(i){
+    groups.forEach(function(g, k){ g.style.opacity = k === i ? "1" : "0"; });
+    btns.forEach(function(b, k){ b.classList.toggle("on", k === i); });
+    read.innerHTML = texts[i];
+  }
+  btns.forEach(function(b, i){ b.addEventListener("click", function(){ apply(i); }); });
+  apply(0);
+})();
+
+/* ---- 演示 C：两类买点的安全性 ---- */
+(function(){
+  var read = document.getElementById("readB");
+  read.setAttribute("data-base", read.innerHTML);
+  var ids = ["b1","b2","b3","b4","b5","b6","b7","b8"];
+  var timers = [];
+  var steps = [
+    { ids:["b1","b2"], text:"<b>第 1 步 · 下跌与中枢</b>　一段下跌里已经出现过一个中枢（原理二：完成的走势必含中枢）。" },
+    { ids:["b3","b4"], text:"<b>第 2 步 · 下跌完成</b>　第二段下跌结束、力度衰减，下跌走势完成——这里就是第一类买点。" },
+    { ids:["b5","b6"], text:"<b>第 3 步 · 第一次次级别回调</b>　跌完只能转成上涨或盘整；回调制造的低点，就是第二类买点。" },
+    { ids:["b7","b8"], text:"<b>第 4 步 · 安全性来源</b>　上涨或盘整必须包含三段以上次级别运动，所以第一类买点之后必然还有至少一段向上——这就是第二类买点\"绝对安全\"的依据。" }
+  ];
+  function reset(){
+    timers.forEach(clearTimeout); timers = [];
+    ids.forEach(function(id){ document.getElementById(id).classList.remove("on"); });
+    read.innerHTML = read.getAttribute("data-base");
+  }
+  document.getElementById("playB").addEventListener("click", function(){
+    reset();
+    steps.forEach(function(s, k){
+      timers.push(setTimeout(function(){
+        s.ids.forEach(function(id){ document.getElementById(id).classList.add("on"); });
+        read.innerHTML = s.text;
+      }, k * 1400));
+    });
+  });
+  document.getElementById("resetB").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

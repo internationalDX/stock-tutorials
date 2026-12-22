@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·2：两个买点与两个卖点</title>
+<meta name="description" content="《教你炒股票12》导读：风险不可消除，只能靠系统把它变成可操作的情况；5/10 均线系统下，缠绕的中继与转折如何区分，以及唯一值得介入的两个买点。">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+/* ===== 本页专属：示意图与课程导航 ===== */
+.demo{
+  margin:22px 0 10px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:linear-gradient(160deg,rgba(10,20,24,.85),rgba(5,7,14,.85));
+  padding:18px;
+}
+.demo-stage{
+  position:relative;
+  border-radius:10px;
+  background:rgba(2,6,12,.7);
+  border:1px solid rgba(90,209,196,.15);
+  overflow:hidden;
+}
+.demo-stage svg{display:block;width:100%;height:auto}
+.demo-readout{
+  margin-top:12px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.9;
+  color:var(--muted);
+}
+.demo-readout b{color:var(--text)}
+.lesson-nav{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  margin:10px 0 0;padding:16px 0 0;border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:12px;
+}
+.lesson-nav a{color:var(--cyan);text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.4)}
+.lesson-nav a:hover{border-bottom-style:solid}
+.lesson-nav span{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">🌀 缠论 · 技术前篇</span>
+    <div class="nav-links">
+      <a href="#risk">风险与系统</a>
+      <a href="#frame">三种操作</a>
+      <a href="#judge">中继还是转折</a>
+      <a href="#points">两个买点</a>
+      <a href="#example">例子</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·2</div>
+  <h1>两个买点，两个卖点</h1>
+  <p>《教你炒股票》第 12 篇，上一篇"均线的吻"的操作化。核心只有一句：<strong>风险无法消除，但可以靠一套分类系统变成可执行的情况</strong>。系统一旦定下，值得介入的位置就只有两个。</p>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 风险与系统 ============ -->
+  <section class="section" id="risk">
+    <h2>风险是"不患"的，系统是唯一的解</h2>
+    <p class="section-sub">"任何妄求绝对无风险，都是痴心妄想"</p>
+
+    <p>原文开头承接上一篇：光看不练没有意义，但一旦真的下手，立刻就要面对风险。任何一个位置介入都有风险，而且除非行情走出来，即使最简单的均线系统，也没人能事先百分百确认它会以哪种方式"吻"。</p>
+
+    <p>原文借《论语》的说法：风险是"不患"的、没有位次的。唯一办法是<b>设置一套系统，让原本无处安放的风险，在这套系统里变成有位次、可处理的情况</b>。它把这称为长期战胜市场的唯一方法。</p>
+
+    <div class="callout info">
+      <b>系统的定义（原文的意思）</b>
+      按自己的资金、操作水平设一套分类评价系统，再对每一种可能情况预设应对程序。操作者唯一要做的，就是"出现哪种情况，就执行对应的操作"。
+    </div>
+  </section>
+
+  <!-- ============ 三种操作 ============ -->
+  <section class="section" id="frame">
+    <h2>操作只有三种：买、卖、持有</h2>
+    <p class="section-sub">"N 种完全分类的风险情况 × 三种操作"</p>
+
+    <p>原文把这件事说得很干脆：股票的实际操作无非买、卖、持有三种（还有一个量的问题，属于资金管理，先不计）。于是任何投资操作都能简化成一个结构：<b>N 种互相排斥的风险情况，各自对应三种操作之一</b>。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>系统给出的情况</th><th>对应操作</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>出现值得介入的位置</td><td>买（并按预设持有）</td></tr>
+          <tr><td>出现卖点条件</td><td>卖</td></tr>
+          <tr><td>其他全部情况</td><td>什么都不做——这一项同样是系统的一部分</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>这也是全文后面那句话的依据：不在系统规定的位置买入，属于<b>原则上的错误</b>，而不是水平高低的差别。</p>
+  </section>
+
+  <!-- ============ 先判体位 ============ -->
+  <section class="section" id="pose">
+    <h2>第一步：先判排列，不看别的</h2>
+    <p class="section-sub">多头排列 / 空头排列 / 互相缠绕</p>
+
+    <p>以 5 日与 10 日均线构成的系统为例，两者位置构成一个完全分类：短期在上为多头排列，短期在下为空头排列，还有第三种——<b>互相缠绕</b>。</p>
+
+    <p>原文强调：排列本身"只要有眼睛都能判断"，5 日在上就是在多头排列，这在任何情况下都是明确的。真正难的不是这一步，而是缠绕之后会怎样。</p>
+
+    <div class="callout warn">
+      <b>缠绕只有两种性质</b>
+      中继（延续原排列）或转折（改变排列）。它最终必然演化成多头排列或空头排列之一，没有第三种归宿。
+    </div>
+  </section>
+
+  <!-- ============ 中继还是转折 ============ -->
+  <section class="section" id="judge">
+    <h2>缠绕是中继还是转折</h2>
+    <p class="section-sub">原文给了三条线索，也承认没有百分百的方法</p>
+
+    <p>原文先说清楚：没有任何方法能百分百确定缠绕的性质，但有一些方法能让判断的准确率足够高。</p>
+
+    <ol>
+      <li><b>看这是第几次缠绕</b>：多头排列里第一次缠绕，是中继的可能性极大；如果是第三、四次出现，转折的可能性就明显加大。</li>
+      <li><b>看缠绕之前的力度</b>：第一次缠绕出现前，短期均线的走势必须十分有力，不能疲软；这样的缠绕极可能是中继，其后至少还有一次上升过程。</li>
+      <li><b>看缠绕之前的量</b>：量不能放得过大。一旦放太大，骗线几率大增；如果量突然放很大又快速萎缩，即使没有骗线，缠绕时间也会拉长，量能会出现两次收缩。</li>
+    </ol>
+
+    <p>空头排列方向相反：不必找第一次，因为空头排列后的第一次缠绕<b>肯定不是</b>最后一次，从第二次开始都有可能。判断的抓手是利用背驰制造的空头陷阱——原文说明背驰是专门话题，后面再讲。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>排列</th><th>该找哪一次缠绕</th><th>理由</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>多头排列</td><td>第一次缠绕（中继）</td><td>趋势刚起时缠绕多为中继，越往后越可能转折</td></tr>
+          <tr><td>空头排列</td><td>最后一次缠绕（转折）</td><td>第一次肯定不是最后一次，需靠背驰与空头陷阱确认</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 两个买点 ============ -->
+  <section class="section" id="points">
+    <h2>唯一值得买入的两个位置</h2>
+    <p class="section-sub">第一个是抄底，第二个是加码</p>
+
+    <div class="demo">
+      <div class="demo-stage">
+        <svg viewBox="0 0 720 270" role="img" aria-label="两个买点与两个卖点的位置示意">
+          <g font-family="monospace">
+            <rect x="55" y="34" width="275" height="22" fill="rgba(255,107,122,.10)" stroke="none"/>
+            <rect x="335" y="34" width="215" height="22" fill="rgba(46,230,168,.10)" stroke="none"/>
+            <rect x="555" y="34" width="105" height="22" fill="rgba(255,107,122,.10)" stroke="none"/>
+            <text x="192" y="49" fill="#ff6b7a" font-size="11" text-anchor="middle">空头排列（短期在下）</text>
+            <text x="442" y="49" fill="#2ee6a8" font-size="11" text-anchor="middle">多头排列（短期在上）</text>
+            <text x="607" y="49" fill="#ff6b7a" font-size="11" text-anchor="middle">转空头</text>
+
+            <polyline points="60,80 200,110 320,142 420,152 520,132 660,112"
+                      fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
+            <polyline points="60,100 120,122 180,142 230,160 270,172 300,166 330,150 360,132 400,120 430,112 452,124 470,133 495,123 520,105 545,94 570,104 600,120 630,134 660,144"
+                      fill="none" stroke="#5ad1c4" stroke-width="2" stroke-linecap="round"/>
+
+            <g fill="#ffd166">
+              <circle cx="270" cy="172" r="4"/>
+              <circle cx="470" cy="133" r="4"/>
+            </g>
+            <g fill="#ff6b7a">
+              <circle cx="570" cy="104" r="4"/>
+              <circle cx="630" cy="134" r="4"/>
+            </g>
+
+            <g stroke="rgba(255,209,102,.5)" stroke-dasharray="3 3">
+              <line x1="270" y1="176" x2="270" y2="205"/>
+              <line x1="470" y1="137" x2="470" y2="205"/>
+            </g>
+            <g stroke="rgba(255,107,122,.5)" stroke-dasharray="3 3">
+              <line x1="570" y1="100" x2="570" y2="84"/>
+              <line x1="630" y1="130" x2="650" y2="112"/>
+            </g>
+
+            <g font-size="11.5" text-anchor="middle">
+              <text x="270" y="220" fill="#ffd166">① 第一买点</text>
+              <text x="270" y="236" fill="#8fa3b8">最后一次缠绕后背驰急跌</text>
+              <text x="470" y="220" fill="#ffd166">② 第二买点</text>
+              <text x="470" y="236" fill="#8fa3b8">多头排列后第一次缠绕低点</text>
+              <text x="578" y="76" fill="#ff6b7a">③ 第一卖点</text>
+              <text x="662" y="104" fill="#ff6b7a">④ 第二卖点</text>
+            </g>
+            <text x="60" y="258" fill="#5b6b85" font-size="10.5">短期均线（青）与长期均线（紫）的示意，非真实行情</text>
+          </g>
+        </svg>
+      </div>
+      <div class="demo-readout">
+        原文的说法：这两个位置<b>风险最小、收益风险比最大，也是唯一值得买入的两个点</b>。其余任何位置买入都是原则错误，不是水平差异。
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>位置</th><th>条件</th><th>性质</th><th>对应的判断风险</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>① 第一买点</td><td>空头排列最后一次缠绕后急跌但背驰（空头陷阱）</td><td>抄底</td><td>把中继误判为转折，或背驰判断错误</td></tr>
+          <tr><td>② 第二买点</td><td>多头排列后第一次缠绕形成的低位</td><td>买入或加码</td><td>把转折误判为中继</td></tr>
+          <tr><td>③ 第一卖点</td><td>多头排列中缠绕后出现背驰</td><td>卖出</td><td>买点反过来看</td></tr>
+          <tr><td>④ 第二卖点</td><td>转成空头排列后的第一个缠绕高点</td><td>卖出</td><td>同上</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <b>买与卖不对称（原文特意提醒）</b>
+      买入尽量选<b>第二个</b>买点，卖出尽量选<b>第一个</b>卖点。这是全篇唯一一处明确的不对称要求，别把买卖当成镜像对称来用。
+    </div>
+
+    <p>买入之后一直持有，等第一个卖点（多头排列缠绕后背驰）；第二个卖点是转成空头排列后的第一个缠绕高点。到这里才算完成一次完整操作。</p>
+  </section>
+
+  <!-- ============ 例子 ============ -->
+  <section class="section" id="example">
+    <h2>原文给的例子（2006 年，日线 5/10）</h2>
+    <p class="section-sub">用来说明买点的位置，不是推荐</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>时间</th><th>原文描述</th><th>对应位置</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8 月 7 日</td><td>空头排列第二次缠绕后下跌，但量能等明显背驰，构成小的空头陷阱</td><td>① 第一买点（41 元附近）</td></tr>
+          <tr><td>9 月 14 日</td><td>多头排列第一次缠绕下跌形成低位</td><td>② 第二买点（44 元附近）</td></tr>
+          <tr><td>其后</td><td>基本沿 10 日线上涨；10 日线不有效跌破就继续持有</td><td>持有，等第一个卖点</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>原文还补了两点：参数可以按资金量调节，资金越大参数越大，短线把日线换成分钟线同样适用；另外它明确拒绝回答"要涨多少、要跌多少"这类问题——那是"错误思维下"的问题，它只做观察者，买点出现时介入，持有到卖点出现。</p>
+  </section>
+
+  <!-- ============ 接下去 ============ -->
+  <section class="section" id="bridge">
+    <h2>这套系统的缺口</h2>
+    <p class="section-sub">背驰还没定义，加入还得看结构</p>
+
+    <p>这一篇把"均线的吻"变成了可执行的四个位置，但留了一个明显的缺口：<b>背驰</b>。两个买点都依赖"背驰 + 空头陷阱"的判断，而原文在这里只给了名字，说以后专门论述。</p>
+
+    <p>另一个缺口是结构本身：均线只是价格的平均，缠绕到哪里结束、低点到底落在哪一根 K 线上，均线给不出精确答案。这就要回到 K 线的几何判定——第一课的分型。</p>
+
+    <div class="callout info">
+      <b>下一课</b>
+      <a href="./fanghu.html">技·3 · 主动带套与退出的条件</a>：退出只看走势是否还能搞、不看盈亏；两个买点各自的退出触发条件。之后进入 <a href="./fenxing.html">第一课 · 分型</a>。
+    </div>
+  </section>
+
+  <div class="callout risk">
+    <b>风险提示</b>
+    本页为导读与中性化改写（原文含粗俗表达，本页不引用）。文中个股、价位与日期均为 2006 年历史语境，仅用于说明原文思路，不构成投资建议。
+  </div>
+
+  <div class="lesson-nav">
+    <a href="./junxian.html">← 技·1：均线的吻</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./fanghu.html">技·3 退出条件 →</a>
+  </div>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>
+document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});
+</script>
+</body>
+</html>

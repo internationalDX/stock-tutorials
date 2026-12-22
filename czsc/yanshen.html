@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·8：走势类型的延伸与中枢的生死</title>
+<meta name="description" content="《教你炒股票18》导读：中枢区间的严格公式；走势类型的延伸（盘整延伸与趋势延伸）；中枢定理一二三——连接、维持与破坏。">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+.demo{margin:22px 0 10px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(160deg,rgba(10,20,24,.85),rgba(5,7,14,.85));padding:18px}
+.dstage{position:relative;border-radius:10px;background:rgba(2,6,12,.7);border:1px solid rgba(90,209,196,.15);overflow:hidden}
+.dstage svg{display:block;width:100%;height:auto}
+.dctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.dbtn{font-family:var(--mono);font-size:12px;padding:7px 13px;border-radius:8px;cursor:pointer;border:1px solid rgba(90,209,196,.3);background:rgba(90,209,196,.06);color:#a9bccd;transition:all .18s}
+.dbtn:hover{border-color:rgba(90,209,196,.6);color:#d7e3ee}
+.dbtn.on{background:rgba(90,209,196,.16);border-color:#5ad1c4;color:#eaf6f4;box-shadow:0 0 12px rgba(90,209,196,.25)}
+.dread{margin-top:12px;font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--muted);min-height:52px}
+.dread b{color:var(--text)}
+.anim{opacity:0;transition:opacity .45s ease}
+.anim.on{opacity:1}
+.grp{transition:opacity .35s ease}
+.lesson-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:10px 0 0;padding:16px 0 0;border-top:1px solid var(--border);font-family:var(--mono);font-size:12px}
+.lesson-nav a{color:var(--cyan);text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.4)}
+.lesson-nav a:hover{border-bottom-style:solid}
+.lesson-nav span{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">🌀 缠论 · 技术前篇</span>
+    <div class="nav-links">
+      <a href="#formula">中枢公式</a>
+      <a href="#extend">延伸</a>
+      <a href="#break">维持与破坏</a>
+      <a href="#highlow">高低点</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·8</div>
+  <h1>走势类型的延伸</h1>
+  <p>《教你炒股票》第 18 篇（转载站编号为 5867，篇次是第 18）。原文标题用了粗俗比喻，与内容无关，本页按实际主题改为现名。核心是一句反直觉的话：<strong>走势随时可以完美结束，也可以一直延伸下去</strong>——区分二者只看一件事：有没有产生新的中枢。</p>
+</header>
+
+<div class="wrap">
+
+  <section class="section" id="formula">
+    <h2>先把中枢区间算清楚</h2>
+    <p class="section-sub">"中枢的区间就是（max(a2,b2,c2)，min(a1,b1,c1)）"</p>
+
+    <p>原文在这一篇开头把基础清单重列了一遍，其中最有用的补充是中枢区间的严格公式：取次级别连续三个完成的走势类型 A、B、C，它们的高、低点分别是 a1/a2、b1/b2、c1/c2，则中枢区间为<b>（三段低点中的最高者，三段高点中的最低者）</b>。</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 260" role="img" aria-label="三个次级别走势的高低点与中枢区间的计算">
+          <g font-family="monospace">
+            <g class="anim" id="f1">
+              <polyline points="60,90 120,150 180,110" fill="none" stroke="#2ee6a8" stroke-width="2"/>
+              <circle cx="60" cy="90" r="3.5" fill="#2ee6a8"/><text x="52" y="84" fill="#2ee6a8" font-size="9.5" text-anchor="end">a1</text>
+              <circle cx="120" cy="150" r="3.5" fill="#2ee6a8"/><text x="120" y="164" fill="#2ee6a8" font-size="9.5" text-anchor="middle">a2</text>
+              <text x="90" y="196" fill="#8fa3b8" font-size="10" text-anchor="middle">A</text>
+            </g>
+            <g class="anim" id="f2">
+              <polyline points="180,110 240,160 300,120" fill="none" stroke="#7dd3fc" stroke-width="2"/>
+              <circle cx="180" cy="110" r="3.5" fill="#7dd3fc"/><text x="188" y="106" fill="#7dd3fc" font-size="9.5">b1</text>
+              <circle cx="240" cy="160" r="3.5" fill="#7dd3fc"/><text x="240" y="174" fill="#7dd3fc" font-size="9.5" text-anchor="middle">b2</text>
+              <text x="240" y="196" fill="#8fa3b8" font-size="10" text-anchor="middle">B</text>
+            </g>
+            <g class="anim" id="f3">
+              <polyline points="300,120 360,170 420,100" fill="none" stroke="#a78bfa" stroke-width="2"/>
+              <circle cx="300" cy="120" r="3.5" fill="#a78bfa"/><text x="308" y="116" fill="#a78bfa" font-size="9.5">c1</text>
+              <circle cx="360" cy="170" r="3.5" fill="#a78bfa"/><text x="360" y="184" fill="#a78bfa" font-size="9.5" text-anchor="middle">c2</text>
+              <text x="360" y="196" fill="#8fa3b8" font-size="10" text-anchor="middle">C</text>
+            </g>
+
+            <g class="anim" id="f4">
+              <text x="480" y="80" fill="#eaf6f4" font-size="11" text-anchor="middle">中枢上沿</text>
+              <text x="480" y="98" fill="#ffd166" font-size="11.5" text-anchor="middle">min(a1,b1,c1) = min(90,110,120) = 90</text>
+              <text x="480" y="132" fill="#eaf6f4" font-size="11" text-anchor="middle">中枢下沿</text>
+              <text x="480" y="150" fill="#ffd166" font-size="11.5" text-anchor="middle">max(a2,b2,c2) = max(150,160,170) = 170</text>
+            </g>
+
+            <g class="anim" id="f5">
+              <rect x="180" y="90" width="240" height="80" fill="rgba(255,209,102,.16)" stroke="#ffd166" stroke-width="1.6"/>
+              <text x="300" y="136" fill="#ffd166" font-size="11.5" text-anchor="middle">中枢区间（90，170）</text>
+            </g>
+            <g class="anim" id="f6">
+              <text x="60" y="232" fill="#8fa3b8" font-size="10.5">注意：三个次级别走势都必须是「完成的」走势类型，才构成该级别的中枢</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn" id="playF" type="button">逐步播放</button>
+        <button class="dbtn" id="resetF" type="button">重置</button>
+      </div>
+      <div class="dread" id="readF">点"逐步播放"：三段走势的高低点怎么取，中枢区间怎么算出来。</div>
+    </div>
+
+    <p>另外两点原文特别强调：趋势中的中枢之间<b>必须绝对不存在重叠</b>；而中枢的区间只需目测即可，不必真去套公式。</p>
+  </section>
+
+  <section class="section" id="extend">
+    <h2>走势类型的延伸：随时完美，也可以没完</h2>
+    <p class="section-sub">"很多人抓不住牛股，经常在第一个中枢时就被震下马"</p>
+
+    <p>原理一最重要，也最难落实的地方在这里：一个盘整，三个重叠的次级别走势走完之后，它就<b>随时可以结束</b>；但它也可以不结束，围绕中枢上下继续延伸，直到无穷——这在图形上依然"完美"。趋势同理：两个同向中枢出现后随时可以结束，也可以不断产生新中枢。</p>
+
+    <p>切换两种情形，看"延伸"到底长什么样：</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 250" role="img" aria-label="盘整延伸与趋势延伸的对比演示">
+          <g font-family="monospace">
+            <g class="grp" id="eFlat">
+              <rect x="150" y="96" width="380" height="52" fill="rgba(255,209,102,.12)" stroke="#ffd166"/>
+              <text x="340" y="90" fill="#ffd166" font-size="10.5" text-anchor="middle">中枢（始终只有这一个）</text>
+              <polyline class="anim" id="ef1" points="60,150 150,110 250,140 340,100 430,142 530,104" fill="none" stroke="#5ad1c4" stroke-width="2"/>
+              <polyline class="anim" id="ef2" points="530,104 600,136 660,112" fill="none" stroke="#5ad1c4" stroke-width="2" stroke-dasharray="5 4"/>
+              <g class="anim" id="ef3">
+                <text x="340" y="182" fill="#8fa3b8" font-size="10.5" text-anchor="middle">上上下下来回很多次，始终没有产生新的中枢 → 盘整在延伸</text>
+                <text x="340" y="204" fill="#5b6b85" font-size="10" text-anchor="middle">（盘整的延伸 = 不能产生新中枢）</text>
+              </g>
+            </g>
+            <g class="grp" id="eTrend" style="opacity:0">
+              <polyline class="anim" id="et1" points="60,190 120,170 200,150 280,130" fill="none" stroke="#2ee6a8" stroke-width="2"/>
+              <g class="anim" id="et2">
+                <rect x="120" y="160" width="90" height="26" fill="rgba(255,209,102,.14)" stroke="#ffd166"/>
+                <text x="165" y="178" fill="#ffd166" font-size="9.5" text-anchor="middle">中枢 1</text>
+              </g>
+              <polyline class="anim" id="et3" points="280,130 330,114 400,96" fill="none" stroke="#2ee6a8" stroke-width="2"/>
+              <g class="anim" id="et4">
+                <rect x="330" y="102" width="90" height="26" fill="rgba(255,209,102,.14)" stroke="#ffd166"/>
+                <text x="375" y="120" fill="#ffd166" font-size="9.5" text-anchor="middle">中枢 2</text>
+              </g>
+              <polyline class="anim" id="et5" points="400,96 460,80 540,64" fill="none" stroke="#2ee6a8" stroke-width="2"/>
+              <g class="anim" id="et6">
+                <rect x="460" y="70" width="90" height="26" fill="rgba(255,209,102,.14)" stroke="#ffd166"/>
+                <text x="505" y="88" fill="#ffd166" font-size="9.5" text-anchor="middle">中枢 3</text>
+                <text x="580" y="60" fill="#2ee6a8" font-size="10.5">还会继续</text>
+              </g>
+              <g class="anim" id="et7">
+                <text x="340" y="222" fill="#8fa3b8" font-size="10.5" text-anchor="middle">同向中枢不断产生，一个比一个高 → 趋势在延伸</text>
+                <text x="340" y="242" fill="#5b6b85" font-size="10" text-anchor="middle">（趋势的延伸 = 同级别同向中枢不断产生）</text>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn on" id="eb1" type="button">盘整的延伸</button>
+        <button class="dbtn" id="eb2" type="button">趋势的延伸</button>
+        <button class="dbtn" id="playE" type="button">播放</button>
+        <button class="dbtn" id="resetE" type="button">重置</button>
+      </div>
+      <div class="dread" id="readE">盘整的延伸是"不产生新中枢"，趋势的延伸是"不断产生同向新中枢"——两者都随时可以结束。</div>
+    </div>
+
+    <div class="callout warn">
+      <b>为什么这两句话很重要</b>
+      上涨不断延伸时，很多人被第一个中枢震下马；下跌不断延伸时，所有抄底者都被埋。逃顶抄底之所以难，根源就在"走势类型的延伸"没有被纳入判断。
+    </div>
+  </section>
+
+  <section class="section" id="break">
+    <h2>中枢的维持与破坏：定理二、定理三</h2>
+    <p class="section-sub">"生"有了定义，剩下的是"住、坏、灭"</p>
+
+    <p><b>定理一</b>：趋势中连接两个同级别中枢的，必然是<b>次级别以下</b>级别的走势类型。原文用反证法说明：这不必然是趋势（任何走势类型都可能，极端情况是跳空缺口直接形成新中枢），也不一定是次级别；而且相连走势的级别越低，力度越大——这就是缺口有技术含义的理论依据。</p>
+
+    <p><b>定理二（维持）</b>：盘整中，无论离开还是返回中枢的走势类型，必然是次级别以下的。因为只要是同级别走势进出，就必然形成新的中枢，与原中枢的维持相矛盾。</p>
+
+    <p><b>定理三（破坏）</b>：某级别中枢的破坏，当且仅当一个次级别走势离开该中枢后，其后的次级别回抽<b>不重新回到</b>中枢内。逐步播放看这个过程：</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 250" role="img" aria-label="次级别走势离开中枢后回抽不回，中枢被破坏">
+          <g font-family="monospace">
+            <rect x="150" y="110" width="300" height="60" fill="rgba(255,209,102,.12)" stroke="#ffd166"/>
+            <text x="300" y="146" fill="#ffd166" font-size="11" text-anchor="middle">中枢</text>
+
+            <polyline class="anim" id="k1" points="60,150 150,140 250,126 330,120" fill="none" stroke="#5ad1c4" stroke-width="2"/>
+            <g class="anim" id="k2">
+              <circle cx="330" cy="120" r="4" fill="#5ad1c4"/>
+              <text x="330" y="108" fill="#5ad1c4" font-size="10" text-anchor="middle">离开</text>
+            </g>
+            <polyline class="anim" id="k3" points="330,120 400,70 470,84" fill="none" stroke="#2ee6a8" stroke-width="2"/>
+            <g class="anim" id="k4">
+              <circle cx="470" cy="84" r="4" fill="#2ee6a8"/>
+              <text x="470" y="72" fill="#2ee6a8" font-size="10" text-anchor="middle">回抽停在 110 之上</text>
+            </g>
+            <g class="anim" id="k5">
+              <line x1="120" y1="110" x2="500" y2="110" stroke="#ff6b7a" stroke-dasharray="4 4"/>
+              <text x="504" y="114" fill="#ff6b7a" font-size="10">中枢上沿</text>
+              <text x="470" y="200" fill="#ff6b7a" font-size="11.5" text-anchor="middle">回抽没有回到中枢内 → 中枢被破坏</text>
+              <text x="470" y="220" fill="#8fa3b8" font-size="10" text-anchor="middle">此后就不会再回到这个中枢里晃了</text>
+            </g>
+            <g class="anim" id="k6">
+              <text x="60" y="218" fill="#5b6b85" font-size="10">三种组合：趋势+盘整（最有力）、趋势+反趋势、盘整+反趋势</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn" id="playK" type="button">逐步播放</button>
+        <button class="dbtn" id="resetK" type="button">重置</button>
+      </div>
+      <div class="dread" id="readK">点"逐步播放"：离开、回抽、不回到中枢内——三步判定一次中枢破坏。</div>
+    </div>
+
+    <p>原文说，实战中最有力的破坏是<b>趋势+盘整</b>：上涨中一个次级别走势向上突破后，用一个盘整走势整理回抽，其后的上涨往往比较有力，尤其这种突破发生在底部区间时。</p>
+  </section>
+
+  <section class="section" id="highlow">
+    <h2>顺带回答：盘整的高低点是怎么来的</h2>
+    <p class="section-sub">上一课留下的第三道思考题</p>
+
+    <p>把 1 分钟图当最低级别，那么"离开"与"返回"两个走势的连接处只有两种可能：</p>
+
+    <ul>
+      <li><b>三根以上 1 分钟 K 线来回重叠震荡后回头</b>：这几根重叠 K 线中<b>最极端那根</b>的极端位置，构成盘整的高低点（相对少见）。</li>
+      <li><b>没有三根以上重叠的 V 型走势</b>：V 型尖顶那根 K 线的极端位置，构成盘整的高低点（非常常见）。</li>
+    </ul>
+
+    <p>这就是"真正的低点和高点总是盘中一闪而过"的理论依据。</p>
+  </section>
+
+  <section class="section" id="bridge">
+    <h2>到这里，中枢的生死齐了</h2>
+    <p class="section-sub">生＝定义，住＝定理二，坏＝定理三</p>
+
+    <p>这一篇把中枢从"怎么算"推进到"怎么维持、怎么破坏"，而走势类型的延伸、趋势与盘整的区分，全都归结到一件事上：<b>有没有产生新的同级别中枢</b>。而中枢是由三段次级别走势构成的——这三段怎么从 K 线上切出来，仍然要回到最基础的几何判定。</p>
+
+    <div class="callout info">
+      <b>下一课</b>
+      <a href="./guanjian.html">技·9 · 学习方法与三个独立系统</a>：为什么先放下旧方法、固定模式与完全分类的差别、技术分析是"描述当下"而非预测。之后进入 <a href="./fenxing.html">第一课 · 分型</a>。
+    </div>
+  </section>
+
+  <div class="callout risk">
+    <b>风险提示</b>
+    本页为导读与转写。原文标题含粗俗比喻，本页按实际内容改名，不引用原题；文中个股与大盘实例未复述。内容不构成投资建议。
+  </div>
+
+  <div class="lesson-nav">
+    <a href="./zhongshu.html">← 技·7：走势终完美与走势中枢</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./guanjian.html">技·9 学习方法与三个系统 →</a>
+  </div>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>
+document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});
+
+/* 通用播放器 */
+function player(ids, steps, readEl, btnPlay, btnReset){
+  var timers = [];
+  function reset(){
+    timers.forEach(clearTimeout); timers = [];
+    ids.forEach(function(id){ document.getElementById(id).classList.remove("on"); });
+    readEl.innerHTML = readEl.getAttribute("data-base");
+  }
+  function play(){
+    reset();
+    steps.forEach(function(s, k){
+      timers.push(setTimeout(function(){
+        (s.ids || []).forEach(function(id){ document.getElementById(id).classList.add("on"); });
+        readEl.innerHTML = s.text;
+      }, k * 1250));
+    });
+  }
+  if (btnPlay) btnPlay.addEventListener("click", play);
+  if (btnReset) btnReset.addEventListener("click", reset);
+  return { reset: reset, play: play };
+}
+
+/* ---- 演示 1：中枢公式 ---- */
+(function(){
+  var read = document.getElementById("readF");
+  read.setAttribute("data-base", read.innerHTML);
+  var p = player(["f1","f2","f3","f4","f5","f6"], [
+    { ids:["f1"], text:"<b>第 1 步 · 走势 A</b>　标出它的高点 a1 与低点 a2。次级别走势必须是已完成的。" },
+    { ids:["f2"], text:"<b>第 2 步 · 走势 B</b>　同样标出 b1 与 b2。" },
+    { ids:["f3"], text:"<b>第 3 步 · 走势 C</b>　标出 c1 与 c2。到这里三个次级别走势齐了。" },
+    { ids:["f4"], text:"<b>第 4 步 · 代入公式</b>　下沿取三段低点的最高者 max(150,160,170)=170；上沿取三段高点的最低者 min(90,110,120)=90。" },
+    { ids:["f5"], text:"<b>第 5 步 · 中枢区间</b>　（90，170）这块就是该级别中枢。三段必须都完成，才构成中枢。" },
+    { ids:["f6"], text:"<b>补充</b>　趋势中的两个中枢之间必须绝对没有重叠；实际看图时目测即可。" }
+  ], read, document.getElementById("playF"), document.getElementById("resetF"));
+})();
+
+/* ---- 演示 2：延伸 ---- */
+(function(){
+  var read = document.getElementById("readE");
+  read.setAttribute("data-base", read.innerHTML);
+  var flat = document.getElementById("eFlat"), trend = document.getElementById("eTrend");
+  var b1 = document.getElementById("eb1"), b2 = document.getElementById("eb2");
+  var flatIds = ["ef1","ef2","ef3"], trendIds = ["et1","et2","et3","et4","et5","et6","et7"];
+  var mode = "flat", timers = [];
+  var flatSteps = [
+    { ids:["ef1"], text:"<b>盘整延伸</b>：价格围绕同一个中枢来回多次，中枢始终是这一个。" },
+    { ids:["ef2"], text:"<b>继续延伸</b>：不断上上下下，只要不产生新的中枢，盘整就一直在延续。" },
+    { ids:["ef3"], text:"<b>判据</b>　盘整的延伸＝不能产生新的中枢。这段盘整随时可以完美结束，也可以一直不结束。" }
+  ];
+  var trendSteps = [
+    { ids:["et1","et2"], text:"<b>趋势延伸 · 第 1 个中枢</b>　上涨中出现第一个中枢，此时走势已经可以随时完成。" },
+    { ids:["et3","et4"], text:"<b>第 2 个中枢</b>　再上来又形成一个中枢，整体位置更高——这才是趋势的成立条件。" },
+    { ids:["et5","et6"], text:"<b>第 3 个中枢</b>　继续产生同向新中枢，趋势不断延伸。很多人正是在第一个中枢处被震下马。" },
+    { ids:["et7"], text:"<b>判据</b>　趋势的延伸＝同级别同向中枢不断产生；只要还在产生，就不要预设趋势结束。" }
+  ];
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function resetAll(){
+    clearTimers();
+    flatIds.concat(trendIds).forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.remove("on"); });
+    read.innerHTML = read.getAttribute("data-base");
+  }
+  function show(m){
+    mode = m;
+    flat.style.opacity = m === "flat" ? "1" : "0";
+    trend.style.opacity = m === "flat" ? "0" : "1";
+    b1.classList.toggle("on", m === "flat");
+    b2.classList.toggle("on", m === "trend");
+    resetAll();
+    read.innerHTML = m === "flat"
+      ? "<b>盘整的延伸</b>：一个中枢，来回很多次，始终不产生新中枢。点「播放」看逐步过程。"
+      : "<b>趋势的延伸</b>：中枢一个接一个出现，位置依次抬高。点「播放」看逐步过程。";
+  }
+  b1.addEventListener("click", function(){ show("flat"); });
+  b2.addEventListener("click", function(){ show("trend"); });
+  document.getElementById("playE").addEventListener("click", function(){
+    var steps = mode === "flat" ? flatSteps : trendSteps;
+    clearTimers();
+    (mode === "flat" ? flatIds : trendIds).forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.remove("on"); });
+    steps.forEach(function(s, k){
+      timers.push(setTimeout(function(){
+        s.ids.forEach(function(id){ document.getElementById(id).classList.add("on"); });
+        read.innerHTML = s.text;
+      }, k * 1300));
+    });
+  });
+  document.getElementById("resetE").addEventListener("click", resetAll);
+  show("flat");
+})();
+
+/* ---- 演示 3：中枢破坏 ---- */
+(function(){
+  var read = document.getElementById("readK");
+  read.setAttribute("data-base", read.innerHTML);
+  var p = player(["k1","k2","k3","k4","k5","k6"], [
+    { ids:["k1","k2"], text:"<b>第 1 步 · 离开中枢</b>　一个次级别走势从中枢里向上走，离开中枢区间。" },
+    { ids:["k3","k4"], text:"<b>第 2 步 · 次级别回抽</b>　离开之后出现回抽，但停在明显高于中枢上沿的位置。" },
+    { ids:["k5"], text:"<b>第 3 步 · 破坏成立</b>　回抽没有回到中枢内，按定理三，该中枢被破坏——判定完成。" },
+    { ids:["k6"], text:"<b>补充</b>　离开与回抽的组合只有三种：趋势+盘整（最有力）、趋势+反趋势、盘整+反趋势。" }
+  ], read, document.getElementById("playK"), document.getElementById("resetK"));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·6：中小资金的高效买卖法</title>
+<meta name="description" content="《教你炒股票16》导读：上涨/下跌/盘整的六种组合与三类走势；逐层排除后只参与「下跌+盘整+下跌」后的第一类买点；三步标准程序与卖点反用。">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+.demo{margin:22px 0 10px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(160deg,rgba(10,20,24,.85),rgba(5,7,14,.85));padding:18px}
+.dstage{position:relative;border-radius:10px;background:rgba(2,6,12,.7);border:1px solid rgba(90,209,196,.15);overflow:hidden}
+.dstage svg{display:block;width:100%;height:auto}
+.dctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.dbtn{font-family:var(--mono);font-size:12px;padding:7px 13px;border-radius:8px;cursor:pointer;border:1px solid rgba(90,209,196,.3);background:rgba(90,209,196,.06);color:#a9bccd;transition:all .18s}
+.dbtn:hover{border-color:rgba(90,209,196,.6);color:#d7e3ee}
+.dbtn.on{background:rgba(90,209,196,.16);border-color:#5ad1c4;color:#eaf6f4;box-shadow:0 0 12px rgba(90,209,196,.25)}
+.dread{margin-top:12px;font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--muted);min-height:52px}
+.dread b{color:var(--text)}
+.anim{opacity:0;transition:opacity .45s ease}
+.anim.on{opacity:1}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.card{font-family:var(--mono);font-size:12px;padding:9px 12px;border-radius:9px;border:1px solid rgba(90,209,196,.3);background:rgba(90,209,196,.07);color:#dbe7f0;transition:all .45s ease}
+.card.dim{opacity:.22;border-color:rgba(120,140,160,.25);background:rgba(120,140,160,.05);text-decoration:line-through;transform:scale(.94)}
+.card.keep{border-color:#ffd166;background:rgba(255,209,102,.14);color:#ffe9b0;box-shadow:0 0 14px rgba(255,209,102,.25)}
+.lesson-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:10px 0 0;padding:16px 0 0;border-top:1px solid var(--border);font-family:var(--mono);font-size:12px}
+.lesson-nav a{color:var(--cyan);text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.4)}
+.lesson-nav a:hover{border-bottom-style:solid}
+.lesson-nav span{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">🌀 缠论 · 技术前篇</span>
+    <div class="nav-links">
+      <a href="#combo">六种组合</a>
+      <a href="#filter">逐层排除</a>
+      <a href="#program">标准程序</a>
+      <a href="#sell">卖点反用</a>
+    </div>
+    <a class="btn-back" href="../index.html" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>返回首页</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·6</div>
+  <h1>中小资金的高效买卖法</h1>
+  <p>《教你炒股票》第 16 篇。上一篇把走势分成三类，这一篇把它们<b>组合起来</b>，再从六种组合里一层层排除，最后只剩下一种可以参与：<strong>「下跌 + 盘整 + 下跌」之后出现第一类买点</strong>。</p>
+</header>
+
+<div class="wrap">
+
+  <section class="section" id="why">
+    <h2>前提：级别相同，否则无从谈起</h2>
+    <p class="section-sub">"30 分钟上的上涨，可能在日线图上只是盘整的一段"</p>
+
+    <p>原文开篇强调：走势是分级别的，脱离级别谈趋势与盘整毫无意义。本篇所有讨论都在<b>同一级别</b>内展开，先弄明白同一级别，才谈得上组合不同级别。</p>
+  </section>
+
+  <section class="section" id="combo">
+    <h2>六种组合，三类走势</h2>
+    <p class="section-sub">陷阱式 / 反转式 / 中继式</p>
+
+    <p>上涨、下跌构成趋势，加上盘整，三种基本走势能组合出六种情况，归为三类。切换按钮看每一种组合的形态与"有没有买入价值"：</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 230" role="img" aria-label="六种走势组合的形态切换演示">
+          <g font-family="monospace">
+            <text id="cName" x="360" y="20" fill="#eaf6f4" font-size="12.5" text-anchor="middle">上涨 + 下跌</text>
+            <text id="cType" x="360" y="38" fill="#8fa3b8" font-size="10.5" text-anchor="middle">陷阱式</text>
+            <g class="anim" id="seg1" transform="translate(26,50)">
+              <rect x="0" y="0" width="190" height="130" rx="8" fill="none" stroke="rgba(90,209,196,.2)"/>
+              <polyline class="p" data-k="up"   points="10,100 50,70 90,82 130,46 176,26" fill="none" stroke="#2ee6a8" stroke-width="2"/>
+              <polyline class="p" data-k="down" points="10,26 50,46 90,40 130,80 176,100" fill="none" stroke="#ff6b7a" stroke-width="2"/>
+              <polyline class="p" data-k="flat" points="10,66 50,44 90,84 130,46 176,70" fill="none" stroke="#ffd166" stroke-width="2"/>
+              <text id="lbl1" x="95" y="150" fill="#8fa3b8" font-size="10.5" text-anchor="middle">上涨</text>
+            </g>
+            <g class="anim" id="seg2" transform="translate(246,50)">
+              <rect x="0" y="0" width="190" height="130" rx="8" fill="none" stroke="rgba(90,209,196,.2)"/>
+              <polyline class="p" data-k="up"   points="10,100 50,70 90,82 130,46 176,26" fill="none" stroke="#2ee6a8" stroke-width="2"/>
+              <polyline class="p" data-k="down" points="10,26 50,46 90,40 130,80 176,100" fill="none" stroke="#ff6b7a" stroke-width="2"/>
+              <polyline class="p" data-k="flat" points="10,66 50,44 90,84 130,46 176,70" fill="none" stroke="#ffd166" stroke-width="2"/>
+              <text id="lbl2" x="95" y="150" fill="#8fa3b8" font-size="10.5" text-anchor="middle">下跌</text>
+            </g>
+            <g class="anim" id="seg3" transform="translate(466,50)">
+              <rect x="0" y="0" width="190" height="130" rx="8" fill="none" stroke="rgba(90,209,196,.2)"/>
+              <polyline class="p" data-k="up"   points="10,100 50,70 90,82 130,46 176,26" fill="none" stroke="#2ee6a8" stroke-width="2"/>
+              <polyline class="p" data-k="down" points="10,26 50,46 90,40 130,80 176,100" fill="none" stroke="#ff6b7a" stroke-width="2"/>
+              <polyline class="p" data-k="flat" points="10,66 50,44 90,84 130,46 176,70" fill="none" stroke="#ffd166" stroke-width="2"/>
+              <text id="lbl3" x="95" y="150" fill="#8fa3b8" font-size="10.5" text-anchor="middle">—</text>
+            </g>
+            <text id="cVal" x="360" y="215" fill="#2ee6a8" font-size="12" text-anchor="middle">✘ 无买入价值</text>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn on" id="k1" type="button">上涨+下跌</button>
+        <button class="dbtn" id="k2" type="button">下跌+上涨</button>
+        <button class="dbtn" id="k3" type="button">上涨+盘整+下跌</button>
+        <button class="dbtn" id="k4" type="button">下跌+盘整+上涨</button>
+        <button class="dbtn" id="k5" type="button">上涨+盘整+上涨</button>
+        <button class="dbtn" id="k6" type="button">下跌+盘整+下跌</button>
+      </div>
+      <div class="dread" id="readA">六种组合穷尽了三种基本走势的全部排列，其中只有三种有买入价值。</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>类别</th><th>组合</th><th>买入价值</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>陷阱式</td><td>上涨+下跌 / 下跌+上涨</td><td>前者无，后者有</td></tr>
+          <tr><td>反转式</td><td>上涨+盘整+下跌 / 下跌+盘整+上涨</td><td>前者无，后者有</td></tr>
+          <tr><td>中继式</td><td>上涨+盘整+上涨 / 下跌+盘整+下跌</td><td>前者有，后者无</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>原文的观察很关键：<b>在下跌中买入，只会遇到一种没有价值的走势</b>（下跌+盘整+下跌），比在上涨时买入少一种情况。下跌中买入要躲的风险只有两个：①这一跌还没完；②跌完了，但盘整后又来一轮下跌。</p>
+  </section>
+
+  <section class="section" id="filter">
+    <h2>逐层排除：为什么最后只剩一种</h2>
+    <p class="section-sub">点"开始筛选"，看六种组合怎么被一步步筛掉</p>
+
+    <p>第一个风险用背驰解决（技·5 的第一类买点）。第二个风险的解法是：<b>买入后一旦出现盘整，无论后面如何都马上退出</b>。这样这套方法只参与一种走势——"下跌+上涨"。再往前追问两步，标准就唯一了：</p>
+
+    <div class="demo">
+      <div class="cards">
+        <div class="card" id="g1">上涨 + 下跌</div>
+        <div class="card" id="g2">下跌 + 上涨</div>
+        <div class="card" id="g3">上涨 + 盘整 + 下跌</div>
+        <div class="card" id="g4">下跌 + 盘整 + 上涨</div>
+        <div class="card" id="g5">上涨 + 盘整 + 上涨</div>
+        <div class="card" id="g6">下跌 + 盘整 + 下跌</div>
+      </div>
+      <div class="dctl">
+        <button class="dbtn" id="playB" type="button">开始筛选</button>
+        <button class="dbtn" id="resetB" type="button">重置</button>
+      </div>
+      <div class="dread" id="readB">四轮排除：先去掉没有买入价值的，再拒绝参与盘整，再排除上一级别其实是盘整的形态。</div>
+    </div>
+
+    <div class="callout warn">
+      <b>"不考虑"不等于"没有赢利可能"</b>
+      原文特意说明：被排除的形态可以归到盘整类的操作里去做，只是<b>这套方法拒绝参与盘整</b>。盘整的坏处是浪费时间，而且之后有一半概率是下跌——对中小资金来说没必要。
+    </div>
+  </section>
+
+  <section class="section" id="program">
+    <h2>标准程序：三步，只做一种形态</h2>
+    <p class="section-sub">"下跌+盘整+下跌"之后的第一类买点</p>
+
+    <ol>
+      <li>只选择出现<b>"下跌 + 盘整 + 下跌"</b>走势的品种；</li>
+      <li>在该走势的<b>第二段下跌</b>出现第一类买点时介入；</li>
+      <li>介入后一旦出现<b>盘整走势，坚决退出</b>（可借低一级别的第一类卖点退出，通常是盈利的）。</li>
+    </ol>
+
+    <p>下面用原文的案例走一遍（示意图形，非真实行情）：</p>
+
+    <div class="demo">
+      <div class="dstage">
+        <svg viewBox="0 0 720 290" role="img" aria-label="下跌盘整下跌后第一类买点与两条后续分支的演示">
+          <g font-family="monospace">
+            <rect x="60" y="60" width="150" height="70" fill="rgba(255,107,122,.10)"/>
+            <rect x="210" y="60" width="180" height="70" fill="rgba(255,209,102,.10)"/>
+            <rect x="390" y="60" width="150" height="70" fill="rgba(255,107,122,.10)"/>
+            <text x="135" y="52" fill="#ff6b7a" font-size="10" text-anchor="middle">下跌</text>
+            <text x="300" y="52" fill="#ffd166" font-size="10" text-anchor="middle">盘整区</text>
+            <text x="465" y="52" fill="#ff6b7a" font-size="10" text-anchor="middle">下跌</text>
+
+            <polyline class="anim" id="p1" points="60,80 120,120 180,130 210,126" fill="none" stroke="#ff6b7a" stroke-width="2"/>
+            <polyline class="anim" id="p2" points="210,126 250,96 290,132 330,98 370,124 390,120" fill="none" stroke="#ffd166" stroke-width="2"/>
+            <polyline class="anim" id="p3" points="390,120 440,160 490,182 540,190" fill="none" stroke="#ff6b7a" stroke-width="2"/>
+
+            <g class="anim" id="pBuy">
+              <circle cx="540" cy="190" r="5" fill="#ffd166"/>
+              <text x="540" y="210" fill="#ffd166" font-size="10.5" text-anchor="middle">第一类买点</text>
+            </g>
+
+            <g class="anim" id="brUp">
+              <polyline points="540,190 590,150 630,120 670,104" fill="none" stroke="#2ee6a8" stroke-width="2" stroke-dasharray="6 4"/>
+              <text x="676" y="96" fill="#2ee6a8" font-size="10.5" text-anchor="end">不盘整 → 回升到盘整区</text>
+              <circle cx="630" cy="120" r="4" fill="#7dd3fc"/>
+              <text x="630" y="136" fill="#7dd3fc" font-size="9.5" text-anchor="middle">第二类买点</text>
+            </g>
+            <g class="anim" id="brOut">
+              <polyline points="540,190 566,206 586,236 616,252" fill="none" stroke="#ff6b7a" stroke-width="2" stroke-dasharray="4 4"/>
+              <text x="622" y="248" fill="#ff6b7a" font-size="10.5">若转为盘整 → 坚决退出</text>
+            </g>
+            <g class="anim" id="note1">
+              <line x1="210" y1="126" x2="210" y2="238" stroke="rgba(90,209,196,.35)" stroke-dasharray="3 4"/>
+              <line x1="390" y1="120" x2="390" y2="238" stroke="rgba(90,209,196,.35)" stroke-dasharray="3 4"/>
+              <text x="300" y="256" fill="#8fa3b8" font-size="10" text-anchor="middle">这段盘整区就是"下跌+盘整+下跌"的参照</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="dctl">
+        <button class="dbtn" id="playC" type="button">逐步播放</button>
+        <button class="dbtn" id="resetC" type="button">重置</button>
+      </div>
+      <div class="dread" id="readC">点"逐步播放"：三段走势怎么认、买点在哪、买之后两条分支各怎么办。</div>
+    </div>
+
+    <p>原文的案例：某标的日线上，第一段下跌、随后一段盘整、再一段下跌，构成标准的"下跌+盘整+下跌"；第二段下跌的末端出现第一类买点，就是这套方法的标准买入信号。其后价格很快回到前面那段盘整区，回调时又出现第二类买点。原文还提示：如果买入后根本不出现盘整，那至少会回升到那个盘整区域；若这种形态出现在日线或周线上，发展成大级别行情的可能性相当大。</p>
+  </section>
+
+  <section class="section" id="sell">
+    <h2>反过来的用法：用同一套找卖点</h2>
+    <p class="section-sub">"上涨+盘整+上涨"后出现第一类卖点，一定要走</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>方向</th><th>形态</th><th>动作</th><th>理由</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>买</td><td>下跌 + 盘整 + 下跌，第二段下跌出现第一类买点</td><td>介入，出现盘整即退出</td><td>之后大概率是"下跌+上涨"</td></tr>
+          <tr><td>卖</td><td>上涨 + 盘整 + 上涨，第二段上涨出现第一类卖点</td><td>一定走</td><td>之后很可能是"上涨+下跌"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>原文的卖点案例里，第二段上涨中 30 分钟图上连续三次红柱放大、但一次比一次矮——这就是严重背离，构成"上涨+盘整+上涨"之后的第一类卖点。原文还提到时间之窗（两段起点的时间关系），并说明这套方法买卖两个方向都适用于中小资金，但要靠多看图变成直觉。</p>
+  </section>
+
+  <section class="section" id="bridge">
+    <h2>还差的那块地基</h2>
+    <p class="section-sub">"下跌"和"盘整"本身怎么划出来</p>
+
+    <p>这一篇的整套筛选都以"一段下跌""一段盘整"为基本单位，但如何把一段走势切成这三段，原文在这里默认读者已经会了。真正给出切分标准的，是 K 线的几何判定：先由分型定出高低点，再把相邻分型连成笔、由笔构成线段与中枢。</p>
+
+    <div class="callout info">
+      <b>下一课</b>
+      <a href="./zhongshu.html">技·7 · 走势终完美与走势中枢</a>：中枢的定义（三段次级别走势的重叠）、盘整与趋势的判定、两类买点的安全性来源。之后进入 <a href="./fenxing.html">第一课 · 分型</a>。
+    </div>
+  </section>
+
+  <div class="callout risk">
+    <b>风险提示</b>
+    本页为导读与转写。原文中的个股、时间与点位为 2006 年前后的历史语境，本页仅以示意图形说明方法，不复述具体标的，不构成投资建议。
+  </div>
+
+  <div class="lesson-nav">
+    <a href="./qushi.html">← 技·5：没有趋势，没有背驰</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./zhongshu.html">技·7 走势终完美 →</a>
+  </div>
+
+</div>
+
+<footer class="mfoot">
+  <span>© <span class="js-year">2026</span> STOCKDOCS · 仅供学习</span>
+  <span><a href="../index.html" style="color:inherit">← 返回全部模块</a></span>
+</footer>
+
+<script src="../assets/catalog.js"></script>
+<script>
+document.querySelectorAll(".js-year").forEach(function(el){el.textContent=new Date().getFullYear();});
+
+/* ---- 演示 A：六种组合 ---- */
+(function(){
+  var combos = [
+    { k:["up"],  t:"陷阱式", n:"上涨 + 下跌", v:"✘ 无买入价值：追涨后直接转跌", ok:false, btn:"k1" },
+    { k:["down","up"], t:"陷阱式", n:"下跌 + 上涨", v:"✓ 有买入价值：跌势结束后的反转", ok:true, btn:"k2" },
+    { k:["up","flat","down"], t:"反转式", n:"上涨 + 盘整 + 下跌", v:"✘ 无买入价值：高位盘整后破位", ok:false, btn:"k3" },
+    { k:["down","flat","up"], t:"反转式", n:"下跌 + 盘整 + 上涨", v:"✓ 有买入价值：底部盘整后转涨", ok:true, btn:"k4" },
+    { k:["up","flat","up"], t:"中继式", n:"上涨 + 盘整 + 上涨", v:"✓ 有买入价值：强势整理后再上", ok:true, btn:"k5" },
+    { k:["down","flat","down"], t:"中继式", n:"下跌 + 盘整 + 下跌", v:"✘ 无买入价值：下跌中继，别接", ok:false, btn:"k6" }
+  ];
+  var labels = { up:"上涨", down:"下跌", flat:"盘整" };
+  var read = document.getElementById("readA");
+  var nameEl = document.getElementById("cName"), typeEl = document.getElementById("cType"), valEl = document.getElementById("cVal");
+  var segs = [document.getElementById("seg1"), document.getElementById("seg2"), document.getElementById("seg3")];
+  var btns = combos.map(function(c){ return document.getElementById(c.btn); });
+  var timers = [];
+
+  function show(i){
+    timers.forEach(clearTimeout); timers = [];
+    var c = combos[i];
+    segs.forEach(function(seg, k){
+      seg.classList.remove("on");
+      var kind = c.k[k] || null;
+      seg.querySelectorAll("polyline.p").forEach(function(p){
+        p.style.display = (kind && p.getAttribute("data-k") === kind) ? "" : "none";
+      });
+      var lb = document.getElementById("lbl" + (k + 1));
+      lb.textContent = kind ? labels[kind] : "—";
+      lb.setAttribute("fill", kind === "up" ? "#2ee6a8" : kind === "down" ? "#ff6b7a" : kind === "flat" ? "#ffd166" : "#8fa3b8");
+    });
+    nameEl.textContent = c.n;
+    typeEl.textContent = c.t;
+    valEl.textContent = c.v;
+    valEl.setAttribute("fill", c.ok ? "#2ee6a8" : "#ff6b7a");
+    read.innerHTML = "<b>" + c.n + "</b>（" + c.t + "）　" + c.v + "。";
+    btns.forEach(function(b, k){ b.classList.toggle("on", k === i); });
+    segs.forEach(function(seg, k){
+      if (k < c.k.length) timers.push(setTimeout(function(){ seg.classList.add("on"); }, 120 + k * 260));
+    });
+  }
+  btns.forEach(function(b, i){ b.addEventListener("click", function(){ show(i); }); });
+  show(0);
+})();
+
+/* ---- 演示 B：逐层排除 ---- */
+(function(){
+  var read = document.getElementById("readB");
+  read.setAttribute("data-base", read.innerHTML);
+  var ids = ["g1","g2","g3","g4","g5","g6"];
+  var steps = [
+    { dim:["g1","g3","g6"], text:"<b>第 1 轮 · 去掉没有买入价值的</b>　上涨+下跌、上涨+盘整+下跌、下跌+盘整+下跌 三种排除，剩 3 种。" },
+    { dim:["g4","g5"], keep:["g2"], text:"<b>第 2 轮 · 只做「下跌+上涨」</b>　买入后一旦出现盘整就必须退出，所以含盘整的两种也不参与，只剩 1 种。" },
+    { dim:["g2"], unkeep:["g2"], text:"<b>第 3 轮 · 往前看一步</b>　如果是「上涨+下跌+上涨」，在上一级别其实是盘整，归盘整操作，不参与。" },
+    { dim:[], keep:[], text:"<b>第 4 轮 · 再往前看一步</b>　剩下「盘整+下跌+上涨」；而盘整前若是「上涨+盘整」，又构成高一级别盘整，同样排除。" },
+    { dim:[], keep:["g6"], cls:true, text:"<b>结果</b>　唯一留下的形态是「<b>下跌 + 盘整 + 下跌</b>」——在它的第二段下跌出现第一类买点时介入。" }
+  ];
+  var timers = [];
+  function reset(){
+    timers.forEach(clearTimeout); timers = [];
+    ids.forEach(function(id){ var e = document.getElementById(id); e.classList.remove("dim"); e.classList.remove("keep"); });
+    read.innerHTML = read.getAttribute("data-base");
+  }
+  document.getElementById("playB").addEventListener("click", function(){
+    reset();
+    steps.forEach(function(s, k){
+      timers.push(setTimeout(function(){
+        (s.dim || []).forEach(function(id){ document.getElementById(id).classList.add("dim"); });
+        (s.unkeep || []).forEach(function(id){ document.getElementById(id).classList.remove("keep"); });
+        (s.keep || []).forEach(function(id){ document.getElementById(id).classList.add("keep"); document.getElementById(id).classList.remove("dim"); });
+        read.innerHTML = s.text;
+      }, k * 1500));
+    });
+  });
+  document.getElementById("resetB").addEventListener("click", reset);
+})();
+
+/* ---- 演示 C：标准程序案例 ---- */
+(function(){
+  var read = document.getElementById("readC");
+  read.setAttribute("data-base", read.innerHTML);
+  var all = ["p1","p2","p3","pBuy","brUp","brOut","note1"];
+  var timers = [];
+  var steps = [
+    { ids:["p1"], text:"<b>第 1 步 · 第一段下跌</b>　先确认起点是一段下跌走势（不是盘整里的一段）。" },
+    { ids:["p2"], text:"<b>第 2 步 · 一段盘整</b>　价格在区间里来回，构成盘整区——这一段是后面判断\"是否回到原区间\"的参照。" },
+    { ids:["p3","note1"], text:"<b>第 3 步 · 第二段下跌</b>　跌破盘整区继续下跌，到这里才构成标准的\"下跌+盘整+下跌\"。" },
+    { ids:["pBuy"], text:"<b>第 4 步 · 买点</b>　第二段下跌末端出现第一类买点（跌势未尽的问题已由背驰排除），按标准程序介入。" },
+    { ids:["brUp"], text:"<b>第 5 步 · 分支一：不盘整</b>　如果买入后直接上涨、不出现盘整 —— 至少会回升到前面的盘整区；回调时常见第二类买点。" },
+    { ids:["brOut"], text:"<b>第 6 步 · 分支二：出现盘整</b>　一旦转为盘整走势，无论后面如何都坚决退出（通常可借低一级别卖点盈利了结）。盘整浪费时间，且之后一半概率下跌。" }
+  ];
+  function reset(){
+    timers.forEach(clearTimeout); timers = [];
+    all.forEach(function(id){ document.getElementById(id).classList.remove("on"); });
+    read.innerHTML = read.getAttribute("data-base");
+  }
+  document.getElementById("playC").addEventListener("click", function(){
+    reset();
+    steps.forEach(function(s, k){
+      timers.push(setTimeout(function(){
+        s.ids.forEach(function(id){ document.getElementById(id).classList.add("on"); });
+        read.innerHTML = s.text;
+      }, k * 1400));
+    });
+  });
+  document.getElementById("resetC").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>
