@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·18：下一目标：摧毁基金</title>
+<meta name="description" content="《教你炒股票28》导读：股票是废纸、价值是资产虚拟化的放大（1 元利润→至少 10 元市值）的闭环推导；长期持有的唯一理由是长期买点出现、长期卖点未到；年线图是最长线的图（人一生只见 70—80 根年 K 线）；基金的两个命门（钱不是它的、以净值为标准＋持股比例限制）；超配、联合持有与阻击机会；成本比对决定输赢；以及与技·11 完备性、技·14 背驰四条件、技·15 级别口径、技·16 钱的期限、技·17 区间套的逐条对齐。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='78' font-size='78'>🌀</text></svg>">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+  .demo{border:1px solid #22303f;border-radius:14px;background:#0d1522;padding:18px 18px 14px;margin:22px 0}
+  .demo-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .dbtn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid #2b3d52;background:#111c2b;color:#9fb3c8;cursor:pointer;transition:all .2s}
+  .dbtn:hover{border-color:#22d3ee;color:#22d3ee}
+  .dbtn.on{background:#22d3ee14;border-color:#22d3ee;color:#22d3ee}
+  .demo-stage{width:100%;overflow:hidden;border-radius:10px;background:#0a121d;border:1px solid #1b2736}
+  .demo-stage svg{display:block;width:100%;height:auto}
+  .demo-caps{display:grid;gap:6px;margin-top:12px}
+  .cap{font-size:12.5px;line-height:1.7;color:#7f93a8;padding:7px 11px;border-left:2px solid #24344a;background:#0b1420;border-radius:0 6px 6px 0;opacity:.35;transition:opacity .35s,border-color .35s,color .35s}
+  .cap.on{opacity:1;border-left-color:#22d3ee;color:#c7d6e5}
+  .demo-readout{margin-top:11px;font-size:13px;color:#8fa6bb;line-height:1.75;min-height:3.4em;border-top:1px dashed #22303f;padding-top:10px}
+  .demo-readout b{color:#22d3ee}
+  .ln{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+  .card{border:1px solid #22303f;border-radius:12px;padding:14px 16px;background:#0d1522}
+  .card h4{margin:0 0 8px;font-size:14px;color:#c7d6e5}
+  .card p{margin:0;font-size:13px;line-height:1.8;color:#8fa6bb}
+  table.table-wrap{width:100%}
+  .sup{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid #7c5a1e;color:#e0b153;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow"></div>
+<nav class="topnav">
+  <span class="brand">🌀 缠论 · 技·18</span>
+  <div class="links">
+    <a href="#three">三句话</a>
+    <a href="#multiple">10 倍放大</a>
+    <a href="#year">年线是极限</a>
+    <a href="#money">命门一：钱</a>
+    <a href="#nav">命门二：净值</a>
+    <a href="#cost">成本的算术</a>
+    <a href="#qa">问答与对齐</a>
+    <a href="#ask">自测</a>
+    <a href="./index.html">缠论目录</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·18</div>
+  <h1>下一目标：摧毁基金</h1>
+  <p class="lead">原题如此。这一篇其实不讲图形，它把前 27 课的前提摊开：<strong>股票为什么可以被「分析」，以及什么样的钱才有资格被分析</strong>。论证只有三句话——股票是废纸；所谓价值是资产虚拟化放大出来的；持有它的唯一理由是长期买点出现、长期卖点还没到。真正的靶子是基金，理由是结构性的：<strong>它的钱有期限、有考核、有比例约束</strong>。本页只做结构分析，不涉及任何针对机构的行为建议。</p>
+  <div class="hero-meta">
+    <span>原文：教你炒股票 28</span>
+    <span>类型：前提 · 结构分析</span>
+    <span>难度：★★★☆</span>
+  </div>
+</header>
+
+<main>
+<section class="section" id="three">
+  <h2>一、全篇只是三句话的展开</h2>
+  <p>原文没有新图形，它的价值在于把整套理论的地基重新讲了一遍。除了这三句，其余段落都是它们的展开与举例：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>一句话</th><th>展开成什么</th><th>对应课程</th></tr></thead>
+      <tbody>
+        <tr><td>股票就是废纸一张</td><td>它的全部功能，是把一笔钱过一段时间合法地换成另一笔钱</td><td>技·16 第四节</td></tr>
+        <tr><td>所谓价值，是放大出来的</td><td>1 元利润 → 至少 10 元市值，靠的是资产虚拟化</td><td>本讲第二节</td></tr>
+        <tr><td>持有它的唯一理由</td><td>长期买点出现，而长期卖点还没到</td><td>技·3 退出条件</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>第三句是全文最有技术含量的一句：它把「长期投资」从<strong>价值判断</strong>改造成了<strong>买卖点判断</strong>。而全篇真正的靶子是基金——不是因为道德，而是因为<b>基金的钱有期限、有考核、有比例约束</b>，这三条恰好把它的操作级别锁死在很低的位置上。</p>
+  <div class="callout warn">
+    <strong>先说立场</strong>　原文标题是《下一目标：摧毁基金》，措辞极不客气。本页保留它的论证结构，但把「怎么攻击」压缩成「结构上为什么脆弱」——本站教的是判断，不是行动。凡涉及机构行为的部分，只作结构分析，不构成任何建议，也不点名任何真实机构。
+  </div>
+  <div class="callout info">
+    <strong>转写说明</strong>　原文对公募/私募、巴菲特、价值投资与管理层有大量强烈措辞（「合法传销」「傻大个」「面首还要立牌坊」等）。本页统一转写为中性表述：「传销」还原成它的论证内容——<strong>靠后来者的钱推动的链条</strong>；保留结论与推导，去掉人身与机构的攻击性字眼。凡本站改写、补充的推断，均标注「本站补充」。
+  </div>
+</section>
+
+<section class="section" id="multiple">
+  <h2>二、1 元利润怎么变成 10 元市值</h2>
+  <p>原文的第一步推导，是把「价值」拆成一道乘法：<b>在股票所代表的公司上有 1 元的利润，在股票上就可以产生至少 10 元的增殖</b>——这就是资产虚拟化里的放大功能。</p>
+  <p>第二步推导更狠：<b>任何一个空壳公司，理论上只要能合法地发行基金，用募集来的钱部分地投在这个空壳公司的资产上，就可以在股票上赚取 10 倍以上的增殖</b>。只要有钱，什么优质资产不可以买入注入？什么优质资产不被优先选购？然后持有这只股票的基金就赚钱了，新一轮募资又开始了。</p>
+  <div class="callout info">
+    <strong>关键不在倍数</strong>　10 倍只是举例。真正让它转起来的是这个闭环：<strong>钱能买来资产 → 资产能撑起市值 → 市值能再募到钱</strong>。闭环成立，倍数只决定快慢；闭环一断，前面的增殖全部要还回去。
+  </div>
+  <p>所以原文的结论很硬：<b>任何不承认股票废纸性质的理论，都是荒谬的；任何股票，如果是因为「有价值」而持有，那都不过是唬人的把戏</b>。这句话容易被读成「基本面没用」，但它真正说的是：<b>价值只能通过价格兑现，不能在价格之外独立成立</b>。</p>
+  <p><span class="sup">本站补充</span>把闭环画成五个节点，比文字更容易看出它究竟怕什么：</p>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn" id="gaplay">逐步播放</button>
+      <button class="dbtn" id="gareset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 300" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="24" fill="#5d7186" font-size="12">一笔钱怎样在这条链上被放大，又怎样回到起点</text>
+        <g id="ga1">
+          <rect x="30" y="76" width="132" height="64" rx="8" fill="#22d3ee0d" stroke="#22d3ee55"/>
+          <text x="96" y="102" fill="#c7d6e5" font-size="12" text-anchor="middle">公司利润</text>
+          <text x="96" y="122" fill="#22d3ee" font-size="11" text-anchor="middle">1 元</text>
+        </g>
+        <g id="ga2">
+          <rect x="192" y="76" width="132" height="64" rx="8" fill="#22d3ee0d" stroke="#22d3ee55"/>
+          <text x="258" y="102" fill="#c7d6e5" font-size="12" text-anchor="middle">资产虚拟化</text>
+          <text x="258" y="122" fill="#22d3ee" font-size="11" text-anchor="middle">市盈率放大 ×10</text>
+        </g>
+        <g id="ga3">
+          <rect x="354" y="76" width="132" height="64" rx="8" fill="#22d3ee0d" stroke="#22d3ee55"/>
+          <text x="420" y="102" fill="#c7d6e5" font-size="12" text-anchor="middle">股票市值</text>
+          <text x="420" y="122" fill="#e0b153" font-size="11" text-anchor="middle">10 元</text>
+        </g>
+        <g id="ga4">
+          <rect x="516" y="76" width="132" height="64" rx="8" fill="#a78bfa12" stroke="#a78bfa55"/>
+          <text x="582" y="102" fill="#c7d6e5" font-size="12" text-anchor="middle">发行基金</text>
+          <text x="582" y="122" fill="#a78bfa" font-size="11" text-anchor="middle">募到新资金</text>
+        </g>
+        <g id="ga5">
+          <rect x="678" y="76" width="132" height="64" rx="8" fill="#a78bfa12" stroke="#a78bfa55"/>
+          <text x="744" y="102" fill="#c7d6e5" font-size="12" text-anchor="middle">买入 / 注入资产</text>
+          <text x="744" y="122" fill="#a78bfa" font-size="11" text-anchor="middle">回到第一个节点</text>
+        </g>
+        <g id="gaArr">
+          <path d="M164 108 L188 108" stroke="#22d3ee" stroke-width="2"/>
+          <path d="M188 104 l8 4 l-8 4 z" fill="#22d3ee"/>
+          <path d="M326 108 L350 108" stroke="#22d3ee" stroke-width="2"/>
+          <path d="M350 104 l8 4 l-8 4 z" fill="#22d3ee"/>
+          <path d="M488 108 L512 108" stroke="#22d3ee" stroke-width="2"/>
+          <path d="M512 104 l8 4 l-8 4 z" fill="#22d3ee"/>
+          <path d="M650 108 L674 108" stroke="#22d3ee" stroke-width="2"/>
+          <path d="M674 104 l8 4 l-8 4 z" fill="#22d3ee"/>
+        </g>
+        <g id="gaLoop">
+          <path d="M744 140 L744 196 L96 196 L96 140" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 4"/>
+          <path d="M96 140 l-4 -8 l8 0 z" fill="#a78bfa"/>
+          <text x="420" y="188" fill="#a78bfa" font-size="11" text-anchor="middle">只要后来还有钱进来，每一轮都可以重来一遍</text>
+          <text x="420" y="246" fill="#ff6b7a" font-size="12" text-anchor="middle">闭环一断：增殖部分必须原路还回去</text>
+        </g>
+        <text x="20" y="282" fill="#4b5c6e" font-size="11">链条的两端都是钱：左边是利润，右边是后来者的申购款</text>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap" id="gac1">① 1 元利润，经过市盈率放大，在市值上变成 10 元——多出来的 9 元不是利润。</div>
+      <div class="cap" id="gac2">② 市值可以用来募集新资金，新资金再去买资产、注入资产，把利润做出来。</div>
+      <div class="cap" id="gac3">③ 回流：新一轮从「1 元利润」重新开始。链条不断，增殖就一直成立。</div>
+    </div>
+    <div class="demo-readout" id="readA">点「逐步播放」：五个节点加一条回流线，<b>闭环就是全部秘密</b>；倍数只是这条链跑得快慢。</div>
+  </div>
+
+  <div class="callout warn">
+    <strong>易误读</strong>　这不是说公司质地无关，也不是说市盈率必然虚高。它说的是<strong>顺序</strong>：质地要通过价格影响你，而不是绕过价格。技·16 已经给过同一句：一切基本面、消息面的分析，最终都要落实到走势上。
+  </div>
+</section>
+<section class="section" id="year">
+  <h2>三、既然价值不能独立成立，那「长期投资」凭什么</h2>
+  <p>原文给的答案只有一句：<b>长期持有某种股票的唯一理由，就是一个长期的买点出现后，长期的卖点还没到来</b>。注意它把「长期」挂在<strong>买点与卖点</strong>上，而不是挂在公司或行业上。</p>
+  <p>这句话有一个直接推论，是全篇最有用的技术结论：<b>站在这个角度，年线图就是最长线的图了</b>。理由是纯量化的——<b>任何一个人大概也就能经历 70、80 根的年 K 线</b>，而<b>一个年线的第一类买点加一个年线的第一类卖点，基本就没了</b>。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>级别</th><th>一个人一生大致能遇到的机会数</th><th>怎么用</th></tr></thead>
+      <tbody>
+        <tr><td>年线</td><td>1～2 次（一买加一卖，基本就没了）</td><td>「最长线」的上限；不是操作建议，是量级说明</td></tr>
+        <tr><td>季线</td><td>数次</td><td>技·17 的找底工具（万科 1993—2005 三段）</td></tr>
+        <tr><td>月线 / 周线</td><td>十余次</td><td>大资金常用的入场级别（技·16 第七节）</td></tr>
+        <tr><td>日线及以下</td><td>上百次</td><td>需要盯盘、需要更快的手；小资金的主战场</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>原文的评语是：把握好年线这两点，<b>比任何做价值投资的人都要牛</b>；那些人「不过是在最多是年线的买点与卖点之间上下享受了一番而已」。</p>
+  <div class="callout info">
+    <strong>与技·17 正好接上</strong>　技·17 把找底的<strong>下限</strong>推到季度线（万科）与月线（600663）；这一篇把<strong>上限</strong>推到年线，还给了量化理由：人能见的年 K 线只有 70—80 根。两条合起来才是完整的级别口径——季线/年线是「一生几次」，1 分钟是「一天几次」，量级差几百倍。技·15 说「离开级别谈涨跌没有意义」，这里补上另一半：<strong>离开级别谈长线短线，同样没有意义</strong>。
+  </div>
+  <div class="callout warn">
+    <strong>易误读</strong>　这不是叫人只做年线。年线一买一卖说明的是<strong>机会的上限</strong>，不是操作建议；对绝大多数资金，周线与日线才是主战场（见技·16 第二节的期限对照表）。
+  </div>
+</section>
+
+<section class="section" id="money">
+  <h2>四、命门一：钱不是它的</h2>
+  <p>原文给了「投资第一要点」，只有一句：<b>你手中的钱，一定是能长期稳定地留在股市的，不能有任何的借贷之类的情况</b>。</p>
+  <p>然后把基金放到这条标准前面：<b>基金不过是所谓合法地借贷了很多钱而已，即使是没有利息的，性质一样</b>。于是它有了一个最大、且严重违反投资要点的命门——<b>它的钱都不是它的</b>。</p>
+  <p>后果是清楚的：一旦行情严重走坏，基金必然面临巨大的风险，<b>一次大的赎回潮就足以让很多基金永不超生</b>。对开放式基金这一点更严重，因为赎回随时会发生；而中国的开放式基金更可怕，因为<b>国人的行为趋同性极为可怕</b>——一窝蜂去干一件事的后果，在别的领域也见过不少。</p>
+  <p>这里有一个容易被跳过的对照：技·16 说「有限期的钱，唯一的办法是把操作级别降到足够低」。基金的问题正在于它<b>同时被三件事压着</b>——钱有期限、业绩按净值考核、持仓有比例限制；它连「把级别降下来」这个补救都做不彻底，因为低级别操作要求随时进出，而它的申赎与披露节奏不允许。</p>
+  <div class="callout info">
+    <strong>与技·16 对照</strong>　技·16 的公式是「一笔足够长的钱 + 熟练运用 = 战无不胜」。这一篇给的是反面：<strong>钱不够长，公式左边第一项就不成立</strong>，技术再好也用不出来。所以「基金用不了这套理论」不是智力问题，是资格问题。
+  </div>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn" id="gbplay">逐步播放</button>
+      <button class="dbtn" id="gbreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 340" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="24" fill="#5d7186" font-size="12">同一段下跌，两种钱，两种命运</text>
+        <line x1="400" y1="46" x2="400" y2="300" stroke="#22303f" stroke-dasharray="5 5"/>
+        <text x="70" y="46" fill="#2ee6a8" font-size="11">自己的钱：无限期</text>
+        <text x="470" y="46" fill="#ff6b7a" font-size="11">基金的钱：随时可赎回</text>
+        <g id="gb1">
+          <path class="ln" d="M70 80 L130 140 L190 178 L250 160 L330 118" stroke="#9fb3c8"/>
+          <path class="ln" d="M470 80 L530 140 L590 178 L650 160 L730 118" stroke="#9fb3c8"/>
+        </g>
+        <g id="gb2">
+          <text x="70" y="212" fill="#2ee6a8" font-size="12">没有卖点 → 不动</text>
+          <text x="70" y="232" fill="#7f93a8" font-size="11">成本不变，仓位不变</text>
+        </g>
+        <g id="gb3">
+          <path d="M626 150 L598 172" stroke="#ff6b7a" stroke-width="2"/>
+          <path d="M598 172 l-2 -10 l10 4 z" fill="#ff6b7a"/>
+          <text x="632" y="146" fill="#ff6b7a" font-size="11">净值破位 → 赎回</text>
+        </g>
+        <g id="gb4">
+          <path d="M578 168 L602 190 M602 168 L578 190" stroke="#ff6b7a" stroke-width="3" stroke-linecap="round"/>
+          <text x="470" y="212" fill="#ff6b7a" font-size="12">被迫在最低点卖出</text>
+          <text x="470" y="232" fill="#7f93a8" font-size="11">仓位归零，反弹与自己无关</text>
+        </g>
+        <g id="gb5">
+          <text x="70" y="290" fill="#2ee6a8" font-size="12">反弹到买点：还在，成本还摊低了</text>
+          <text x="470" y="290" fill="#ff6b7a" font-size="12">同样的反弹：已经没有仓位</text>
+          <text x="20" y="322" fill="#4b5c6e" font-size="11">差别不在技术，在「这笔钱什么时候必须回去」</text>
+        </g>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap" id="gbc1">两条走势完全一样：同一段下跌，谁也没有更好的图。</div>
+      <div class="cap" id="gbc2">自己的钱：这段下跌里没有卖点，所以不动——它等得起。</div>
+      <div class="cap" id="gbc3">基金的钱：净值破位触发赎回，被迫在最低点卖出，等不起。</div>
+    </div>
+    <div class="demo-readout" id="readB">点「逐步播放」：<b>同一张图、同一个下跌，区别只在这笔钱能不能等</b>。这就是技·16 那条「第一要点」的具体样子。</div>
+  </div>
+</section>
+<section class="section" id="nav">
+  <h2>五、命门二：以净值为标准，还有一条持股比例的天花板</h2>
+  <p>由「钱不是它的」这个大命门，原文派生出一个小命门：<b>基金经理必然要以净值为标准，就像当官的以 GDP 为标准一样</b>。净值是要定期公布、要被排名的，所以它的操作周期被外部强制压缩——这与「买点买、卖点卖」要求的<strong>时间自由</strong>直接冲突。</p>
+  <p>还有一条更具体的约束：<b>一个基金拿某只股票是有一定比例限制的</b>。原文的评语是：在这点上<b>它连庄家都不如</b>。</p>
+  <div class="callout warn">
+    <strong>本站补充｜比例限制为什么是命门</strong>　因为它把「看对了却不能加仓」变成了常态。一旦超配，唯一的办法是<strong>找其他基金帮忙拉一把</strong>；几家基金一起持有，本质上就是联合持有。万一都超配了、或者一时都无暇他顾，就出现一个结构性空档——原文称之为「很好的阻击机会」。
+  </div>
+  <p>再往下那句最刻薄也最准确：<b>基金就是傻大个，短差又弄不来，又不能随时护盘砸盘，它持有的实际效果，就是让股票的盘子变小了</b>。这句话有技术含量——「盘子变小」意味着同样的资金能推动更大的价格波动，而「只选波动大的」正是技·16 第七节的选股口径。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>约束</th><th>造成的后果</th><th>对技术操作的影响</th></tr></thead>
+      <tbody>
+        <tr><td>钱可随时被赎回</td><td>下跌中被迫卖出</td><td>等不到买点，常在卖点卖出</td></tr>
+        <tr><td>按净值考核、要排名</td><td>不能承受回撤</td><td>只能做短周期，无法持有到卖点</td></tr>
+        <tr><td>单一持股比例上限</td><td>看对也不能继续加仓</td><td>超配后只能求同行一起锁仓</td></tr>
+        <tr><td>定期披露持仓</td><td>动作被提前知晓</td><td>对手盘可以预判它的被动卖出</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>原文的态度很直白：这市场是开放的，<b>不是谁心狠手辣，而是只要有命门，必然有人攻击</b>——「难道本ID不攻击，这命门就不存在？」本站把这句话限定在结构层面：<b>命门存在，和它是否被利用，是两件事</b>；前者是客观的，后者涉及具体行为与规则。</p>
+</section>
+
+<section class="section" id="cost">
+  <h2>六、成本的算术：为什么命门能变成利润</h2>
+  <p>为什么「傻大个」的命门可以变成利润？原文给出的答案只有一个词：<b>成本</b>。「投资中，唯一重要的其实就是成本，成本比傻大个低，再起来时，傻大个就更危险了。」</p>
+  <p>机制并不神秘：在一次下跌里，<b>谁的持仓成本低，谁就有资格在反弹时先卖出做短差</b>；短差一出来，成本再降一截；对手的成本不动，甚至因为被动补仓而抬高。于是「一次搞不死，还不能搞两次、三次，总有搞死的时候」——这是<strong>单调下降的成本</strong>对<strong>不动的成本</strong>的持续压缩。</p>
+  <p>原文给的试验条件也很具体，三条同时具备：<b>一个不到 20% 的回调</b>、<b>一个就算跌停也就 5% 的股票</b>（当时涨跌幅受限的品种，波动被制度压小）、<b>一个基本面面临严重好转的个股</b>。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>条件</th><th>起什么作用</th></tr></thead>
+      <tbody>
+        <tr><td>回调不到 20%</td><td>大级别没有走坏，主动的一方不会被打穿</td></tr>
+        <tr><td>跌停也只有 5%</td><td>单日风险小，成本可控，回撤算得出来</td></tr>
+        <tr><td>基本面面临好转</td><td>反弹有理由，短差做得出来，不用干等</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>然后是最容易被断章取义的一句：<b>「12 元不行，难道不可以 20 元才搞死？」</b>它讲的是时间与位置可以自己选——只要短差持续做出来、成本持续下降，早晚会到那一步；反之，<b>「死的一定是没弄短差的人」</b>。</p>
+  <div class="callout info">
+    <strong>与技·16 的摊薄成本公式对齐</strong>　技·16 把「成本变负」写成一道摊薄成本公式；这一篇把同一条公式用在对手盘身上——<strong>自己用是降低风险，对手不动就是被压缩</strong>。技·16 说「任何买卖点都参与、只控制量」，这段话正是它在现实里的解释。
+  </div>
+  <div class="callout warn">
+    <strong>这不是第四类买点</strong>　技·11 说过：三类买卖点之外没有第四类。「阻击」的落点仍然是某个级别的买点，只是对手盘有结构缺陷，让这个买点的赔率变好。把「对手的命门」当成新买点，就会在没有买点的地方也动手——这正是技·16 反复警告的事。
+  </div>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn" id="gcplay">逐步播放</button>
+      <button class="dbtn" id="gcreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 320" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="24" fill="#5d7186" font-size="12">同一次反弹：成本低的人能卖出，成本高的人只能看着净值掉</text>
+        <g id="gc1">
+          <path class="ln" d="M60 60 L140 120 L220 158 L300 190 L380 168 L460 132 L540 180 L610 210" stroke="#9fb3c8"/>
+        </g>
+        <g id="gc2">
+          <line x1="40" y1="112" x2="700" y2="112" stroke="#ff6b7a" stroke-width="1.6" stroke-dasharray="6 4"/>
+          <text x="610" y="106" fill="#ff6b7a" font-size="11">基金成本：超配后抬高</text>
+        </g>
+        <g id="gc3">
+          <line x1="40" y1="186" x2="700" y2="186" stroke="#2ee6a8" stroke-width="1.6" stroke-dasharray="6 4"/>
+          <text x="610" y="200" fill="#2ee6a8" font-size="11">狙击方成本：明显更低</text>
+        </g>
+        <g id="gc4">
+          <circle cx="460" cy="132" r="4" fill="#2ee6a8"/>
+          <text x="470" y="126" fill="#2ee6a8" font-size="11">反弹在这里结束：高成本方仍在成本之下</text>
+          <text x="470" y="256" fill="#ff6b7a" font-size="11">再跌一段 → 亏损扩大 → 赎回压力</text>
+          <text x="20" y="292" fill="#c7d6e5" font-size="12">成本差就是全部：一方做出了短差，另一方的净值继续往下</text>
+        </g>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap" id="gcc1">先看行情本身：一段下跌，一次反弹，然后再跌。</div>
+      <div class="cap" id="gcc2">基金的成本被超配抬高；反弹走完，价格仍在它的成本之下，净值起不来。</div>
+      <div class="cap" id="gcc3">另一方的成本明显更低：同样的反弹对它是一段可以兑现的短差。</div>
+    </div>
+    <div class="demo-readout" id="readG">点「逐步播放」：<b>先画行情，再画两条成本线</b>——行情对谁都一样，成本决定谁能在这个反弹里动手。</div>
+  </div>
+</section>
+<section class="section" id="qa">
+  <h2>七、六个容易读歪的地方，和一张对齐表</h2>
+  <h3>Q1　这篇是在号召攻击基金吗</h3>
+  <p>不是。原文的立场是「只按技术提示来，买点买、卖点卖」，它分析的是<strong>谁在结构上脆弱</strong>。本站只保留结构分析部分，删去行动层面的表述——判断与行动之间还隔着规则与责任。</p>
+  <h3>Q2　「下一个死的，一定是基金」是预测吗</h3>
+  <p>是条件判断，不是时间表。原文自己给了条件：一次<strong>月线级别</strong>的调整中，「这一幕必然上演」；而「不会连一个周线级别的调整，都会有好戏提前上演吧？这个可能性是不大的」。也就是说，级别不到，事件不发生——这正是技·15 的级别口径在起作用。</p>
+  <h3>Q3　所以价值投资全是错的</h3>
+  <p>原文否定的是「因为有价值而长期持有」这一条推理，不是否认公司质地。它自己的替代方案同样是长期的：<strong>年线一买持有到年线一卖</strong>。区别只在判断依据——从「值多少钱」换成「在哪个级别的买点买、卖点卖」。这与技·16「一切基本面最终都要落到走势上」是同一句话。</p>
+  <h3>Q4　那把「阻击」当成一种新买点？</h3>
+  <p>不行。技·11 的完备性：三类买卖点之外没有第四类。阻击的落点仍然是某级别的买点，对手的命门只改变<strong>赔率</strong>，不改变<strong>买点的定义</strong>。</p>
+  <h3>Q5　基金懂技术就能用这套理论吗</h3>
+  <p>用不起来。技·16 的第一要点是钱必须能长期稳定留在市场里；基金的钱有期限、按净值考核、还有比例上限，三条同时压着。它连「把操作级别降到足够低」这个补救都做不完整——因为低级别要求随时进出，而它的申赎节奏不允许。</p>
+  <h3>Q6　「投资就当独行客」是不是不需要系统</h3>
+  <p>恰恰相反。原文紧接着说：<b>本ID的理论是一个客观的描述，和任何主观分析无关，就如同阳光、空气，不管你是否认识，它都存在着</b>。「独行客」说的是<strong>盈亏自己承担、不把判断外包</strong>，不是「不遵守规则」。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>课程</th><th>关系</th><th>一句话对齐</th></tr></thead>
+      <tbody>
+        <tr><td>技·11 买卖点分析的完备性</td><td>一致</td><td>「买点买、卖点卖」就是完备性的通俗版；阻击不是第四类买点</td></tr>
+        <tr><td>技·14 趋势背驰四条件</td><td>无冲突，但本讲没有推导</td><td>本篇只把战场放到月线、季线级别；判定背驰仍要回到 A/B/C 四条件</td></tr>
+        <tr><td>技·15 级别口径</td><td><b>补充</b></td><td>它说「离开级别谈涨跌没有意义」；本篇补上「离开级别谈长线短线同样没有意义」</td></tr>
+        <tr><td>技·16 钱的期限与摊薄成本</td><td><b>同源</b></td><td>基金是「有限期的钱」的反面教材；成本公式自己用是降风险，对手不动就是被压缩</td></tr>
+        <tr><td>技·17 区间套与类买卖点</td><td><b>衔接</b></td><td>技·17 把找底下限推到季度线，本篇把上限推到年线（人生只有 70—80 根年 K）</td></tr>
+        <tr><td>技·12 大资金进场</td><td><b>衔接</b></td><td>「二、三类买点让庄家打压时给点货」在这里变成了「成本比对手低」的算术</td></tr>
+        <tr><td>技·13 市场与人生</td><td>一致</td><td>技术只是最粗浅的东西；本篇结尾同样把落脚点放回「客观描述」四个字</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="ask">
+  <h2>八、留给自己的三道题</h2>
+  <ol class="step-list">
+    <li>你最近一次「因为看好这家公司」而买入，能不能在图上指出那个买点是第几类、什么级别？如果指不出来，这笔交易的依据其实是什么？</li>
+    <li>把你投入股市的钱按「什么时候必须取出来」分三档：能等的、勉强能等的、绝对不能亏的。它们各自允许你站在哪一级上操作？</li>
+    <li>找一个正在下跌的板块，找出里面成本最高的持仓者（成本区在图上很清楚）。问自己：如果反弹只有一段，谁会在那段里卖出？</li>
+  </ol>
+  <p>这一篇的技术含量集中在两处：<b>「年线一买一卖就是一生」给出级别的上限</b>，<b>「成本比对手低」给出竞争的实质</b>。其余部分更像一份立场声明——它把「技术」和「资格」分开了：<b>会看图是一回事，有没有资格用这张图是另一回事。</b></p>
+
+  <div class="lesson-nav">
+    <a href="./panzheng.html">← 技·17：盘整背驰与历史性底部</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./zhuanzhe.html">技·19：转折的力度与级别 →</a>
+  </div>
+</section>
+</main>
+
+<footer class="mfoot">
+  <p>本站为个人学习整理，原文版权归原作者。理性看待，独立判断。</p>
+  <p>© <span id="js-year">2026</span> 缠论学习笔记 · 技术前篇 技·18</p>
+</footer>
+
+<script>
+document.getElementById("js-year").textContent = new Date().getFullYear();
+
+var timers = [];
+function clearAll(){
+  timers.forEach(function(t){ clearTimeout(t); });
+  timers = [];
+}
+function setOp(id, v){
+  var e = document.getElementById(id);
+  if (e) e.setAttribute("opacity", v ? "1" : "0");
+}
+function setList(ids, v){ ids.forEach(function(id){ setOp(id, v); }); }
+window.addEventListener("beforeunload", clearAll);
+
+/* 演示一：放大链条的闭环 */
+(function(){
+  var read = document.getElementById("readA");
+  var steps = ["ga1","ga2","ga3","ga4","ga5","gaArr","gaLoop"];
+  var caps = ["gac1","gac2","gac3"];
+  function setCaps(n){ caps.forEach(function(id, i){ document.getElementById(id).classList.toggle("on", i < n); }); }
+  function settled(){
+    setList(steps, 1);
+    setCaps(3);
+    read.innerHTML = "<b>五个节点 + 一条回流线</b>　闭环成立时，1 元利润能撑起 10 元市值；闭环断开时，多出来的 9 元要原路还回去。";
+  }
+  document.getElementById("gareset").addEventListener("click", function(){ clearAll(); settled(); });
+  document.getElementById("gaplay").addEventListener("click", function(){
+    clearAll();
+    settled();
+    setList(steps, 0);
+    setCaps(0);
+    steps.forEach(function(id, k){
+      timers.push(setTimeout(function(){
+        setOp(id, 1);
+        if (k === 2) setCaps(1);
+        if (k === 4) setCaps(2);
+        if (k === 6) setCaps(3);
+      }, 300 + k * 700));
+    });
+  });
+  settled();
+})();
+
+/* 演示二：两种钱的一段下跌 */
+(function(){
+  var read = document.getElementById("readB");
+  var steps = ["gb1","gb2","gb3","gb4","gb5"];
+  var caps = ["gbc1","gbc2","gbc3"];
+  function setCaps(n){ caps.forEach(function(id, i){ document.getElementById(id).classList.toggle("on", i < n); }); }
+  function settled(){
+    setList(steps, 1);
+    setCaps(3);
+    read.innerHTML = "<b>同一段行情</b>　自己的钱等得起，所以「没有卖点就不动」；基金的钱等不起，于是在最低点被迫卖出。";
+  }
+  document.getElementById("gbreset").addEventListener("click", function(){ clearAll(); settled(); });
+  document.getElementById("gbplay").addEventListener("click", function(){
+    clearAll();
+    settled();
+    setList(steps, 0);
+    setCaps(0);
+    steps.forEach(function(id, k){
+      timers.push(setTimeout(function(){
+        setOp(id, 1);
+        if (k === 0) setCaps(1);
+        if (k === 1) setCaps(2);
+        if (k === 3) setCaps(3);
+      }, 300 + k * 760));
+    });
+  });
+  settled();
+})();
+
+/* 演示三：成本差 */
+(function(){
+  var read = document.getElementById("readG");
+  var steps = ["gc1","gc2","gc3","gc4"];
+  var caps = ["gcc1","gcc2","gcc3"];
+  function setCaps(n){ caps.forEach(function(id, i){ document.getElementById(id).classList.toggle("on", i < n); }); }
+  function settled(){
+    setList(steps, 1);
+    setCaps(3);
+    read.innerHTML = "<b>行情 + 两条成本线</b>　反弹只走一段：低成本方把它兑现成短差，高成本方的净值仍在成本之下。";
+  }
+  document.getElementById("gcreset").addEventListener("click", function(){ clearAll(); settled(); });
+  document.getElementById("gcplay").addEventListener("click", function(){
+    clearAll();
+    settled();
+    setList(steps, 0);
+    setCaps(0);
+    steps.forEach(function(id, k){
+      timers.push(setTimeout(function(){
+        setOp(id, 1);
+        if (k === 0) setCaps(1);
+        if (k === 1) setCaps(2);
+        if (k === 2) setCaps(3);
+      }, 300 + k * 760));
+    });
+  });
+  settled();
+})();
+</script>
+<script src="../assets/catalog.js"></script>
+</body>
+</html>

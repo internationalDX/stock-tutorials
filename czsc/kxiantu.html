@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·15：吻、MACD、背驰与中枢 K 线图解</title>
+<meta name="description" content="《教你炒股票25》导读：均线、MACD 与中枢三者的边界；柱子伸长的乖离极限与「两次冲不破」；连续一字涨停时 MACD 失真与 1 分钟中枢上移；回跌力度与级别的关系；标准两个中枢上涨的五段 MACD 形态；「0 轴附近的中枢」只是至少该级别；以及 000572 的周线日线双重第二类买点。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='78' font-size='78'>🌀</text></svg>">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+  .demo{border:1px solid #22303f;border-radius:14px;background:#0d1522;padding:18px 18px 14px;margin:22px 0}
+  .demo-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .dbtn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid #2b3d52;background:#111c2b;color:#9fb3c8;cursor:pointer;transition:all .2s}
+  .dbtn:hover{border-color:#22d3ee;color:#22d3ee}
+  .dbtn.on{background:#22d3ee14;border-color:#22d3ee;color:#22d3ee}
+  .demo-stage{width:100%;overflow:hidden;border-radius:10px;background:#0a121d;border:1px solid #1b2736}
+  .demo-stage svg{display:block;width:100%;height:auto}
+  .demo-caps{display:grid;gap:6px;margin-top:12px}
+  .cap{font-size:12.5px;line-height:1.7;color:#7f93a8;padding:7px 11px;border-left:2px solid #24344a;background:#0b1420;border-radius:0 6px 6px 0;opacity:.35;transition:opacity .35s,border-color .35s,color .35s}
+  .cap.on{opacity:1;border-left-color:#22d3ee;color:#c7d6e5}
+  .demo-readout{margin-top:11px;font-size:13px;color:#8fa6bb;line-height:1.75;min-height:3.4em;border-top:1px dashed #22303f;padding-top:10px}
+  .demo-readout b{color:#22d3ee}
+  .ln{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+  .card{border:1px solid #22303f;border-radius:12px;padding:14px 16px;background:#0d1522}
+  .card h4{margin:0 0 8px;font-size:14px;color:#c7d6e5}
+  .card p{margin:0;font-size:13px;line-height:1.8;color:#8fa6bb}
+  table.table-wrap{width:100%}
+  .sup{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid #7c5a1e;color:#e0b153;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow"></div>
+<nav class="topnav">
+  <span class="brand">🌀 缠论 · 技·15</span>
+  <div class="links">
+    <a href="#mix">先把工具分开</a>
+    <a href="#dev">乖离极限</a>
+    <a href="#limit">一字涨停</a>
+    <a href="#strength">回跌力度</a>
+    <a href="#twocenter">两个中枢的形态</a>
+    <a href="#level0">0 轴中枢的级别</a>
+    <a href="#cases">000572 实例</a>
+    <a href="./index.html">缠论目录</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·15</div>
+  <h1>吻、MACD、背驰与中枢 K 线图解</h1>
+  <p class="lead">这一讲先做一次「分家」：把均线的吻、MACD 和图解工具，与<strong>中枢</strong>彻底分开——前者带参数、带或然率，后者是结构定义。分清之后，原文给出了全篇最有价值的一张「路线图」：一个标准的<strong>两个中枢上涨</strong>，在 MACD 上长什么样。</p>
+  <div class="hero-meta">
+    <span>原文：教你炒股票 25</span>
+    <span>类型：图解 · 级别综合</span>
+    <span>难度：★★★★</span>
+  </div>
+</header>
+
+<main>
+<section class="section" id="mix">
+  <h2>一、先把工具分开：均线、指标、中枢</h2>
+  <p>原文的第一句就是纠错：<b>很多人把以前的东西都混在一起了</b>。所以开篇先把三件东西的边界划清，再谈用法。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>工具</th><th>是什么</th><th>本质</th><th>能不能单独用</th></tr></thead>
+      <tbody>
+        <tr><td>均线系统（含「吻」）</td><td>对走势做一次简单的数学处理</td><td>离不开或然率，与中枢概念完全不同</td><td>只能辅助；<b>不能与中枢混在一起</b></td></tr>
+        <tr><td>MACD</td><td>均线差值的再平滑</td><td>本质上和均线系统是一回事</td><td>辅助；灵敏度由参数决定（常用 12、26、9）</td></tr>
+        <tr><td>中枢</td><td>走势类型重叠部分的严格定义</td><td>结构，不依赖任何参数</td><td>唯一严格的判据</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>三者关系可以压成一句原文：<b>均线系统，本质上和 MACD 等指标是一回事，只能是一种辅助性工具</b>。工具通俗、掌握简单，不想深研究的可以先把这些搞清楚；但「学如不及」，最终还是要回到中枢。</p>
+  <div class="callout info">
+    <strong>为什么必须分开</strong>　均线的「吻」是两条线的位置关系，MACD 是差值的再平滑，两者都带参数、都带或然率；中枢是结构定义，不因参数改变。用均线去解释中枢，等于用近似替代定义——这就是「混在一起」的代价。
+  </div>
+</section>
+
+<section class="section" id="dev">
+  <h2>二、柱子伸长的极限：乖离</h2>
+  <p>MACD 的灵敏度与参数有关，一般取 <b>12、26、9</b>，「对付一般的走势就可以了」。但走势太快时，1 分钟图也反应不过来。这时候原文给了一个很具体的替代判据：<b>MACD 柱子的伸长和乖离有关</b>，大致就是走势与均线的偏离度。</p>
+  <p>做法只有三步：</p>
+  <ol>
+    <li><b>先记住这只票的「一般高度」</b>：打开 MACD 图，先敏感地找出它柱子一般能伸多高。</li>
+    <li><b>分清盘整与趋势</b>：盘整中伸到某个高度就一定会回去；趋势中这个高度更高，但<b>也有极限</b>。</li>
+    <li><b>数上冲次数</b>：一旦触及这个乖离的极限，特别是<b>两次或三次</b>上冲该极限，就会引发因乖离而产生的回调。</li>
+  </ol>
+  <div class="callout warn">
+    <strong>前提条件</strong>　这种判断的适用范围是<strong>1 分钟的急促上升</strong>；其他情况必须配合黄白线的走势来用，不能只看柱子高度。
+  </div>
+  <p>原文的例子是 600779 的 1 分钟图（16.5 上冲 19）：<b>17.5 元时的柱子高度是一个标杆</b>；后面在 18.5 与 19 元的两次伸长<b>都不能突破这个高度</b>，虽然形成的面积比前面更大，但「两次冲击乖离极限而不能突破」，就意味着这种强暴的走势要歇一歇了。</p>
+  <div class="callout warn">
+    <strong>与上一讲的区别</strong>　这里比的<strong>不是面积，而是高度与冲击次数</strong>。面积更大却仍然背驰，正是短线乖离判定的独特之处——技·14 的面积法是标准背驰的算法，不要和这里混用。
+  </div>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="g1">盘整：到高度就回去</button>
+      <button class="dbtn" id="g2">趋势：两次冲不破即歇</button>
+      <button class="dbtn" id="gplay">逐步播放</button>
+      <button class="dbtn" id="greset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 330" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="26" fill="#5d7186" font-size="12">柱子高度＝乖离程度：先记高度，再数冲击次数</text>
+        <line x1="40" y1="280" x2="790" y2="280" stroke="#2b3d52"/>
+        <text x="762" y="276" fill="#5d7186" font-size="10">0 轴</text>
+        <g id="gdPan">
+          <rect id="gpB1" x="80" y="160" width="40" height="120" fill="#ff6b7a66"/>
+          <rect id="gpB2" x="150" y="130" width="40" height="150" fill="#ff6b7a88"/>
+          <rect id="gpB3" x="220" y="150" width="40" height="130" fill="#ff6b7a88"/>
+          <rect id="gpB4" x="290" y="175" width="40" height="105" fill="#ff6b7a66"/>
+          <g id="gpLine" opacity="0">
+            <line x1="60" y1="130" x2="400" y2="130" stroke="#e0b153" stroke-dasharray="6 4"/>
+            <text x="404" y="127" fill="#e0b153" font-size="11">这个高度必回去</text>
+          </g>
+          <text id="gpT1" x="60" y="306" fill="#7f93a8" font-size="12" opacity="0">盘整中柱子伸到某个高度就回去：到这里只是一个可预期的往复，不是背驰</text>
+        </g>
+        <g id="gdQu" opacity="0">
+          <rect id="gqB1" x="80" y="90" width="44" height="190" fill="#ff6b7a88"/>
+          <rect id="gqB2" x="170" y="115" width="44" height="165" fill="#ff6b7a66"/>
+          <rect id="gqB3" x="260" y="108" width="44" height="172" fill="#ff6b7a66"/>
+          <g id="gqLine" opacity="0">
+            <line x1="60" y1="90" x2="440" y2="90" stroke="#22d3ee" stroke-dasharray="6 4"/>
+            <text x="444" y="87" fill="#22d3ee" font-size="11">17.5 元处的标杆高度</text>
+          </g>
+          <text id="gqT1" x="72" y="84" fill="#c7d6e5" font-size="11" opacity="0">17.5</text>
+          <text id="gqT2" x="166" y="108" fill="#ff6b7a" font-size="11" opacity="0">18.5 冲不上</text>
+          <text id="gqT3" x="256" y="101" fill="#ff6b7a" font-size="11" opacity="0">19 又冲不上</text>
+          <g id="gqT4" opacity="0">
+            <path d="M330 132 L374 168" stroke="#ff6b7a" stroke-width="2"/>
+            <path d="M374 168 l-10 -2 l4 9 z" fill="#ff6b7a"/>
+            <text x="382" y="182" fill="#ff6b7a" font-size="12">两次不破 → 回调</text>
+          </g>
+          <text id="gqT5" x="60" y="306" fill="#7f93a8" font-size="12" opacity="0">面积虽然更大，但两次冲不破乖离极限：这种强暴走势要歇一歇了</text>
+        </g>
+        <text x="40" y="324" fill="#4b5c6e" font-size="11">前提：1 分钟的急促上升。其他情况必须配合黄白线，不能只看柱子</text>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap on" id="gd1">盘整：柱子有固定的伸缩高度，触到就回去。这只是往复，没有背驰可言。</div>
+      <div class="cap" id="gd2">趋势：高度更高但仍有极限。以 17.5 元的柱高作标杆，18.5 与 19 元两次上冲都不过 → 乖离极限出现，回调在即。</div>
+    </div>
+    <div class="demo-readout" id="readG">切换两种环境：乖离判定看的是<b>高度与次数</b>，不是面积；而且它只在 1 分钟急促上升时单独成立。</div>
+  </div>
+</section>
+
+<section class="section" id="limit">
+  <h2>三、连续一字涨停：MACD 会失真</h2>
+  <p>还有一种必须单独处理的情况：股票不断一字涨停。这时由于<b>MACD 设计上的弱点</b>，1 分钟甚至 5 分钟上都会出现一波一波<b>类似正弦波动</b>的走势，这时候不能用背驰来看。</p>
+  <p>原文给的最简单办法是<b>用 1 分钟中枢</b>：只要中枢不断上移，就可以不管；直到中枢上移结束，就意味着进入一个较大的调整，然后再按大一点级别的走势判断这次调整值不值得参与。</p>
+  <p>若要用 MACD 配合，就看长一点的周期（例如 30 分钟）。这时红柱子通常会表现成：<b>红柱回跌的低点越来越低，最后触及 0 轴甚至稍微跌破，然后再次放红伸长</b>——这就是警告信号。如果此时大级别上刚好碰到阻力位，一旦涨停封不住，出现大幅度震荡就很自然。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>判据</th><th>正常</th><th>警告</th></tr></thead>
+      <tbody>
+        <tr><td>1 分钟中枢</td><td>中枢不断上移 → 不管</td><td>中枢上移结束 → 进入较大调整</td></tr>
+        <tr><td>30 分钟红柱</td><td>红柱回跌的低点还有支撑</td><td>低点越来越低 → 触及 0 轴甚至稍跌破 → 再度放红伸长</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>例子是 600385：在 2.92 元涨停时 MACD 出现一点点绿柱子，然后继续涨停、继续红柱；而 <b>3.28 元是前期的日线高位</b>，结果 3.22 元涨停一没封住，就开始大幅度震荡。</p>
+  <div class="callout info">
+    <strong>别把「打开涨停」当成顶</strong>　如果这串连续涨停出现在<strong>第一段上涨</strong>里，即使打开涨停、震荡结束、形成一定级别的中枢，往往还有新的一段上涨；必须在大级别形成背驰，才构成真正的调整。所以超短线的意义并不太大——有能力就玩，没能力就算了；<strong>关键是抓住大级别调整、不参与其中</strong>。
+  </div>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="l1">中枢仍在上移（先不管）</button>
+      <button class="dbtn" id="l2">上移结束 + 红柱触 0 轴（警告）</button>
+      <button class="dbtn" id="lplay">逐步播放</button>
+      <button class="dbtn" id="lreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 360" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="26" fill="#5d7186" font-size="12">连续涨停：看 1 分钟中枢是否还在上移，再看 30 分钟红柱的低点</text>
+        <path class="ln" d="M40 268 L90 268 L90 246 L130 246 L130 224 L170 224 L170 202 L210 202 L210 180 L250 180 L250 158 L290 158 L290 136 L330 136" stroke="#e0b153"/>
+        <rect x="78" y="238" width="64" height="30" rx="3" fill="#22d3ee10" stroke="#22d3ee44" stroke-dasharray="3 3"/>
+        <rect x="158" y="216" width="64" height="30" rx="3" fill="#22d3ee10" stroke="#22d3ee44" stroke-dasharray="3 3"/>
+        <rect x="238" y="194" width="64" height="30" rx="3" fill="#22d3ee10" stroke="#22d3ee66" stroke-dasharray="3 3"/>
+        <text x="140" y="104" fill="#5d7186" font-size="11">1 分钟中枢逐级上移</text>
+        <g id="lmUp">
+          <text id="lmU1" x="40" y="316" fill="#2ee6a8" font-size="12" opacity="0">中枢还在上移 → 不用管，继续持有</text>
+        </g>
+        <g id="lmEnd" opacity="0">
+          <line x1="250" y1="188" x2="316" y2="136" stroke="#ff6b7a" stroke-width="2" stroke-dasharray="4 3"/>
+          <text id="lmE1" x="322" y="128" fill="#ff6b7a" font-size="11" opacity="0">上移结束 → 较大调整</text>
+          <g id="lmMacd">
+            <line x1="500" y1="300" x2="790" y2="300" stroke="#2b3d52"/>
+            <text x="764" y="296" fill="#5d7186" font-size="10">0 轴</text>
+            <rect x="520" y="230" width="34" height="70" fill="#ff6b7a88"/>
+            <rect x="560" y="238" width="34" height="62" fill="#ff6b7a77"/>
+            <rect x="600" y="248" width="34" height="52" fill="#ff6b7a66"/>
+            <rect x="640" y="262" width="34" height="38" fill="#ff6b7a55"/>
+            <rect x="680" y="300" width="34" height="12" fill="#2ee6a888"/>
+            <rect x="720" y="240" width="34" height="60" fill="#ff6b7a88"/>
+            <polyline fill="none" stroke="#e0b153" stroke-width="1.4" points="537,230 577,238 617,248 657,262 697,300 737,240"/>
+            <text id="lmE2" x="500" y="222" fill="#e0b153" font-size="11" opacity="0">低点越来越低</text>
+            <text id="lmE3" x="686" y="332" fill="#2ee6a8" font-size="11" opacity="0">触 0 轴后再放红</text>
+            <text id="lmE4" x="500" y="352" fill="#7f93a8" font-size="12" opacity="0">红柱低点跌破 0 轴 → 警告；遇大级别阻力则大幅震荡</text>
+          </g>
+        </g>
+        <text id="lmU2" x="40" y="340" fill="#4b5c6e" font-size="11" opacity="0">此时看 30 分钟没有意义：中枢还在上移，指标只会一路钝化</text>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap on" id="lm1">中枢不断上移：这时的正确动作是「不管」。用背驰去看连续涨停，看到的全是假信号。</div>
+      <div class="cap" id="lm2">中枢上移结束 + 30 分钟红柱低点越来越低、触及 0 轴后再放红：这才进入「较大调整」的观察阶段。</div>
+    </div>
+    <div class="demo-readout" id="readL">切换两种状态：连续涨停期间只看<b>中枢是否还在上移</b>；等到上移结束，才轮到 30 分钟红柱与阻力位出场。</div>
+  </div>
+</section>
+
+<section class="section" id="strength">
+  <h2>四、回跌力度，取决于它在哪个级别的什么位置</h2>
+  <p>同样一个 5 分钟背驰，位置不同，后果完全不同：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>位置</th><th>MACD 的状态</th><th>背驰的回跌力度</th><th>怎么处理</th></tr></thead>
+      <tbody>
+        <tr><td>日线上涨的<b>中段</b>刚开始</td><td>刚创新高，红柱伸长强劲</td><td>有限</td><td>只能打点短差，甚至可以不管</td></tr>
+        <tr><td>日线走势的<b>最后阶段</b>，特别是上涨的延伸段</td><td>柱子已钝化、力度衰减</td><td>一个 1 分钟背驰就足以引发暴跌</td><td>必须走</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>所以原文要求多级别综合考察，并直接否掉了一种常见做法：<b>绝对不能一看背驰就抛，然后等跌 50%，世界上哪里有这样的事情</b>。</p>
+  <div class="callout info">
+    <strong>对上一讲的修正</strong>　技·14 说「背驰必然逆转」，指的是方向；这一讲补上了另一半：<strong>逆转的力度由级别与位置决定</strong>，不由背驰本身决定。同一个 5 分钟背驰，在中段是短差机会，在末段是逃命信号。
+  </div>
+</section>
+
+<section class="section" id="twocenter">
+  <h2>五、标准两个中枢的上涨，在 MACD 上长什么样</h2>
+  <p>这是全篇最有价值的一段：一个标准的两个中枢上涨，在 MACD 上会依次出现五个动作。记住它，原文的说法是「大多数股票的前生后世，一早就可以知道了」。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>步骤</th><th>走势上发生什么</th><th>MACD 上看到什么</th></tr></thead>
+      <tbody>
+        <tr><td>①</td><td>第一个中枢形成，<b>同时形成第二类买点</b></td><td>黄白线从 0 轴<b>下方上穿</b>，并在 0 轴上方停留</td></tr>
+        <tr><td>②</td><td>突破第一个中枢</td><td>黄白线<b>快速拉起</b>——这是最有力度的一段，走势延伸与所谓「指标钝化」都常出现在这里</td></tr>
+        <tr><td>③</td><td>这一段结束</td><td>一般在一个<b>次级别背驰</b>中结束</td></tr>
+        <tr><td>④</td><td>进入第二个中枢的形成过程</td><td>黄白线<b>逐步回到 0 轴附近</b></td></tr>
+        <tr><td>⑤</td><td>再次突破第二个中枢</td><td>黄白线与柱子重复前面的过程，但这次<b>黄白线不能创新高</b>，或<b>柱子面积、伸长高度不能突破新高</b> → 背驰 → 两个中枢的上涨结束</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>注意第 ⑤ 步用的是「<b>不能创新高</b>」而不是「面积变小」——两种说法在这里都对，因为此时比较的是同一段上涨内部前后两次冲击的力度。这是把技·14 的面积法装进了「两个中枢」的框架里。</p>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn" id="tplay">逐步播放</button>
+      <button class="dbtn" id="treset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 420" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="26" fill="#5d7186" font-size="12">两个中枢的上涨：黄白线上穿 → 拉起 → 回 0 轴 → 再不创新高</text>
+        <path class="ln" d="M40 196 L70 186 L100 192 L130 178 L160 186 L190 176 L220 168 L250 176 L280 164 L310 172 L340 162 L370 170 L400 160 L430 140 L460 128 L490 136 L520 122 L550 130 L580 118 L610 126 L640 116 L670 124 L700 108 L730 92 L760 74 L790 62" stroke="#9fb3c8"/>
+        <rect x="210" y="160" width="170" height="20" rx="3" fill="#22d3ee10" stroke="#22d3ee44" stroke-dasharray="3 3"/>
+        <text x="212" y="156" fill="#22d3ee" font-size="10">中枢①</text>
+        <rect x="505" y="114" width="170" height="20" rx="3" fill="#22d3ee10" stroke="#22d3ee44" stroke-dasharray="3 3"/>
+        <text x="507" y="110" fill="#22d3ee" font-size="10">中枢②</text>
+        <line x1="40" y1="300" x2="790" y2="300" stroke="#2b3d52"/>
+        <text x="770" y="318" fill="#5d7186" font-size="10">0 轴</text>
+        <polyline fill="none" stroke="#e0b153" stroke-width="1.6" points="60,330 100,315 140,296 180,270 220,252 260,244 300,248 340,240 380,232 420,200 450,186 480,196 510,232 540,272 570,290 600,280 630,258 660,240 690,226 720,220 760,212 790,206"/>
+        <polyline fill="none" stroke="#dbe4ee" stroke-width="1.6" points="60,338 100,323 140,304 180,278 220,260 260,252 300,256 340,248 380,240 420,208 450,194 480,204 510,240 540,280 570,298 600,288 630,266 660,248 690,234 720,228 760,220 790,214"/>
+        <rect x="250" y="260" width="26" height="40" fill="#ff6b7a66"/>
+        <rect x="290" y="250" width="26" height="50" fill="#ff6b7a88"/>
+        <rect x="330" y="258" width="26" height="42" fill="#ff6b7a77"/>
+        <rect x="370" y="266" width="26" height="34" fill="#ff6b7a55"/>
+        <rect x="690" y="272" width="26" height="28" fill="#ff6b7a66"/>
+        <rect x="730" y="268" width="26" height="32" fill="#ff6b7a66"/>
+        <rect x="770" y="274" width="26" height="26" fill="#ff6b7a55"/>
+        <g id="twS1" opacity="0">
+          <rect x="205" y="46" width="180" height="286" fill="#22d3ee0a" stroke="#22d3ee55" stroke-dasharray="4 4"/>
+          <text x="209" y="42" fill="#22d3ee" font-size="11">① 中枢①＋二买</text>
+        </g>
+        <g id="twS2" opacity="0">
+          <rect x="390" y="46" width="80" height="286" fill="#2ee6a80a" stroke="#2ee6a855" stroke-dasharray="4 4"/>
+          <text x="392" y="64" fill="#2ee6a8" font-size="11">② 突破·拉起</text>
+        </g>
+        <g id="twS3" opacity="0">
+          <rect x="470" y="46" width="32" height="286" fill="#e0b1530a" stroke="#e0b15355" stroke-dasharray="4 4"/>
+          <text x="474" y="42" fill="#e0b153" font-size="11">③ 次级别背驰</text>
+        </g>
+        <g id="twS4" opacity="0">
+          <rect x="500" y="46" width="185" height="286" fill="#22d3ee0a" stroke="#22d3ee55" stroke-dasharray="4 4"/>
+          <text x="504" y="64" fill="#22d3ee" font-size="11">④ 中枢②·回 0 轴</text>
+        </g>
+        <g id="twS5" opacity="0">
+          <rect x="685" y="46" width="105" height="286" fill="#ff6b7a0a" stroke="#ff6b7a55" stroke-dasharray="4 4"/>
+          <text x="689" y="42" fill="#ff6b7a" font-size="11">⑤ 不创新高 → 背驰</text>        </g>
+        <text x="40" y="404" fill="#4b5c6e" font-size="11">①②③ 是同一轮上涨的展开；④⑤ 是它的第二次重复——第二次的力度必须比第一次弱，否则不叫背驰</text>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap on" id="tw1">① 黄白线从 0 轴下方上穿并停留：第一个中枢形成，同时给出第二类买点。</div>
+      <div class="cap" id="tw2">② 突破第一个中枢时，黄白线快速拉起——这是最有力度的一段，各种「指标钝化」都在这段出现。</div>
+      <div class="cap" id="tw3">③ 这一段通常在一个次级别背驰中结束，然后进入第二个中枢的形成期。</div>
+      <div class="cap" id="tw4">④ 第二个中枢里，黄白线逐步回到 0 轴附近——这是为下一次冲击蓄势，也是最好认的形态特征。</div>
+      <div class="cap" id="tw5">⑤ 再突破时黄白线不能创新高、柱子面积与高度也突破不了：背驰成立，两个中枢的上涨到此结束。</div>
+    </div>
+    <div class="demo-readout" id="readT">点「逐步播放」：把五个动作连起来看，<b>两个中枢的上涨就变成一条可以从头查到尾的路线</b>，而不是事后才认出来的图形。</div>
+  </div>
+</section>
+
+<section class="section" id="level0">
+  <h2>六、「0 轴附近的中枢」是「至少」该级别</h2>
+  <p>原文特意加了一条限定，这是最容易读过头的地方：<b>MACD 在 0 轴附近盘整、以及回抽 0 轴所形成的中枢，不一定就是相应级别的中枢，而是至少是该级别的中枢</b>。</p>
+  <p>举例：日线 MACD 的 0 轴盘整与回拉，<b>至少</b>构成日线的中枢，但也可以构成周线的中枢——这时候就意味着日线上已经出现了三段走势。</p>
+  <div class="callout warn">
+    <strong>「至少」这两个字要当真</strong>　看到日线 MACD 回抽 0 轴，只能说「这里至少有日线级别的东西」；要判断到底是日线还是周线，仍然得回到中枢本身去看。MACD 给的是下限，不是结论。
+  </div>
+
+  <h3>同一段历史，两套级别口径</h3>
+  <p>这一讲的留言里还有一条备注，对读早期文章极其重要：<b>2007 年 6 月前所说的 30 分中枢，相当于后期的 5 分中枢；日线中枢相当于后期的 30 分中枢；5 分中枢相当于后期的 1 分中枢；1 分中枢相当于后期的 1 分图笔中枢。</b></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>早期说法（2007 年 6 月前）</th><th>按后期口径应理解为</th></tr></thead>
+      <tbody>
+        <tr><td>30 分钟中枢</td><td>5 分钟中枢</td></tr>
+        <tr><td>日线中枢</td><td>30 分钟中枢</td></tr>
+        <tr><td>5 分钟中枢</td><td>1 分钟中枢</td></tr>
+        <tr><td>1 分钟中枢</td><td>1 分钟图上的笔中枢</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>换句话说，早期文章的「级别名称」整体偏大：看到 2007 年上半年说「30 分钟中枢」，要按后来的 5 分钟去理解。不知道这条换算，就会以为作者前后矛盾。</p>
+  <p>同期的观察可以当例子：上海指数从 8 月上来到年底，<b>趋势中最多只有 30 分钟的中枢</b>；而从今年一开始延续到现在，<b>先形成日线中枢，然后扩张为周线中枢</b>——原文的评语是「这之间的不同也太明显了」。</p>
+</section>
+
+<section class="section" id="cases">
+  <h2>七、实例：000572 的双重第二类买点</h2>
+  <p>原文用一个当时涨得最猛的股票举例，说明它为什么强：因为它在<b>日线与周线上出现了双重的第二类买点</b>，相应地，MACD 也就出现了<b>双重在 0 轴停留、各自形成第一个中枢</b>的情况。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>级别</th><th>时间</th><th>发生了什么</th><th>MACD</th></tr></thead>
+      <tbody>
+        <tr><td>周线</td><td>2005-12-09 ~ 2006-07-14</td><td>形成第一段</td><td>回到 0 轴上方</td></tr>
+        <tr><td>周线</td><td>至 2006-11-17</td><td>形成第一个中枢，并给出<b>第二类买点</b></td><td>黄白线在 0 轴附近横盘</td></tr>
+        <tr><td>周线</td><td>其后</td><td>逐步摆脱该中枢</td><td>黄白线逐步拉起</td></tr>
+        <tr><td>日线</td><td>2006-11-13 ~ 2006-12-06</td><td>形成日线第一段</td><td>回到 0 轴上方</td></tr>
+        <tr><td>日线</td><td>三段回拉至 2007-01-04 结束</td><td>形成第一个中枢，其后突破</td><td>黄白线在 0 轴附近拉起</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>后面的推演，就是第五节那张路线图放大一级：先形成一个<b>至少日线级别的新中枢</b>，同时 MACD 回抽 0 轴 → 再突破 → 出现背驰 → 构成一个大调整 → 从而带出<b>至少周线以上级别的中枢</b>，MACD 再次回拉 0 轴 → 再拉起 → 再次背驰 → 其后的调整「就大了去了」，至少是月线级别。</p>
+  <div class="callout info">
+    <strong>这段真正值得抄的不是点位</strong>　而是它把「背驰 → 中枢 → 更大级别的背驰」写成了一个可逐级推演的链条：<strong>级别不是猜出来的，是上一级背驰造出来的</strong>。这和技·10 的「中枢扩张」是同一件事的指标版表述。
+  </div>
+</section>
+
+<section class="section" id="ask">
+  <h2>八、留给自己的三道题</h2>
+  <ol class="step-list">
+    <li>打开你最近操作的一只票，先不看中枢，只用 MACD 柱子找出它「一般伸长到多高」；再回头核对：那几次触及高度之后，走势真的回去了吗？</li>
+    <li>连续一字涨停时用背驰判断，会看到什么假信号？把「1 分钟中枢是否还在上移」画成一张检查表，需要看几项？</li>
+    <li>「日线 MACD 回抽 0 轴」只能说明至少有日线级别的东西。要把它升级为周线级别，需要在中枢结构上再看到什么？</li>
+  </ol>
+  <p>这一讲标题里的「吻」其实只在开头出现：原文用它提醒你，<b>均线的吻、MACD 的柱子，都只是辅助</b>。真正的判据仍然是中枢——工具越顺手，越要记得这句话。</p>
+
+  <div class="lesson-nav">
+    <a href="./macd.html">← 技·14：MACD 对背驰的辅助判断</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./fengxian.html">技·16：市场风险如何回避 →</a>
+  </div>
+</section>
+</main>
+
+<footer class="mfoot">
+  <p>本站为个人学习整理，原文版权归原作者。理性看待，独立判断。</p>
+  <p>© <span id="js-year">2026</span> 缠论学习笔记 · 技术前篇 技·15</p>
+</footer>
+
+<script>
+document.getElementById("js-year").textContent = new Date().getFullYear();
+
+var timers = [], flowTimer = null;
+function clearAll(){
+  timers.forEach(function(t){ clearTimeout(t); });
+  timers = [];
+  if (flowTimer) { clearInterval(flowTimer); flowTimer = null; }
+}
+function setOp(id, v){
+  var e = document.getElementById(id);
+  if (e) e.setAttribute("opacity", v ? "1" : "0");
+}
+function setList(ids, v){ ids.forEach(function(id){ setOp(id, v); }); }
+window.addEventListener("beforeunload", clearAll);
+
+/* 演示一：乖离的高度与次数 */
+(function(){
+  var read = document.getElementById("readG");
+  var steps = {
+    pan: ["gpB1","gpB2","gpB3","gpB4","gpLine","gpT1"],
+    qu: ["gqB1","gqLine","gqT1","gqB2","gqT2","gqB3","gqT3","gqT4","gqT5"]
+  };
+  var texts = {
+    pan: "<b>盘整</b>　柱子有固定的伸缩高度，触到就回去；这只是往复，谈不上背驰。",
+    qu: "<b>趋势</b>　高度更高但仍有极限：以 17.5 元的柱高作标杆，18.5 与 19 元两次上冲都不过 → 乖离极限出现，回调在即。"
+  };
+  var mode = "pan";
+  function show(m){
+    mode = m;
+    setOp("gdPan", m === "pan");
+    setOp("gdQu", m === "qu");
+    (m === "pan" ? steps.pan : steps.qu).forEach(function(id){ setOp(id, 1); });
+    document.getElementById("g1").classList.toggle("on", m === "pan");
+    document.getElementById("g2").classList.toggle("on", m === "qu");
+    document.getElementById("gd1").classList.toggle("on", m === "pan");
+    document.getElementById("gd2").classList.toggle("on", m === "qu");
+    read.innerHTML = texts[m];
+  }
+  document.getElementById("g1").addEventListener("click", function(){ clearAll(); show("pan"); });
+  document.getElementById("g2").addEventListener("click", function(){ clearAll(); show("qu"); });
+  document.getElementById("greset").addEventListener("click", function(){ clearAll(); show(mode); });
+  document.getElementById("gplay").addEventListener("click", function(){
+    clearAll();
+    show(mode);
+    steps[mode].forEach(function(id){ setOp(id, 0); });
+    steps[mode].forEach(function(id, k){
+      timers.push(setTimeout(function(){ setOp(id, 1); }, 250 + k * 620));
+    });
+  });
+  show("pan");
+})();
+
+/* 演示二：连续涨停时的两个判据 */
+(function(){
+  var read = document.getElementById("readL");
+  var steps = {
+    up: ["lmU1","lmU2"],
+    end: ["lmE1","lmMacd","lmE2","lmE3","lmE4"]
+  };
+  var texts = {
+    up: "<b>中枢仍在上移</b>　正确动作是「不管」。这时候用背驰去看连续涨停，看到的全是假信号。",
+    end: "<b>上移结束 + 红柱触 0 轴</b>　30 分钟红柱低点越来越低、跌破 0 轴后再放红：进入「较大调整」的观察阶段。"
+  };
+  var mode = "up";
+  function show(m){
+    mode = m;
+    setOp("lmUp", m === "up");
+    setOp("lmEnd", m === "end");
+    steps.up.concat(steps.end).forEach(function(id){ setOp(id, 0); });
+    steps[m].forEach(function(id){ setOp(id, 1); });
+    document.getElementById("l1").classList.toggle("on", m === "up");
+    document.getElementById("l2").classList.toggle("on", m === "end");
+    document.getElementById("lm1").classList.toggle("on", m === "up");
+    document.getElementById("lm2").classList.toggle("on", m === "end");
+    read.innerHTML = texts[m];
+  }
+  document.getElementById("l1").addEventListener("click", function(){ clearAll(); show("up"); });
+  document.getElementById("l2").addEventListener("click", function(){ clearAll(); show("end"); });
+  document.getElementById("lreset").addEventListener("click", function(){ clearAll(); show(mode); });
+  document.getElementById("lplay").addEventListener("click", function(){
+    clearAll();
+    show(mode);
+    steps[mode].forEach(function(id){ setOp(id, 0); });
+    if (mode === "end") setOp("lmMacd", 1);
+    steps[mode].forEach(function(id, k){
+      timers.push(setTimeout(function(){ setOp(id, 1); }, 250 + k * 700));
+    });
+  });
+  show("up");
+})();
+
+/* 演示三：两个中枢上涨的五个动作 */
+(function(){
+  var read = document.getElementById("readT");
+  var bands = ["twS1","twS2","twS3","twS4","twS5"];
+  var caps = ["tw1","tw2","tw3","tw4","tw5"];
+  function setCaps(n){ caps.forEach(function(id, i){ document.getElementById(id).classList.toggle("on", i < n); }); }
+  function settled(){
+    setList(bands, 1);
+    setCaps(5);
+    read.innerHTML = "<b>五个动作</b>　① 上穿并停留 → ② 突破拉起 → ③ 次级别背驰结束 → ④ 回 0 轴蓄势 → ⑤ 再不创新高。两次重复，第二次更弱，就是背驰。";
+  }
+  document.getElementById("treset").addEventListener("click", function(){ clearAll(); settled(); });
+  document.getElementById("tplay").addEventListener("click", function(){
+    clearAll();
+    settled();
+    setList(bands, 0);
+    setCaps(0);
+    bands.forEach(function(id, k){
+      timers.push(setTimeout(function(){ setOp(id, 1); setCaps(k + 1); }, 300 + k * 900));
+    });
+  });
+  settled();
+})();
+</script>
+<script src="../assets/catalog.js"></script>
+</body>
+</html>

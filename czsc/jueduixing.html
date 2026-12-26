@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·20：缠中说禅理论的绝对性</title>
+<meta name="description" content="《教你炒股票30》导读：除了价格一无所有（成交量＝最低时间段内按该价格重复成交 N 次）；时间的不可逆是全部理论的底座；「价格充分有效市场」的定义与反例（与有效市场假说无关）；随机论与决定论是同一种「永恒模式」迷信；延异性（反应需要时间 + 群体交易不同时）才是走势可分析的现实基础；理论只有两个界限（价格充分有效 + 非完全绝对趋同）；当下性与突发结构破裂；比的是功力（级别越大越难控制，周线以后基本无人能完全控制）；「恰好」与零向量（顺势而为＝顺着总向量增加力度）；以及 2007-02-07 至 02-13 的实盘日志与负成本算术。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='78' font-size='78'>🌀</text></svg>">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+  .demo{border:1px solid #22303f;border-radius:14px;background:#0d1522;padding:18px 18px 14px;margin:22px 0}
+  .demo-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .dbtn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid #2b3d52;background:#111c2b;color:#9fb3c8;cursor:pointer;transition:all .2s}
+  .dbtn:hover{border-color:#22d3ee;color:#22d3ee}
+  .dbtn.on{background:#22d3ee14;border-color:#22d3ee;color:#22d3ee}
+  .demo-stage{width:100%;overflow:hidden;border-radius:10px;background:#0a121d;border:1px solid #1b2736}
+  .demo-stage svg{display:block;width:100%;height:auto}
+  .demo-caps{display:grid;gap:6px;margin-top:12px}
+  .cap{font-size:12.5px;line-height:1.7;color:#7f93a8;padding:7px 11px;border-left:2px solid #24344a;background:#0b1420;border-radius:0 6px 6px 0;opacity:.35;transition:opacity .35s,border-color .35s,color .35s}
+  .cap.on{opacity:1;border-left-color:#22d3ee;color:#c7d6e5}
+  .demo-readout{margin-top:11px;font-size:13px;color:#8fa6bb;line-height:1.75;min-height:3.4em;border-top:1px dashed #22303f;padding-top:10px}
+  .demo-readout b{color:#22d3ee}
+  .ln{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+  .card{border:1px solid #22303f;border-radius:12px;padding:14px 16px;background:#0d1522}
+  .card h4{margin:0 0 8px;font-size:14px;color:#c7d6e5}
+  .card p{margin:0;font-size:13px;line-height:1.8;color:#8fa6bb}
+  table.table-wrap{width:100%}
+  .sup{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid #7c5a1e;color:#e0b153;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow"></div>
+<nav class="topnav">
+  <span class="brand">🌀 缠论 · 技·20</span>
+  <div class="links">
+    <a href="#price">只有价格</a>
+    <a href="#time">时间不可逆</a>
+    <a href="#delay">延异性</a>
+    <a href="#bounds">两个界限</a>
+    <a href="#power">比的是功力</a>
+    <a href="#zero">零向量</a>
+    <a href="#log">实盘记录</a>
+    <a href="#align">与前课对齐</a>
+    <a href="#ask">自测</a>
+    <a href="./index.html">缠论目录</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·20</div>
+  <h1>缠中说禅理论的绝对性</h1>
+  <p class="lead">这一篇没有图，它回答的是一个更前置的问题：<strong>这套理论凭什么敢说「绝对有效」</strong>。答案只有两个前提——<strong>价格充分有效市场</strong>（成交算数、时间单向），和<strong>非完全绝对趋同交易</strong>（不可能所有人同一瞬间做同一件事）。只要这两条在，走势就必然是可分析的；而这两条，恰好把技术分析之外的一切（信息、理智、基本面、随机性）都划到了「与交易无关」的那一侧。最后它把落脚点放回人：<strong>把自己变成零向量，才谈得上顺势。</strong></p>
+  <div class="hero-meta">
+    <span>原文：教你炒股票 30</span>
+    <span>类型：前提 · 公理化</span>
+    <span>难度：★★★☆☆</span>
+  </div>
+</header>
+
+<main>
+<section class="section" id="price">
+  <h2>一、除了价格，一无所有</h2>
+  <p>原文第一句就把一个常年的争论搁置了：<b>市场价格是否完全反映所有信息，可以随意假定，无论何种假定，都和实际的交易关系不大</b>。理由不是「信息不重要」，而是<b>无论市场价格是否完全反映信息，你都必须以市场的价格交易，而你的交易将构成市场的价格</b>。对交易来说，<b>除了价格，一无所有</b>——原文顺手给成交量下了个定义：<b>成交量可以看成是在一个最低的时间段内按该价格重复成交了成交数量个交易单位</b>。</p>
+  <p>由此推出「当下」这条铁律：<b>所有价格都是当下的，如果当下的信息没被市场反映，那他就是没被市场当下反映的信息，至于会不会被另一个时间的价格反映，是另外的事情</b>。所以<b>站在纯交易的角度，价格只有当下，当下只有价格，除了价格与依据时间延伸出来的走势，市场的任何其他东西都是可以忽略不计的</b>。</p>
+  <p>第二条推论更硬：<b>价格也和人是否理智无关</b>。<b>无论你是否理智，都以价格交易，而交易也被价格，这是无论任何理论都必须接受的事实：交易，只反映为价格，以某种价格某个时间的交易，这就是交易的全部。</b>至于交易背后的因素，<b>如果假定其中一种或几种决定了交易的价格，无论这种因数是基本面、心理面、技术面、政治面还是什么，都是典型的上帝式思维</b>。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>你关心的东西</th><th>它进入交易的路径</th><th>能不能绕开价格</th></tr></thead>
+      <tbody>
+        <tr><td>基本面 / 业绩 / 估值</td><td>先变成买卖委托，再变成成交价</td><td>不能：没成交就没有价格</td></tr>
+        <tr><td>政策 / 消息</td><td>同上，且只在你看到之后才可能影响你的单子</td><td>不能</td></tr>
+        <tr><td>心理 / 情绪</td><td>只体现为下单的方向与数量</td><td>不能</td></tr>
+        <tr><td>技术面</td><td>它本身就是价格与成交的整理</td><td>它研究的正是价格</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout info">
+    <strong>与技·16 同源</strong>　技·16 说过「走势是钱堆出来的，消息终会先落到走势上」；这一篇把同一句话提到了公理层：<strong>不是消息不重要，而是消息只有穿过价格才能影响你</strong>。所以「等消息确认再动手」在逻辑上等于「等价格动完再动手」。
+  </div>
+  <div class="callout warn">
+    <strong>易误读</strong>　「除了价格一无所有」不是「基本面研究没用」，也不是「不要看新闻」。它是一条<strong>边界声明</strong>：任何分析都必须以「它怎样改变成交价」为出口。没有这个出口的分析，无法被验证，也无法被执行。
+  </div>
+  <div class="callout info">
+    <strong>转写说明</strong>　原文以「本ID」自称，并对市场参与者、机构与舆论有大量强烈措辞（「汉奸」「吸血的对象」「黑帮老大拿着枪」「令无数庄家闻风丧胆的坏毛病」等）。本页统一转写：<strong>自称改为「原文」</strong>；<strong>政治化与人身化的评价一律删去</strong>，只保留其逻辑；「吸血」还原为它的论证内容——<strong>零和结构下不按结构交易者客观上成为对手方的利润来源</strong>；极端假设（枪顶着说不算数、突发事件）保留为思想实验并明确标注。凡属本站补写的推导与图示，均标注「本站补充」。
+  </div>
+</section>
+
+<section class="section" id="time">
+  <h2>二、时间的不可逆，是整套理论的地基</h2>
+  <p>为什么可以只看价格？因为<b>价格轨迹中的前后，就意味着时间的因数</b>——<b>交易是可以按时间排序的，这就是交易另一个最大的特征：交易是有时间性的，而这时间，不可逆</b>。原文在这里说了一句很重的话：<b>在物理还在探讨时间是否可逆时，对于交易空间的探讨，这最困难的时间问题，就已经有了最不可动摇的答案</b>。</p>
+  <p><span class="sup">本站补充</span>这句严格说应改成：<b>物理上的时间可逆性至今仍是开放问题，而交易上的不可逆是确定的</b>——已经成交的单子无法被「倒放」，昨日收盘价也不会因为你后悔而改变。这一点不需要任何理论支撑，它是交易的定义本身。</p>
+  <p>所以原文紧接着声明：<b>本ID的理论，当然也是以这交易时间的不可逆为前提，如果今天的交易可以变成昨天的或者干脆不算了，那本ID的理论马上土崩瓦解</b>。请注意这句话的分量：它说的不是「理论会不准」，而是<b>土崩瓦解</b>——连讨论的对象都不存在了。</p>
+  <p>于是有了那一句归纳：<b>交易以时间的不可逆为前提完全等价地反映在价格轨迹上</b>。原文说这规律<b>万古不变</b>，但也承认它有可变之处（交易可能因为某种原因被随便更改），所以给出更严谨的表述：<b>把满足该条规律的市场称为「价格充分有效市场」，本ID的理论就是针对这种价格充分有效市场的</b>——而<b>这种市场，至少对应了目前世界上所有正式的交易市场</b>。</p>
+  <p>反例也给了：<b>你昨天一亿元钱买了一块石头，今天卖石头的拿着枪顶着你说昨天的交易不算了，钱不给了，石头也收走了</b>——<b>这种存在类似交易的市场当然不可能是价格充分有效的</b>。</p>
+  <div class="callout warn">
+    <strong>术语撞车，必须说清</strong>　这里的「价格充分有效市场」<strong>不是</strong>金融学里的「有效市场假说（EMH）」。EMH 说的是<strong>信息反映得够不够快</strong>；本篇说的是<strong>成交算不算数、时间能不能倒放</strong>。两者的检验方式完全不同：EMH 可以被数据反驳，而「成交算数」一旦被破坏，你连数据都没有了。读这一篇时，请把它自动替换成「<strong>成交可信市场</strong>」。
+  </div>
+  <div class="callout info">
+    <strong>与技·16 直接接上</strong>　技·16 说：理论成立的唯一死穴是<strong>交易突然停止，或者成交不算数</strong>。这一篇做的正是<strong>给那个死穴起名字</strong>，并说明它有多罕见——「至少对应目前世界上所有正式的交易市场」。所以它是<strong>界限</strong>，不是<strong>风险</strong>：你不必天天担心它，但你必须知道它在哪。
+  </div>
+</section>
+<section class="section" id="delay">
+  <h2>三、可分析性从哪来：不是概率，是延异性</h2>
+  <h3>随机论与决定论是同一枚硬币</h3>
+  <p>原文先否掉一个常见提问：<b>那么，价格是随机的吗？这又是一个上帝式的臆测。决定论和随机论，其背后的基础都是一个永恒因数论，一个永恒模式论</b>——<b>也就是，价格行为被某种神秘的理论所永恒模式化。无论这种模式是决定还是随机，这种假设的荒谬性是一样</b>。</p>
+  <p>理由很朴素：<b>交易，只来自现实，因此，价格是被现实的交易所决定的</b>。于是前面那条规律被扩充为完整的一句：<b>交易是现实的行为，交易以时间的不可逆为前提完全等价地反映在价格轨迹上。</b></p>
+  <div class="callout info">
+    <strong>与技·9 咬合</strong>　技·9 说「技术分析的意义是描述当下，而不是预测」。这一篇给出了哲学层面的理由：<strong>预测需要一个「永恒模式」，而那个模式并不存在</strong>。所以预测不是「难」，而是<strong>范畴错误</strong>——你要预测的东西，只有在假设它被某个永恒模式支配时才存在。
+  </div>
+  <div class="callout warn">
+    <strong>易误读：「随机」不等于「不可分析」</strong>　抛硬币本身不可分析，但<strong>抛硬币的人不会同时抛，而且必须按当时的价格成交</strong>。所以真正让走势可分析的不是「不随机」，而是下面这三个现实约束——它们与随机性无关，也无法被随机性取消。
+  </div>
+  <h3>现实性给出的三个推论</h3>
+  <p>原文从「交易是现实的行为」直接往下推：<b>首先，人的反应是需要时间的，就算是脑神经的传输，也是需要时间的</b>；<b>其次，社会结构的现实多层性以及个体的差异性决定了，任何的群体性交易都不具有同时性</b>——<b>即使是相同原因造成的相同买卖，都不可能同时出现，必然有先后</b>。结论是：<b>交易具有延异性，不会完全地趋同，这是交易能形成可分析走势的现实基础</b>。</p>
+  <p><span class="sup">本站补充</span>把这三步画成一条时间轴：同一条消息、三个人、三种反应时间。</p>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn" id="dlplay">逐步播放</button>
+      <button class="dbtn" id="dlreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 330" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="24" fill="#5d7186" font-size="12">同一条消息，三个反应时间：成交不可能落在同一时刻</text>
+        <path d="M60 250 L600 250" stroke="#2b3d52" stroke-width="1.4"/>
+        <text x="560" y="274" fill="#4b5c6e" font-size="11">时间 →</text>
+
+        <g id="dl1">
+          <path d="M90 80 L90 250" stroke="#8fa6bb" stroke-width="1.4" stroke-dasharray="5 4"/>
+          <circle cx="90" cy="80" r="4" fill="#e0b153"/>
+          <text x="100" y="74" fill="#e0b153" font-size="11">一条消息</text>
+        </g>
+
+        <g id="dl2">
+          <circle cx="160" cy="182" r="5" fill="#34d399"/>
+          <path d="M160 188 L160 250" stroke="#34d39955" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <text x="160" y="274" fill="#34d399" font-size="11" text-anchor="middle">A：0.3 秒</text>
+        </g>
+
+        <g id="dl3">
+          <circle cx="370" cy="178" r="5" fill="#a78bfa"/>
+          <path d="M370 184 L370 250" stroke="#a78bfa55" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <text x="370" y="274" fill="#a78bfa" font-size="11" text-anchor="middle">B：2 秒</text>
+        </g>
+
+        <g id="dl4">
+          <circle cx="510" cy="160" r="5" fill="#22d3ee"/>
+          <path d="M510 166 L510 250" stroke="#22d3ee55" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <text x="510" y="274" fill="#22d3ee" font-size="11" text-anchor="middle">C：次日</text>
+        </g>
+
+        <g id="dl5">
+          <path class="ln" d="M90 206 L160 182 L230 194 L300 162 L370 178 L440 146 L510 160 L580 132" stroke="#22d3ee"/>
+          <text x="330" y="310" fill="#e0b153" font-size="12" text-anchor="middle">成交被摊开在时间上 → 轨迹才有「段」</text>
+        </g>
+
+        <g id="dl6">
+          <rect x="630" y="64" width="180" height="186" rx="8" fill="#ff6b7a0a" stroke="#ff6b7a55" stroke-dasharray="5 4"/>
+          <path d="M720 100 L720 214" stroke="#ff6b7a" stroke-width="1.8"/>
+          <circle cx="720" cy="112" r="4" fill="#ff6b7a"/>
+          <circle cx="720" cy="136" r="4" fill="#ff6b7a"/>
+          <circle cx="720" cy="160" r="4" fill="#ff6b7a"/>
+          <circle cx="720" cy="184" r="4" fill="#ff6b7a"/>
+          <circle cx="720" cy="208" r="4" fill="#ff6b7a"/>
+          <text x="720" y="84" fill="#ff6b7a" font-size="11" text-anchor="middle">完全趋同</text>
+          <text x="720" y="236" fill="#ff6b7a" font-size="11" text-anchor="middle">→ 只剩一根竖线</text>
+        </g>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap" id="dlc1">① 同一条消息落在每个人身上，都要先经过「反应时间」——连脑神经传输都要时间，所以成交不可能同时。</div>
+      <div class="cap" id="dlc2">② 成交被摊开在时间轴上，价格才有先后、才有段；笔、线段、中枢全都建立在这个「不同时」上。</div>
+      <div class="cap" id="dlc3">③ 若所有人同一瞬间完成同一笔交易（完全绝对趋同），价格只剩一根竖线，与猜大小无异——这就是理论的第二个界限。</div>
+    </div>
+    <div class="demo-readout" id="readL">点「逐步播放」：消息是同一时刻的，<b>成交不是</b>。延异性保证走势永远有先后，也就永远有段可画。</div>
+  </div>
+
+  <h3>完全趋同 = 赌博</h3>
+  <p>原文接着把「趋同」推到底：<b>一个完全绝对趋同交易，就等价于一个赌博，所有的买卖和买大小没任何区别</b>。这样的系统存在吗？<b>当然，例如一个参与者百分百把所有股票都吃了，而且任何一笔的交易都只有他一个人参与，没有任何别的人参与，这时候，其走势等价于一个买大小的赌博</b>。</p>
+  <p>而这正是第二个界限的边界：<b>只要有人买入或还持有这股票的 1 股，那么这个交易就可以用本ID的理论来描述，因为，一个不完全绝对趋同的交易就产生了</b>。注意「1 股」这个量级——它说明这个界限在现实中几乎不可能被触发。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>参与结构</th><th>成交是否被摊开</th><th>能不能画出走势</th><th>理论</th></tr></thead>
+      <tbody>
+        <tr><td>正常市场（千万人）</td><td>是</td><td>能，且各级别都丰满</td><td>适用</td></tr>
+        <tr><td>极冷门标的（几个人）</td><td>是，仍有先后</td><td>能，但级别会很小、缺口很多</td><td>适用</td></tr>
+        <tr><td>只剩你和另一个持有 1 股的人</td><td>是</td><td>能</td><td>适用（界限的边缘）</td></tr>
+        <tr><td>完全绝对趋同（一人自买自卖）</td><td>否</td><td>只有一根竖线</td><td><b>不适用</b>：等价于赌大小</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <strong>易误读</strong>　延异性不是「信息不对称」，也不是「情绪不同」，而是<strong>成交时刻必然不同</strong>这个物理与社会事实。它比前两者更硬：即使所有人信息完全一样、情绪完全一样，只要人还有神经传导时间、还分布在不同的处境里，成交就会被摊开。
+  </div>
+</section>
+<section class="section" id="bounds">
+  <h2>四、理论只有两个界限</h2>
+  <p>把前面两节合起来，原文给出了那句「绝对性」的正式表述：<b>本ID的理论只有这两个界限，只要是价格充分有效市场里的非完全绝对趋同交易，那本ID的理论就永远绝对有效</b>。原文用了一个数学比喻来强调这种绝对性的性质：<b>这种绝对性就如同压缩映射不动点的唯一性对完备的距离空间一样</b>。</p>
+  <p><span class="sup">本站补充</span>这个比喻的意思是：<b>在满足条件的空间里，不动点的存在与唯一是定理保证的，它不因为有多少人使用这个定理而改变</b>。你不会因为全城的人都学了 banach 不动点定理，就让某个压缩映射多出一个不动点。理论的「绝对」指的是这个层面，而不是「结果一定赚钱」。</p>
+  <p>所以原文说：<b>至于有多少人学习、应用这个理论，对理论本身并没有任何实质的影响</b>——<b>即使所有人都应用本ID的理论，由于社会结构以及个体差异，依然不会造成一个完全绝对趋同交易，这样，本ID的理论依然有效</b>。这句话很关键：<b>理论的使用者本身就是「延异性」的一部分</b>，所以你不需要担心它被用坏。</p>
+  <p><span class="sup">本站补充</span>把「两个界限」做成可以直接替换前提的三种实验：</p>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="bdb1">① 两个界限都在</button>
+      <button class="dbtn" id="bdb2">② 成交不算数</button>
+      <button class="dbtn" id="bdb3">③ 完全趋同</button>
+      <button class="dbtn" id="bdplay">逐步播放</button>
+      <button class="dbtn" id="bdreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 340" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="24" fill="#5d7186" font-size="12">同一段行情，只换掉一个前提，会发生什么</text>
+        <rect x="30" y="44" width="780" height="250" rx="10" fill="#0b1420" stroke="#22303f"/>
+
+        <g id="bdA1">
+          <text x="52" y="72" fill="#8fa6bb" font-size="12">前提：成交算数，时间不可逆（正式交易市场）</text>
+        </g>
+        <g id="bdA2">
+          <rect x="500" y="52" width="120" height="26" rx="13" fill="#34d39910" stroke="#34d39966"/>
+          <text x="560" y="70" fill="#34d399" font-size="11" text-anchor="middle">界限一 ✓</text>
+          <rect x="636" y="52" width="120" height="26" rx="13" fill="#34d39910" stroke="#34d39966"/>
+          <text x="696" y="70" fill="#34d399" font-size="11" text-anchor="middle">界限二 ✓</text>
+        </g>
+        <g id="bdA3">
+          <path class="ln" d="M70 240 L120 214 L170 226 L220 196 L270 210 L320 178 L370 192 L420 160 L470 174 L520 142 L570 156 L620 124 L670 138 L720 106" stroke="#22d3ee"/>
+          <text x="745" y="98" fill="#22d3ee" font-size="11" text-anchor="end">价格轨迹</text>
+        </g>
+        <g id="bdA4">
+          <text x="420" y="326" fill="#34d399" font-size="12" text-anchor="middle">两个界限都在 → 轨迹可分析，理论有效</text>
+        </g>
+
+        <g id="bdB1">
+          <text x="52" y="72" fill="#8fa6bb" font-size="12">前提被破坏：昨天那笔成交被告知「不算数」</text>
+        </g>
+        <g id="bdB2">
+          <rect x="500" y="52" width="120" height="26" rx="13" fill="#ff6b7a10" stroke="#ff6b7a66"/>
+          <text x="560" y="70" fill="#ff6b7a" font-size="11" text-anchor="middle">界限一 ✗</text>
+          <rect x="636" y="52" width="120" height="26" rx="13" fill="#34d39910" stroke="#34d39966"/>
+          <text x="696" y="70" fill="#34d399" font-size="11" text-anchor="middle">界限二 ✓</text>
+        </g>
+        <g id="bdB3">
+          <path class="ln" d="M70 240 L120 214 L170 226 L220 196 L270 210 L320 178 L370 192" stroke="#4b5c6e"/>
+          <path class="ln" d="M470 174 L520 120 L560 150 L600 128 L660 140 L720 104" stroke="#ff6b7a" stroke-dasharray="5 4"/>
+          <path d="M376 130 L470 212" stroke="#ff6b7a" stroke-width="2"/>
+          <path d="M470 130 L376 212" stroke="#ff6b7a" stroke-width="2"/>
+          <text x="612" y="96" fill="#ff6b7a" font-size="11">轨迹被重写</text>
+          <text x="70" y="270" fill="#4b5c6e" font-size="11">原先的一段被作废，后面的走势无从对照</text>
+        </g>
+        <g id="bdB4">
+          <text x="420" y="326" fill="#ff6b7a" font-size="12" text-anchor="middle">界限一失守 → 非价格充分有效市场，理论不适用</text>
+        </g>
+
+        <g id="bdC1">
+          <text x="52" y="72" fill="#8fa6bb" font-size="12">前提被破坏：所有成交都出自同一个参与者</text>
+        </g>
+        <g id="bdC2">
+          <rect x="500" y="52" width="120" height="26" rx="13" fill="#34d39910" stroke="#34d39966"/>
+          <text x="560" y="70" fill="#34d399" font-size="11" text-anchor="middle">界限一 ✓</text>
+          <rect x="636" y="52" width="120" height="26" rx="13" fill="#ff6b7a10" stroke="#ff6b7a66"/>
+          <text x="696" y="70" fill="#ff6b7a" font-size="11" text-anchor="middle">界限二 ✗</text>
+        </g>
+        <g id="bdC3">
+          <path d="M420 92 L420 244" stroke="#ff6b7a" stroke-width="1.8"/>
+          <circle cx="420" cy="104" r="4.5" fill="#ff6b7a"/>
+          <circle cx="420" cy="132" r="4.5" fill="#ff6b7a"/>
+          <circle cx="420" cy="160" r="4.5" fill="#ff6b7a"/>
+          <circle cx="420" cy="188" r="4.5" fill="#ff6b7a"/>
+          <circle cx="420" cy="216" r="4.5" fill="#ff6b7a"/>
+          <text x="440" y="120" fill="#ff6b7a" font-size="11">每笔交易都是他跟自己成交</text>
+          <text x="440" y="150" fill="#4b5c6e" font-size="11">价格只有跳动，没有结构</text>
+        </g>
+        <g id="bdC4">
+          <text x="420" y="326" fill="#ff6b7a" font-size="12" text-anchor="middle">界限二失守 → 完全绝对趋同＝赌博，没有走势可分析</text>
+        </g>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap" id="bdc1">① 界限一：市场是<b>价格充分有效</b>的——成交算数、时间不可逆。这不是「信息效率」，是「成交可信」。</div>
+      <div class="cap" id="bdc2">② 界限二：交易不是<b>完全绝对趋同</b>的——只要还有人持有一股、还有先后，理论就能描述。</div>
+      <div class="cap" id="bdc3">③ 两个界限只要有一个失守，走势就不再是「可分析的轨迹」：要么没有可信的历史，要么根本没有先后。</div>
+    </div>
+    <div class="demo-readout" id="readB">点上方按钮切换三种实验，或点「逐步播放」：<b>两个前提缺一不可</b>，缺了任何一个，后面所有的级别、中枢、买卖点都失去立足点。</div>
+  </div>
+
+  <h3>当下性：理论不是一本操作手册</h3>
+  <p>原文紧接着强调：<b>本ID的理论，并不是一个僵化的操作，都是永远建立在当下之上的</b>。它给了一个极端但清楚的例子：<b>一个日线级别被判断进入背驰段，由于某种当下的绝对突发事件，使得小级别产生突发性结构破裂最终影响到大级别的结构，这时候，整个的判断，就建立在一个新的走势基础上了</b>——<b>而往往这时，实际的交易并没有发生</b>。</p>
+  <p><span class="sup">本站补充</span>原文在这里用的是「突然有人误按按钮、给邻国送去若干原子弹」式的极端假设；本页把它转写为「<b>极端突发事件</b>」，逻辑不变：<b>事件先破坏小级别结构，再向上传导到大级别；而在传导完成之前，市场往往已经没有流动性让你按原计划交易了</b>。这不是「理论错了」，而是<b>判断所依据的走势基础被换掉了</b>。</p>
+  <p>原文由此点出一个思维惯性：<b>一般人，总习惯于一种目的性思维，往往忽视了走势是当下构成中的，而本ID的理论判断，同样是建筑在当下构成的判断中</b>。它说这是理论的又一个关键特征，并注明「按学历，这是初中的课程」——意思是<b>当下性是进阶内容，但缺了它，前面学的所有判据都会用错</b>。</p>
+  <div class="callout info">
+    <strong>与技·9、技·15 三线合一</strong>　技·9 说「描述当下而非预测」，技·15 说「离开级别谈涨跌没有意义」，这一篇补上第三根柱子：<strong>当下的走势是由当下的成交构成的，而成交是不可逆的</strong>。三者合起来才是完整口径：<strong>在当前级别上，描述到此刻为止已经完成的结构</strong>。
+  </div>
+</section>
+<section class="section" id="power">
+  <h2>五、最后比的是功力，不是理论</h2>
+  <p>原文用了一个武术层级的比喻来说明「起点不同，无法相比」：<b>乾坤大挪移的第八重肯定打不过第九重的，但任何非乾坤大挪移的，肯定打不过第八重</b>——<b>因为起点已经大大超越了，其他那些起点就错了，又怎么能比</b>。把这个比喻翻译成交易：<b>在同一套结构语言内部比的是层数；跨语言比较是没有意义的</b>。</p>
+  <p>接着它说了一句很直接的话：<b>不可能所有人都相信应用这个理论，因此，那些不用本理论的人，就成了理论持有者的对手盘</b>。<span class="sup">本站补充</span>这是零和市场的算术，不是道德判断：<b>不按结构交易的人，客观上为按结构交易的人提供了价差</b>。而这句算术反过来也提醒你——<b>你自己在别人的哪一侧，取决于你是否真的按结构在做</b>。</p>
+  <p>如果大资金也学这套方法呢？原文的回答是：<b>对于大资金来说，至少要比散户高出两重，才可能和散户打个平手，因为资金大，没有更高的功力，怎么能挪移起来</b>。这句话与技·12 完全一致：<b>规模不是优势，是负担</b>（冲击成本、转身慢、可选标的受限）。</p>
+  <p>更重要的是这一句，它是全篇最实用的一条结论：<b>级别越大，企图控制干扰所需要的能量越大，对于周线级别以后，基本就没人能完全控制了</b>。由此推出战术：<b>如果真出现个个机构争学这套理论的情况，那么除了在小级别比功力外，功力浅的完全可以把操作级别提高来加强安全性</b>。</p>
+  <div class="callout info">
+    <strong>与技·15、技·18 合成一条</strong>　技·15 说级别决定你在看什么，技·18 说年线是长线的上限，这一篇给出了<strong>级别为什么能当安全垫的物理理由</strong>：<strong>推动或扭曲一个大级别走势，需要的资金量与时间成本呈量级上升</strong>。所以「打不过就升级别」不是心理安慰，而是<strong>换到一个干扰成本更高的场地去比赛</strong>。
+  </div>
+  <p>原文还解释了为什么同一个理论在不同人手里结果不同：<b>同样的理论，在不同的资金规模、资金管理水平、选股策略、基本面把握、交易者性格、气质等情况下，自然地呈现不同的面貌，这就保证了同一理论交易的非完全绝对趋同</b>。它用历史做类比：<b>同样的核理论，并不会导致德国和美国同时造出原子弹</b>。<span class="sup">本站补充</span>这个类比只说明「同理论不同结果」，与任何现实评价无关。</p>
+  <p>最有技术含量的一段在这里：<b>就算是背驰这么简单的事情，就算是同一种方法，当成为群体性行为时，比的就是心态与功力</b>——<b>心态不好、出手早或出手迟的，就会在价格上留下痕迹，甚至当趋同性较强时，会使得级别的延伸不断出现，那就让功力深的人得到一个更好的买入或卖出价格</b>。这一段等于把「拥挤」纳入了理论：<b>趋同不会消灭结构，只会把结构拉长（级别延伸，见技·8），并把价差让给更有耐心的一方</b>。</p>
+  <p>所以原文说，公开理论并不会削弱它：<b>即使公开了，也不会让这理论有任何改变，就像牛顿力学不会让万有引力改变一样</b>；<b>至于理论可能造成的趋同交易加大，也早在理论的计算中，这里比的是当下的功力</b>。</p>
+  <div class="callout warn">
+    <strong>易误读</strong>　「绝对有效」不等于「人人赚钱」。理论的绝对性说的是<strong>描述能力的完备</strong>（在这两个前提内，走势必然可被分解）；<strong>能不能把它换成钱，取决于你的位置、级别、成本与纪律</strong>。把「理论绝对」读成「我会赚」，正是原文反复批评的那种目的性思维。
+  </div>
+</section>
+
+<section class="section" id="zero">
+  <h2>六、「恰好」与零向量</h2>
+  <p>原文把话题从理论收回到人：<b>无论你用什么交易方法，只要是在价格充分有效市场非完全绝对趋同交易里，你就在这套理论的计算中</b>。而<b>要在这套理论里功力日增，就首先要成为一个顶天立地的人</b>。<span class="sup">本站补充</span>原文在此处点名要求读者读它注解的某部经典；本页删去具体指称，只保留主张：<b>先把人做正，再谈技术</b>——这与技·13「最后比的是修养、人格与见识」是同一条线。</p>
+  <p>理由很朴素：<b>交易，不过是人类行为的一种，要成为成功的交易者，首先要对人类的行为穷其源，得其智慧，否则，一个糊涂蛋，什么理论都是白搭</b>。而<b>理论的基础部分，只是把现实的真相解剖出来，但这远远不够，看明白与行得通，那是两回事情</b>——<b>当然，看都看不明白，是不可能真的行得通的</b>。<b>而行，就是修行，「见、闻、学、行」，缺一不可。</b></p>
+  <p>那么「行」的初步功力是什么？原文的回答只有两个字：<b>归根结底就是「恰好」，这个「恰好」是动态的</b>。它的定义非常数学化：<b>无论多少人，每个人的行为当成一个向量，所有人的行为最终构成走势的向量，而所谓的「恰好」，就是这个总向量本身</b>。</p>
+  <p>怎么才能永远与总向量一致？<b>就要首先把自己变成一个零向量，有也只有当一个零向量加入到任何一个向量叠加系统里，才不会影响到最终的总向量</b>。<b>把自己的贪婪与恐惧去掉，让市场的走势如同自己的呼吸一般</b>，<b>慢慢就可以下单如有神了，你的交易，就是顺着市场的总向量的方向增加其力度而已，这才是真正的顺势而为</b>。</p>
+  <p><span class="sup">本站补充</span>把「向量叠加」画出来，比文字更容易看出贪婪与恐惧各自破坏了什么：</p>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn" id="zvplay">逐步播放</button>
+      <button class="dbtn" id="zvreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 320" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="24" fill="#5d7186" font-size="12">所有人的行为叠加成走势的总向量 V；你只是一个可以取零的加项</text>
+
+        <g id="zv1">
+          <path class="ln" d="M160 250 L700 90" stroke="#22d3ee"/>
+          <path d="M700 90 L684.9 88.2 L688.3 99.7 Z" fill="#22d3ee"/>
+          <circle cx="160" cy="250" r="4" fill="#22d3ee"/>
+          <text x="160" y="272" fill="#4b5c6e" font-size="11" text-anchor="middle">现在</text>
+          <text x="250" y="168" fill="#22d3ee" font-size="11">V ＝ 所有人的行为叠加</text>
+        </g>
+
+        <g id="zv2">
+          <path d="M700 90 L744 66 L786 86" fill="none" stroke="#ff6b7a" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="700" y="50" fill="#ff6b7a" font-size="11">贪婪：推过头再回抽</text>
+        </g>
+
+        <g id="zv3">
+          <path d="M500 149 L544 186 L590 172" fill="none" stroke="#ff6b7a" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="500" y="208" fill="#ff6b7a" font-size="11">恐惧：提前离场</text>
+        </g>
+
+        <g id="zv4">
+          <circle cx="700" cy="90" r="7" fill="none" stroke="#34d399" stroke-width="2"/>
+          <text x="712" y="112" fill="#34d399" font-size="11">你 ＝ 零向量</text>
+        </g>
+
+        <g id="zv5">
+          <text x="420" y="300" fill="#e0b153" font-size="12" text-anchor="middle">顺势而为：顺着 V 的方向增加力度，而不是另起一个方向</text>
+        </g>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap" id="zvc1">① 「恰好」不是一个精确价位，而是与总向量重合——所有人的行为叠加起来，就是你看到的那条走势。</div>
+      <div class="cap" id="zvc2">② 贪婪与恐惧都会在价格上留下痕迹：一个把走势推过头然后回抽，一个让你在走势没走完时下车。</div>
+      <div class="cap" id="zvc3">③ 零向量不是不交易，而是不改变方向、只增加力度——这才是「顺势而为」四个字的字面意思。</div>
+    </div>
+    <div class="demo-readout" id="readZ">点「逐步播放」：先看总向量，再看两种情绪怎样把它扭曲，最后看零向量为什么「加进去等于没加」。</div>
+  </div>
+
+  <p>原文对「零向量」还有一个更硬的收尾：<b>只有这样，才算初步入门，才能逐步摆脱被走势所转的可悲境地，才能让自己和走势合一，和那永远变动的总向量一致而行</b>——并且给了一句极谦虚的定位：<b>至于走势分析的学习，只不过是门外的热身而已</b>。</p>
+  <p>最后的追问也有答案：<b>如果所有人都变成零向量，那又如何？</b>原文说：<b>交易市场存在的基础，就是人的贪婪与恐惧，如果所有参与交易市场的人都没有贪婪与恐惧，那市场就没了……那时候，这套理论自然就不存在了</b>。<b>只有对这个以人的贪婪、恐惧为基础的市场「不相」之，才能长期有效地从市场中取得收益</b>——<span class="sup">本站补充</span>「不相」是佛学用语，此处指<b>不被它牵着走，而不是消灭它</b>；原文末尾关于社会形态的推论与交易无关，本站略去。</p>
+  <div class="callout info">
+    <strong>理论在这里完成闭环</strong>　前面五节讲的是「市场是什么」，这一节讲的是「你在市场里是什么」。<strong>零向量既是修行的目标，也是这套理论能够长期有效的社会原因</strong>：正因为绝大多数人做不到，总向量才会不断摆动，结构才会不断重复。
+  </div>
+  <div class="callout warn">
+    <strong>易误读</strong>　「零向量」不是「没有观点」「不交易」，也不是「消灭情绪」的口号。它的操作含义只有一句：<strong>让情绪不参与方向判断，只让它影响你出不出手、出手多少</strong>。方向由走势给，力度由你给。
+  </div>
+</section>
+<section class="section" id="log">
+  <h2>七、原文附带的实盘记录（2007-02-07 至 02-13）</h2>
+  <p>这一篇的理论部分写完后，原文附了五天的盘中记录。它们正好接着技·19 的 20070206 底部往下走，是「三种演化」在实盘里的连续剧。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>日期</th><th>原文要点</th><th>按理论怎么读</th></tr></thead>
+      <tbody>
+        <tr><td>02-07</td><td>5 分钟背驰引发的 5 分钟上涨，在今早 11 点后的 1 分钟背驰中结束，随后进入一个 5 分钟中枢的震荡；<b>该震荡后能否构成第二类买点，有待今后两日的走势，无须预测</b></td><td>技·19 的演化三（反趋势）走完 → 转入演化二（更大级别盘整）；「有待走势」＝当下性</td></tr>
+        <tr><td>02-08</td><td>这里形成一个中枢，下午拉起一波构成 <b>5 分钟图上的盘整背驰</b>；<b>这个 5 分钟的中枢就像 30 分钟的中枢扩展</b>；看不明白中枢就看 2720 点，<b>有效站稳该点前，震荡依旧</b></td><td>盘整背驰（技·17）+ 中枢级别扩展（技·19 演化一）；用一条价格线代替中枢判断，是给初学者的替代口径</td></tr>
+        <tr><td>02-08</td><td><b>一旦中枢确认，而又出现 30 分钟次级别以下的背驰后站稳 2720，那么新 1 波上扬就出现</b>；但 2850 上压力比较大（1 月份中枢的上沿）</td><td>「中枢确认 + 次级别背驰 + 站稳关键位」＝技·19 三买式的确认流程；2850 是前一个中枢的上沿</td></tr>
+        <tr><td>02-09</td><td>围绕 2720 震荡；<b>这个中枢是一个三角形，今天尾盘的杀跌是其第 5 段</b>；<b>三角形形成后就必然面临突破</b>，方向看 2720 站稳还是站不稳：站不稳就 2 次探底，否则就再来 1 波</td><td>三角形＝中枢震荡的收敛形态；「必然面临突破」是走势终完美（技·7）的推论；两种演化二选一，仍不预测</td></tr>
+        <tr><td>02-12</td><td>三角形后就是再一波；<b>2850 上的压力已经早提醒了</b>；3000 点只是个心理问题</td><td>区间边界在起作用：前中枢上沿＝压力位</td></tr>
+        <tr><td>02-13</td><td><b>在 2850 压力下出现 1 分钟级别的背驰进入震荡，是最正常不过的事情</b></td><td>大级别压力位 + 小级别背驰＝正常回调，不是趋势反转（技·15 的双级别视角）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>顺手记下的「负成本计划」</h3>
+  <p>02-08 那段里还夹了一条与理论无关、但与风控极有关的自述：<b>一旦一只阻击的股票到 1 倍升幅以后，一定找一个机会把手里的货出掉一半，然后成本就是负数了，后面怎么玩都肯定是赢家</b>。原文把这称作自己的一个「坏毛病」，本页把自夸的部分去掉，只留算术：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>时点</th><th>动作</th><th>现金流</th><th>剩余持仓成本</th></tr></thead>
+      <tbody>
+        <tr><td>建仓</td><td>买入 2 万元市值（成本价 100，200 股）</td><td>−100</td><td>100</td></tr>
+        <tr><td>涨到 200（+100%）</td><td>卖出一半（100 股）</td><td>+100（本金全部收回）</td><td><b>0</b></td></tr>
+        <tr><td>继续持有一半</td><td>无论后面怎么走</td><td>—</td><td>0：整体不可能再亏损</td></tr>
+        <tr><td>若涨到 220 再卖一半</td><td>卖出一半（100 股）</td><td>+110（超出本金 10）</td><td><b>负成本</b>：多赚的 10 变成剩余的缓冲</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout info">
+    <strong>与技·16 的「唯一无风险」严丝合缝</strong>　技·16 说过：纯技术上唯一无风险的，是<strong>持有负成本的凭证</strong>。这里的「出掉一半」就是制造负成本的最短路径。<strong>注意前提</strong>：必须先有一段 1 倍升幅，而这段升幅本身就是走势给的，不是计划能保证的——所以它是<strong>结果</strong>，不是<strong>策略</strong>。
+  </div>
+  <div class="callout warn">
+    <strong>易误读</strong>　「后面怎么玩都肯定是赢家」不是「可以乱来」。负成本只是把<strong>亏损风险</strong>归零，<strong>时间与机会成本</strong>仍然存在；而且减仓时机本身仍是一个走势判断——技·19 的「第一波次级别背驰先出」正是它的操作依据。
+  </div>
+</section>
+
+<section class="section" id="align">
+  <h2>八、与本模块前课的对齐</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>课程</th><th>关系</th><th>一句话对齐</th></tr></thead>
+      <tbody>
+        <tr><td>技·3 退出的条件</td><td>一致</td><td>「负成本后怎么玩都赢」是退出条件被满足后的状态，不是不看走势</td></tr>
+        <tr><td>技·5 没有趋势，没有背驰</td><td>前提</td><td>本篇不判背驰，只回答「走势为什么可以被分解」——趋势的定义需要结构存在</td></tr>
+        <tr><td>技·9 三个独立系统</td><td><b>公理层理由</b></td><td>「只研究轨迹」不再是偏好，而是由「除了价格一无所有」推出的必然</td></tr>
+        <tr><td>技·10 中枢与第三类买卖点</td><td><b>实例补充</b></td><td>三角形中枢＝中枢震荡的收敛形态；第 5 段杀跌后「必然面临突破」</td></tr>
+        <tr><td>技·11 买卖点完备性</td><td>依赖</td><td>完备性建立在「结构存在」之上，而结构存在的现实条件是延异性</td></tr>
+        <tr><td>技·12 大资金进场</td><td><b>同一条算术</b></td><td>大资金至少要比散户高两重才打平；规模是负担，不是优势</td></tr>
+        <tr><td>技·13 市场与人生</td><td><b>机制化</b></td><td>「最后比修养」在这里有了模型：总向量、零向量、「恰好」</td></tr>
+        <tr><td>技·15 级别口径</td><td><b>物理理由</b></td><td>级别越大，干扰所需能量越大；周线以后基本无人能完全控制 → 级别是安全垫</td></tr>
+        <tr><td>技·16 市场风险如何回避</td><td><b>同一件事的两种说法</b></td><td>技·16 的「两个死穴」＝本篇的「两个界限」；本篇给它起了名字并说明其罕见</td></tr>
+        <tr><td>技·17 盘整背驰</td><td>实例</td><td>02-08 的「5 分钟盘整背驰」正是技·17 的形态；2720 站稳与否＝两种演化</td></tr>
+        <tr><td>技·18 年线上下限</td><td>量级一致</td><td>「周线以后没人能完全控制」与「年线一买一卖就是一生」是同一套尺度感</td></tr>
+        <tr><td>技·19 转折的力度与级别</td><td><b>直接续集</b></td><td>02-07 日志就是技·19 案例的下一段：反趋势走完，转入更大级别盘整</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <strong>一句话把全篇串起来</strong>　<strong>因为成交算数、时间单向，走势是真实发生过的历史；因为人与人不同时，这段历史必然有先后、有段；因为任何人都可以把自己变成零向量，这段历史才轮得到你去跟随。</strong>前两条是市场的性质，第三条是你自己的功课。
+  </div>
+</section>
+
+<section class="section" id="ask">
+  <h2>九、留给自己的三道题</h2>
+  <ol class="step-list">
+    <li>你现在的交易依据，属于「价格轨迹」还是「决定价格的因数」？如果是后者，你能把它改写成一条可以用价格检验的条件吗？改不出来，说明它不可执行。</li>
+    <li>你最近一次「不该出手却出手」，是贪婪还是恐惧？它让价格越过了总向量，还是让你在走势没走完时提前离场？</li>
+    <li>如果把你现在的方法原封不动公开给一万个人用，你的优势还剩下什么？（提示：原文的答案是级别、成本、纪律——也就是「功力」。）</li>
+  </ol>
+  <p>这一篇没有一张图，技术含量只有两处：<b>两个界限（前提）</b>与<b>延异性（可分析性的现实来源）</b>。其余篇幅都在做同一件事——<b>把「人」放回理论里</b>：理论描述的是总向量，而你只是其中一个可以取零的加项。</p>
+
+  <div class="lesson-nav">
+    <a href="./zhuanzhe.html">← 技·19：转折的力度与级别</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./fenxing.html">第一课 分型 →</a>
+  </div>
+</section>
+</main>
+<footer class="mfoot">
+  <p>本站为个人学习整理，原文版权归原作者。理性看待，独立判断。</p>
+  <p>© <span id="js-year">2026</span> 缠论学习笔记 · 技术前篇 技·20</p>
+</footer>
+
+<script>
+document.getElementById("js-year").textContent = new Date().getFullYear();
+
+var timers = [];
+function clearAll(){
+  timers.forEach(function(t){ clearTimeout(t); });
+  timers = [];
+}
+function setOp(id, v){
+  var e = document.getElementById(id);
+  if (e) e.setAttribute("opacity", v ? "1" : "0");
+}
+function setList(ids, v){ ids.forEach(function(id){ setOp(id, v); }); }
+window.addEventListener("beforeunload", clearAll);
+
+/* 演示一：两个界限的三种实验 */
+(function(){
+  var read = document.getElementById("readB");
+  var steps = {
+    ok: ["bdA1","bdA2","bdA3","bdA4"],
+    void: ["bdB1","bdB2","bdB3","bdB4"],
+    same: ["bdC1","bdC2","bdC3","bdC4"]
+  };
+  var texts = {
+    ok: "<b>两个界限都在</b>　成交算数、时间不可逆，同时又不可能所有人同一瞬间做同一件事——轨迹可分析，级别、中枢、买卖点才全部站得住。",
+    void: "<b>界限一失守</b>　历史可以被作废，就没有可信的轨迹可比，更谈不上「背驰」「中枢」。这不是理论不准，而是对象消失了。",
+    same: "<b>界限二失守</b>　所有成交都出自同一双手，价格只剩跳动、没有先后，等价于猜大小。原文的界限是「只要还有人持有一股」。"
+  };
+  var caps = ["bdc1","bdc2","bdc3"];
+  var mode = "ok";
+  function setCaps(n){ caps.forEach(function(id, i){ document.getElementById(id).classList.toggle("on", i < n); }); }
+  function show(m){
+    mode = m;
+    steps.ok.concat(steps.void, steps.same).forEach(function(id){ setOp(id, 0); });
+    steps[m].forEach(function(id){ setOp(id, 1); });
+    document.getElementById("bdb1").classList.toggle("on", m === "ok");
+    document.getElementById("bdb2").classList.toggle("on", m === "void");
+    document.getElementById("bdb3").classList.toggle("on", m === "same");
+    setCaps(3);
+    read.innerHTML = texts[m];
+  }
+  document.getElementById("bdb1").addEventListener("click", function(){ clearAll(); show("ok"); });
+  document.getElementById("bdb2").addEventListener("click", function(){ clearAll(); show("void"); });
+  document.getElementById("bdb3").addEventListener("click", function(){ clearAll(); show("same"); });
+  document.getElementById("bdreset").addEventListener("click", function(){ clearAll(); show(mode); });
+  document.getElementById("bdplay").addEventListener("click", function(){
+    clearAll();
+    show(mode);
+    setList(steps[mode], 0);
+    setCaps(0);
+    steps[mode].forEach(function(id, k){
+      timers.push(setTimeout(function(){
+        setOp(id, 1);
+        if (k === 1) setCaps(1);
+        if (k === 2) setCaps(2);
+        if (k === 3) setCaps(3);
+      }, 250 + k * 680));
+    });
+  });
+  show("ok");
+})();
+
+/* 演示二：延异性 */
+(function(){
+  var read = document.getElementById("readL");
+  var steps = ["dl1","dl2","dl3","dl4","dl5","dl6"];
+  var caps = ["dlc1","dlc2","dlc3"];
+  function setCaps(n){ caps.forEach(function(id, i){ document.getElementById(id).classList.toggle("on", i < n); }); }
+  function settled(){
+    setList(steps, 1);
+    setCaps(3);
+    read.innerHTML = "<b>三笔成交</b>　消息是同一时刻的，成交不是。延异性保证走势永远有先后，也就永远有段可画。";
+  }
+  document.getElementById("dlreset").addEventListener("click", function(){ clearAll(); settled(); });
+  document.getElementById("dlplay").addEventListener("click", function(){
+    clearAll();
+    settled();
+    setList(steps, 0);
+    setCaps(0);
+    steps.forEach(function(id, k){
+      timers.push(setTimeout(function(){
+        setOp(id, 1);
+        if (k === 1) setCaps(1);
+        if (k === 2) setCaps(2);
+        if (k === 4) setCaps(3);
+      }, 300 + k * 620));
+    });
+  });
+  settled();
+})();
+
+/* 演示三：零向量 */
+(function(){
+  var read = document.getElementById("readZ");
+  var steps = ["zv1","zv2","zv3","zv4","zv5"];
+  var caps = ["zvc1","zvc2","zvc3"];
+  function setCaps(n){ caps.forEach(function(id, i){ document.getElementById(id).classList.toggle("on", i < n); }); }
+  function settled(){
+    setList(steps, 1);
+    setCaps(3);
+    read.innerHTML = "<b>零向量</b>　加进任何一个向量系统都不改变总向量——方向由走势给，力度由你给，这就是「顺势而为」的字面意思。";
+  }
+  document.getElementById("zvreset").addEventListener("click", function(){ clearAll(); settled(); });
+  document.getElementById("zvplay").addEventListener("click", function(){
+    clearAll();
+    settled();
+    setList(steps, 0);
+    setCaps(0);
+    steps.forEach(function(id, k){
+      timers.push(setTimeout(function(){
+        setOp(id, 1);
+        if (k === 0) setCaps(1);
+        if (k === 1) setCaps(2);
+        if (k === 3) setCaps(3);
+      }, 300 + k * 700));
+    });
+  });
+  settled();
+})();
+</script>
+<script src="../assets/catalog.js"></script>
+</body>
+</html>

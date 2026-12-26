@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·16：市场风险如何回避</title>
+<meta name="description" content="《教你炒股票26》导读：站在纯技术角度，一切风险最终只反映为价格波动；理论成立的前提是交易延续且成交算数（唯一死穴是突然停止／不算）；真正的死穴常是有限期的钱，只能把操作级别降到足够低；走势是钱堆出来的，消息终将先落在走势上；股票只是换钱的凭证；唯一无风险的持仓是负成本；任何买卖点都参与、只控制量；大资金只在月线／周线二、三类买点入场。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='78' font-size='78'>🌀</text></svg>">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+  .demo{border:1px solid #22303f;border-radius:14px;background:#0d1522;padding:18px 18px 14px;margin:22px 0}
+  .demo-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .dbtn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid #2b3d52;background:#111c2b;color:#9fb3c8;cursor:pointer;transition:all .2s}
+  .dbtn:hover{border-color:#22d3ee;color:#22d3ee}
+  .dbtn.on{background:#22d3ee14;border-color:#22d3ee;color:#22d3ee}
+  .demo-stage{width:100%;overflow:hidden;border-radius:10px;background:#0a121d;border:1px solid #1b2736}
+  .demo-stage svg{display:block;width:100%;height:auto}
+  .demo-caps{display:grid;gap:6px;margin-top:12px}
+  .cap{font-size:12.5px;line-height:1.7;color:#7f93a8;padding:7px 11px;border-left:2px solid #24344a;background:#0b1420;border-radius:0 6px 6px 0;opacity:.35;transition:opacity .35s,border-color .35s,color .35s}
+  .cap.on{opacity:1;border-left-color:#22d3ee;color:#c7d6e5}
+  .demo-readout{margin-top:11px;font-size:13px;color:#8fa6bb;line-height:1.75;min-height:3.4em;border-top:1px dashed #22303f;padding-top:10px}
+  .demo-readout b{color:#22d3ee}
+  .ln{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+  .card{border:1px solid #22303f;border-radius:12px;padding:14px 16px;background:#0d1522}
+  .card h4{margin:0 0 8px;font-size:14px;color:#c7d6e5}
+  .card p{margin:0;font-size:13px;line-height:1.8;color:#8fa6bb}
+  table.table-wrap{width:100%}
+  .sup{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid #7c5a1e;color:#e0b153;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow"></div>
+<nav class="topnav">
+  <span class="brand">🌀 缠论 · 技·16</span>
+  <div class="links">
+    <a href="#premise">前提：交易延续</a>
+    <a href="#term">钱的期限</a>
+    <a href="#news">消息面</a>
+    <a href="#paper">股票是废纸</a>
+    <a href="#neg">成本变负</a>
+    <a href="#size">只控制量</a>
+    <a href="#pick">选股与资金量</a>
+    <a href="#ask">自测</a>
+    <a href="./index.html">缠论目录</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·16</div>
+  <h1>市场风险如何回避</h1>
+  <p class="lead">这一篇几乎没有图形，却被插在「中枢更深入分析」之前，因为它讲的是地基：<strong>理论只在「交易延续、成交算数」这个前提下成立</strong>；而站在纯技术角度，市场只有一个风险——投进去的钱，后面换不回更多的钱。原文由此推出一个极端的结论：<strong>唯一无风险的持仓，是成本为负的持仓</strong>。</p>
+  <div class="hero-meta">
+    <span>原文：教你炒股票 26</span>
+    <span>类型：前提 · 资金管理</span>
+    <span>难度：★★★★</span>
+  </div>
+</header>
+
+<main>
+<section class="section" id="premise">
+  <h2>一、技术意义上的风险，只剩下一个</h2>
+  <p>原文开篇就声明：<b>这不是粗略地谈论风险回避，而是对这个问题进行一个根本性的分析</b>。所以它先清空名词：风险前面可以加各种前缀——政策风险、系统风险、交易风险、流通风险、经营风险，<b>但站在纯技术的角度，一切风险都必然体现在价格的走势上，最终都反映为价格波动的风险</b>。</p>
+  <p>例子很直接：某些股票市盈率很高，可股价就是涨个不停。<b>站在纯技术的角度，你只在技术上衡量它的风险，不用去管市盈率之类的东西</b>。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>风险的来源</th><th>技术能不能处理</th><th>原文的说法</th></tr></thead>
+      <tbody>
+        <tr><td>政策、系统、交易、流通、经营……</td><td>能</td><td>必然体现在走势上，最终都反映为价格波动的风险</td></tr>
+        <tr><td>停牌</td><td>能</td><td>「至于停牌之类的，不影响理论对风险的控制」</td></tr>
+        <tr><td>交易突然停止 / 成交不算</td><td><b>不能</b></td><td>「理论成立的前提没有了」——技术上的最大死穴</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>于是全篇只剩一条前提，原文称之为<b>理论成立的一个最重要前提</b>：被分析的品种必须<b>在可预见的时间内能继续交易</b>。按日线级别操作，如果一周后就停止交易，那连最基本的前提都没有；但如果你按 1 分钟级别操作，一周后停止交易的品种，风险在技术上也是可控的。</p>
+  <p>唯一不能控制的，是<b>不知道交易什么时候被突然停止</b>；更绝的是<b>成交不算</b>，效果与停止交易一样。原文举的案例是 327 国债期货：那天在高位平掉多仓后，又在跌停处全仓杀进去开多，结果第二天「竟然不算」。</p>
+  <div class="callout warn">
+    <strong>这一篇最关键的结论</strong>　应用这套理论，唯一需要提防的风险就是<strong>交易能否延续、是否算数</strong>；对要停止交易的品种，「最好别用什么理论了，直接去赌场算了」。只要交易延续、交易是算的，「理论就没有任何盲点需要特别留意」——其余一切风险，都在理论的控制之中。
+  </div>
+  <div class="callout info">
+    <strong>转写说明</strong>　原文这一段夹着很长的个人回忆（大学期间天天跑证券部、大户室里给场内红马甲报单、在 319 上一直持有到 190 附近平仓、随后转战股票赶上三天 500 点到 900 点）。本页只保留与论证有关的两点：一是「不算了」足以让任何技术瞬间失效；二是那次教训换来的纪律——宁可先出来。细节从略。
+  </div>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="pmb1">交易延续（理论有效）</button>
+      <button class="dbtn" id="pmb2">突然停止 / 成交不算</button>
+      <button class="dbtn" id="pmplay">逐步播放</button>
+      <button class="dbtn" id="pmbreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 380" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="26" fill="#5d7186" font-size="12">一切风险最终只有一个出口：价格的波动</text>
+        <g id="pmR1"><rect x="30" y="44" width="72" height="26" rx="5" fill="#22d3ee10" stroke="#22d3ee44"/><text x="66" y="61" fill="#9fb3c8" font-size="11" text-anchor="middle">政策风险</text></g>
+        <g id="pmR2"><rect x="112" y="44" width="72" height="26" rx="5" fill="#22d3ee10" stroke="#22d3ee44"/><text x="148" y="61" fill="#9fb3c8" font-size="11" text-anchor="middle">系统风险</text></g>
+        <g id="pmR3"><rect x="194" y="44" width="72" height="26" rx="5" fill="#22d3ee10" stroke="#22d3ee44"/><text x="230" y="61" fill="#9fb3c8" font-size="11" text-anchor="middle">交易风险</text></g>
+        <g id="pmR4"><rect x="276" y="44" width="72" height="26" rx="5" fill="#22d3ee10" stroke="#22d3ee44"/><text x="312" y="61" fill="#9fb3c8" font-size="11" text-anchor="middle">流通风险</text></g>
+        <g id="pmR5"><rect x="358" y="44" width="72" height="26" rx="5" fill="#22d3ee10" stroke="#22d3ee44"/><text x="394" y="61" fill="#9fb3c8" font-size="11" text-anchor="middle">经营风险</text></g>
+        <g id="pmR6">
+          <path d="M66 70 L230 94 M148 70 L230 94 M230 70 L230 94 M312 70 L230 94 M394 70 L230 94" stroke="#2b3d52" stroke-width="1.2"/>
+          <text x="230" y="110" fill="#7f93a8" font-size="11" text-anchor="middle">全部收敛为「价格波动」</text>
+        </g>
+        <path id="pmPath" class="ln" d="M40 240 L80 228 L120 236 L160 214 L200 226 L240 204 L280 216 L320 192 L360 204 L400 184" stroke="#e0b153" opacity="0"/>
+        <g id="pmLive" opacity="0">
+          <rect x="400" y="150" width="400" height="120" rx="8" fill="#2ee6a80a" stroke="#2ee6a855" stroke-dasharray="4 4"/>
+          <text x="412" y="142" fill="#2ee6a8" font-size="11">只要交易延续，这一段全部归理论管</text>
+          <path class="ln" d="M400 184 L440 176 L480 186 L520 160 L560 172 L600 152 L640 164 L680 146 L720 158 L760 144" stroke="#e0b153"/>
+        </g>
+        <text id="pmL1" x="412" y="292" fill="#2ee6a8" font-size="12" opacity="0">交易延续 + 成交算数 → 没有任何盲点需要特别留意</text>
+        <g id="pmHalt" opacity="0">
+          <line x1="420" y1="150" x2="420" y2="276" stroke="#ff6b7a" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="428" y="166" fill="#ff6b7a" font-size="11">交易突然停止 / 成交不算</text>
+          <text id="pmH1" x="428" y="252" fill="#ff6b7a" font-size="12">前提消失 → 理论失效</text>
+          <g id="pmH2" opacity="0">
+            <path d="M540 194 L596 236 M596 194 L540 236" stroke="#ff6b7a" stroke-width="3" stroke-linecap="round"/>
+            <text x="610" y="220" fill="#ff6b7a" font-size="12">唯一的死穴</text>
+          </g>
+          <text id="pmH3" x="428" y="292" fill="#7f93a8" font-size="11">停牌不影响；不能控制的只是「不知道什么时候停」</text>
+        </g>
+        <text x="20" y="326" fill="#4b5c6e" font-size="11">理论不万能，只在一个前提下万能：标的还能交易，且成交算数</text>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap on" id="pc1">交易延续 + 成交算数：政策、系统、交易、流通、经营……所有风险都先变成价格波动，再被走势结构处理。</div>
+      <div class="cap" id="pc2">突然停止交易 / 成交不算：这一条不在任何技术的处理范围内，是唯一需要提前提防的风险。</div>
+    </div>
+    <div class="demo-readout" id="readP">同一张走势图，两种命运。先切「交易延续」，再切「突然停止」，看这条前提在图上究竟管住了什么。</div>
+  </div>
+</section>
+
+<section class="section" id="term">
+  <h2>二、真正的死穴不在市场，在钱的期限</h2>
+  <p>紧接着，原文把刀口转向自己：<b>停止交易不是因为市场的原因，而是因为自身</b>。</p>
+  <p>理由很朴素：任何交易都必须有钱，交易的前提是先有钱；<b>一旦钱是有限期的，等于自动设置了一个停止交易的时限</b>。原文说这是所有失败交易中最常见的一种——「以前很多人死在透支上，其实就是这种情况」。</p>
+  <p>结论三层：钱最好是无限期的；真有期限，也要足够长；<b>一个有限期的钱，唯一的办法就是把操作的级别降到足够低</b>，这样才能把限期那部分风险尽量控制住——但这只是没办法的办法，最好别出现。</p>
+  <p><span class="sup">本站补充</span>把「降到足够低」做成一张可以自查的对照表（仅为示意，不是建议）：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>这笔钱最迟要用的时间</th><th>可以参与的级别</th><th>为什么</th></tr></thead>
+      <tbody>
+        <tr><td>3 天内必须取出</td><td>只做 1 分钟级别的短差</td><td>一个跌停就可能把你关在里面，级别越小越跑得掉</td></tr>
+        <tr><td>1 个月内</td><td>5 分钟、30 分钟</td><td>够走完一次次级别调整，不够等一个新中枢出生</td></tr>
+        <tr><td>3 个月以上</td><td>日线</td><td>能容纳一次日线中枢的形成与突破</td></tr>
+        <tr><td>一年以上不用</td><td>周线、月线</td><td>才配得上一、二、三类买点的完整周期</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout info">
+    <strong>与技·3 的一句对齐</strong>　技·3 讲「退出只看走势还能不能搞、不看盈亏」；这一篇更靠前一步——<strong>比走势更早决定你能不能参与的，是这笔钱什么时候必须回来</strong>。前者是动作判据，后者是入场资格。
+  </div>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="tmb1">有限期的钱（3 天后要用）</button>
+      <button class="dbtn" id="tmb2">无限期或足够长</button>
+      <button class="dbtn" id="tmplay">逐步播放</button>
+      <button class="dbtn" id="tmreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 340" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="26" fill="#5d7186" font-size="12">钱的期限，反过来决定你能站在哪一级上操作</text>
+        <line x1="40" y1="270" x2="800" y2="270" stroke="#2b3d52"/>
+        <g id="tmB1"><rect x="60" y="230" width="90" height="40" rx="3" fill="#2ee6a822" stroke="#2ee6a866"/><text x="105" y="290" fill="#9fb3c8" font-size="11" text-anchor="middle">1 分钟</text></g>
+        <g id="tmB2"><rect x="175" y="208" width="90" height="62" rx="3" fill="#22d3ee22" stroke="#22d3ee66"/><text x="220" y="290" fill="#9fb3c8" font-size="11" text-anchor="middle">5 分钟</text></g>
+        <g id="tmB3"><rect x="290" y="184" width="90" height="86" rx="3" fill="#22d3ee22" stroke="#22d3ee66"/><text x="335" y="290" fill="#9fb3c8" font-size="11" text-anchor="middle">30 分钟</text></g>
+        <g id="tmB4"><rect x="405" y="150" width="90" height="120" rx="3" fill="#22d3ee22" stroke="#22d3ee66"/><text x="450" y="290" fill="#9fb3c8" font-size="11" text-anchor="middle">日线</text></g>
+        <g id="tmB5"><rect x="520" y="112" width="90" height="158" rx="3" fill="#22d3ee22" stroke="#22d3ee66"/><text x="565" y="290" fill="#9fb3c8" font-size="11" text-anchor="middle">周线</text></g>
+        <g id="tmB6"><rect x="635" y="70" width="90" height="200" rx="3" fill="#22d3ee22" stroke="#22d3ee66"/><text x="680" y="290" fill="#9fb3c8" font-size="11" text-anchor="middle">月线</text></g>
+        <g id="tmShort">
+          <rect id="tmLk" x="168" y="56" width="604" height="222" rx="8" fill="#ff6b7a12" stroke="#ff6b7a55" stroke-dasharray="5 4" opacity="0"/>
+          <text id="tmLkT" x="180" y="76" fill="#ff6b7a" font-size="11" opacity="0">框里的级别，钱不够久，别进</text>
+          <text id="tmS1" x="60" y="314" fill="#2ee6a8" font-size="12" opacity="0">只允许 1 分钟级别：把「限期」这件风险压到最小</text>
+        </g>
+        <g id="tmLong">
+          <g id="tmL1" opacity="0">
+            <line x1="680" y1="62" x2="680" y2="68" stroke="#e0b153" stroke-width="2"/>
+            <text x="680" y="52" fill="#e0b153" font-size="11" text-anchor="middle">月线二、三类买点</text>
+          </g>
+          <text id="tmL2" x="60" y="314" fill="#e0b153" font-size="12" opacity="0">钱足够长：可以直接等月线、周线的第二、三类买点</text>
+        </g>
+        <text x="20" y="332" fill="#4b5c6e" font-size="11">级别在这里只回答一个问题：这笔钱能在里面待多久</text>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap on" id="tc1">有限期的钱，等于给自己设了一个「停止交易」的时限。唯一能做的，是反过来压低操作级别。</div>
+      <div class="cap" id="tc2">无限期或足够长的钱，才有资格等月线、周线上的第二、三类买点——那才是大资金的位置。</div>
+    </div>
+    <div class="demo-readout" id="readT">切换两种钱：级别不是挑出来的，是被<b>期限</b>逼出来的。</div>
+  </div>
+</section>
+<section class="section" id="news">
+  <h2>三、为什么不必看消息：走势是钱堆出来的</h2>
+  <p>原文自设一问：<b>如果业绩突然不好，或者有什么坏消息，怎么办？</b>它的回答是——这个问题「其实没什么意义」。</p>
+  <p>理由有两层。第一层：即使在成熟市场里，这类影响<b>都会事先反应在走势上</b>。第二层：在中国社会里，<b>什么消息可以没有任何人事先知道？</b>你不知道，不等于别人不知道；你没反应，不等于别人没反应。<b>等消息明朗，一切都晚了。</b></p>
+  <p>再往前推一步，就是那句被反复引用的话：<b>走势是用钱堆出来的</b>。在这个资本的社会里，没有什么比用实在的钱堆出来的更可信；一切基本面、消息面的分析，<b>最终都要落实到走势上，要让实在的钱来说话，否则都是自渎而已</b>。只要有钱的运动，就必然留下轨迹。</p>
+  <div class="callout warn">
+    <strong>别把它读成「内幕论」</strong>　原文给的只是一个判断顺序：所有信息最终只有<strong>一个出口——成交价</strong>，所以只需要盯住出口。它与技·9 的「技术分析只是三个独立系统之一」并不冲突：基本面与比价关系回答「参不参与、参与什么」，走势回答「什么时候、什么价」。
+  </div>
+</section>
+
+<section class="section" id="paper">
+  <h2>四、股票是一张废纸</h2>
+  <p>原文接着下了一个更狠的定义：<b>市场中唯一的活动，其实就是钱与股票的交换运动</b>。</p>
+  <p>股票就是一张废纸，唯一的功能是<b>一张能让你把一笔钱经过若干时间后合法地换成另一笔钱的凭证</b>。交易的本质就是投入一笔钱、若干时间后换成另一笔钱出来，其中的凭证就是交易的品种；本质上任何东西都可以是交易品种，<b>所谓股票的价值，不过是引诱你把钱投进来的诱饵</b>。</p>
+  <p>于是判据只剩一条：<b>对你投入的钱来说，能在下一时刻变成更多钱出来的凭证，就是有价值的</b>。所以市场上没有任何股票值得产生感情——能给你带来收益的不是股票，而是<b>你把一笔钱在另一个时间变成更多钱的智慧和能力</b>。</p>
+  <div class="callout info">
+    <strong>转写说明</strong>　原文这一段字面很冲（「这价值那价值归根结底都是胡诌」「股票永远是孙子」「被股票所转的，就连孙子都不如了」）。本页保留结论、收敛措辞，意思不变：<strong>股票对你账户的全部意义，只能通过价格实现</strong>。这不是说公司质地无意义，而是说质地对你的唯一作用路径是价格。
+  </div>
+</section>
+
+<section class="section" id="neg">
+  <h2>五、唯一没有风险的可能：握住一个负价格的凭证</h2>
+  <p>有了上面的口径，风险的定义就只剩一句话：<b>市场的唯一风险，就是你投入的钱在后面的时刻不能用相应的凭证换成更多的钱</b>，除此之外，一切风险都是「狗屁风险」。</p>
+  <p>但任何凭证本质上都是废纸，<b>以 0 以上的任何价格进行的任何交易都必然包含风险</b>——也就是都可能让投入的钱在后面的某一时刻换不回更多。所以，交易的风险永远存在，靠「买得便宜」是消不掉的。</p>
+  <p>剩下的问题只有一个：<b>有什么样的可能，使得交易是毫无风险的？</b>原文的答案是唯一的：<b>你拥有一个负价格的凭证</b>。</p>
+  <div class="callout info">
+    <strong>什么是真正的高手</strong>　就是有本事在相应的时期内，把任何凭证变成负价格的人。对真正的高手来说，交易什么根本不重要——<strong>只要市场有波动</strong>，就可以把任何凭证在足够长的时间内变成负价格。所以这套理论「本质上只探讨一个问题：如何把任何价格的凭证，最终都把其价格在足够长的时间内变成负数」。
+  </div>
+  <p><span class="sup">本站补充</span>「负价格」并不玄，它就是<b>摊薄成本</b>为负：</p>
+  <div class="code">摊薄成本 ＝（累计买入金额 − 累计卖出金额）÷ 当前持股数</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>时点</th><th>动作</th><th>累计投入 / 收回</th><th>持股</th><th>摊薄成本</th></tr></thead>
+      <tbody>
+        <tr><td>建仓</td><td>10.00 元买 10000 股</td><td>投入 100,000</td><td>10000</td><td>+10.00</td></tr>
+        <tr><td>①</td><td>14.00 元卖 4000 股</td><td>收回 56,000</td><td>6000</td><td>+7.33</td></tr>
+        <tr><td>②</td><td>17.00 元卖 3000 股</td><td>再收回 51,000</td><td>3000</td><td><b>−2.33</b></td></tr>
+        <tr><td>③</td><td>20.00 元卖 1500 股</td><td>再收回 30,000</td><td>1500</td><td><b>−24.67</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>注意②这一步：累计卖出（107,000）已经超过累计买入（100,000），<b>成本穿过 0 轴</b>。此后的 3000 股，即使价格跌到 0，这笔交易整体仍然不亏——这就是原文所说的「负价格凭证」。数字为教学设定，不对应任何真实标的。</p>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="ngb1">只买不卖：成本恒正</button>
+      <button class="dbtn" id="ngb2">有卖点就卖：成本转负</button>
+      <button class="dbtn" id="ngplay">逐步播放</button>
+      <button class="dbtn" id="ngreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 350" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="26" fill="#5d7186" font-size="12">成本穿过 0 轴：这是「无风险」在这套理论里的唯一含义</text>
+        <text x="40" y="62" fill="#ff6b7a" font-size="11">正成本区：任何价位都有风险</text>
+        <text x="40" y="316" fill="#2ee6a8" font-size="11">负成本区：任何价位都是赚的</text>
+        <line x1="40" y1="200" x2="800" y2="200" stroke="#2b3d52"/>
+        <text x="648" y="194" fill="#5d7186" font-size="10">0 轴：成本刚好收回</text>
+        <g id="ngOne" opacity="0">
+          <line x1="60" y1="130" x2="740" y2="130" stroke="#ff6b7a" stroke-width="2.2"/>
+          <text id="ngF2" x="64" y="118" fill="#ff6b7a" font-size="12">成本恒为 +10.00：时间再长、涨得再高，也不会自己变负</text>
+        </g>
+        <g id="ngBoth" opacity="0">
+          <g id="ngS0">
+            <line x1="60" y1="130" x2="200" y2="130" stroke="#ff6b7a" stroke-width="2.2"/>
+            <text x="64" y="120" fill="#c7d6e5" font-size="11">建仓 10.00 元 × 1 万股 → +10.00</text>
+          </g>
+          <g id="ngS1" opacity="0">
+            <path d="M200 130 V152 H380" fill="none" stroke="#ff6b7a" stroke-width="2.2"/>
+            <text x="232" y="146" fill="#9fb3c8" font-size="11">14 元卖 4000 股 → +7.33</text>
+          </g>
+          <g id="ngS2" opacity="0">
+            <path d="M380 152 V224 H560" fill="none" stroke="#2ee6a8" stroke-width="2.2"/>
+            <text x="392" y="218" fill="#9fb3c8" font-size="11">17 元卖 3000 股 → −2.33</text>
+          </g>
+          <g id="ngZ" opacity="0">
+            <circle cx="380" cy="200" r="4.5" fill="#2ee6a8"/>
+            <text x="252" y="196" fill="#2ee6a8" font-size="12">成本在这里转负</text>
+          </g>
+          <g id="ngS3" opacity="0">
+            <path d="M560 224 V268 H740" fill="none" stroke="#2ee6a8" stroke-width="2.2"/>
+            <text x="576" y="262" fill="#9fb3c8" font-size="11">20 元卖 1500 股 → −24.67</text>
+            <text x="560" y="290" fill="#2ee6a8" font-size="11">剩下的仓位：跌到 0 也不亏</text>
+          </g>
+        </g>
+        <text x="20" y="348" fill="#4b5c6e" font-size="11">纵轴为示意，负值区间已压缩</text>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap on" id="nc1">只买不卖：成本永远为正，价格一跌就是真亏——这就是「交易的风险永远存在」。</div>
+      <div class="cap" id="nc2">有卖点就卖、有买点就买、只控制量：累计卖出超过累计买入时，成本穿过 0 轴变成负数。</div>
+    </div>
+    <div class="demo-readout" id="readN">切换两种做法：让成本穿过 0 轴的唯一路径，是<b>在上涨里不断兑现</b>，而不是等它涨到某个神奇的数字。</div>
+  </div>
+
+  <div class="callout warn">
+    <strong>与技·3 的口径差一句话说清</strong>　技·3 说「退出看走势、不看盈亏」；这里说「对任何成本为正的股票永远不信任」。两者不矛盾：<strong>前者是单笔动作的判据，后者是长期账户的目标</strong>——把成本做成负数的手段，仍然只能是买卖点。
+  </div>
+</section>
+<section class="section" id="size">
+  <h2>六、把成本变负怎么做：任何买卖点都参与，只控制量</h2>
+  <p>目标定了，剩下是操作口径。原文强调：<b>任何的市场波动，都可以为这种让凭证变成负数的活动提供正面的支持</b>，先买后卖与先卖后买，效果是一样的。而「很多人就只会单边运动，不会来回动，这都是坏习惯」。</p>
+  <p>正确的态度只有一句：<b>只要有卖点，就要卖出；只要有买点，就要买入；唯一需要控制的，就是量。</b></p>
+  <p>原文的举例很具体：即使是很大的资金量，1 分钟的卖点也会参与——可能只卖 5 万股，跌回来在 1 分钟买点买回去，差价只有 1 毛，扣掉手续费整个操作只有 4000 元收入。「但 4000 元不是钱？」更重要的是，<b>这样的操作能让总体成本降低，哪怕只降低 0.000000001 分，也必须这样弄</b>。</p>
+  <p>由此得到这一篇对「级别」最直白的解释：<b>级别的意义，其实只有一个，基本只和买卖量有关</b>。日线级别的买卖量当然比 1 分钟级别多得多，可以 100 万股、1000 万股地参与。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>项目</th><th>原文的规则</th></tr></thead>
+      <tbody>
+        <tr><td>仓位总量</td><td>一直不变，最开始多少就是多少</td></tr>
+        <tr><td>建仓</td><td>一开始就买够，<b>绝对不加仓</b></td></tr>
+        <tr><td>节奏</td><td>卖点时变少，买点时又回到原来的数量</td></tr>
+        <tr><td>唯一在变的</td><td>每次买卖的股数——由级别决定，由买卖点触发</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>一只已停牌的认购权证把这个结构说透了：最后几天涨到 1 块多全部出掉时，<b>成本是负的 2 块 8 毛多</b>，而仓位从一开始就没变过。</p>
+  <div class="callout warn">
+    <strong>这不是「短线频繁交易」的许可</strong>　它有两个硬约束：<strong>每个动作必须对应一个买卖点</strong>，没有买卖点就没有动作；<strong>量由级别决定</strong>，不由心情决定。少了这两条，「只控制量」就变成来回乱打，只会把成本越做越高。
+  </div>
+</section>
+
+<section class="section" id="pick">
+  <h2>七、选股与资金量：小资金全仓，大资金只等月线</h2>
+  <p>最后一节回到选股。原文的口径是：<b>股票是无须选择的，唯一值得选择的，就是波动大的股票</b>——而这个不能完全预测，下一次怎么走，谁也不知道。它甚至把结论推到极端：<b>市场从来没有任何风险，除非市场永远一条直线</b>。没有波动，就没有把成本摊成负数的机会；有波动，涨跌对你都是机会。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>维度</th><th>小资金</th><th>大资金</th></tr></thead>
+      <tbody>
+        <tr><td>参与方式</td><td>完全可以全仓进出，游走在不同凭证之间</td><td>不可能随时买到足够的量</td></tr>
+        <tr><td>效率</td><td>最高</td><td>受容量限制，只能慢慢来</td></tr>
+        <tr><td>入场级别</td><td>任意级别</td><td>只在<b>月线、最低周线</b>的买点位置进去，绝不追高（会让变负的过程变得太长）</td></tr>
+        <tr><td>买点偏好</td><td>——</td><td>一般在庄家吸得差不多时进去，选<b>二类或三类买点</b>：可以让庄家打压时给点货</td></tr>
+        <tr><td>禁区</td><td>——</td><td>一般不在月线的第一类买点进去，否则容易自己变成庄家</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>为什么偏爱二、三类买点？理由有两层：一是位置确定——后面还有一段上涨可用，成本容易摊低；二是<b>可以从庄家手里骗到货</b>，「从散户手里买东西太累」。</p>
+  <div class="callout info">
+    <strong>与技·12 的一句对齐</strong>　技·12 讲的是「7 亿建仓 + 1 亿机动」的建仓结构；这一篇讲的是那个结构的目标函数——<strong>机动仓存在的唯一理由，就是把总成本一点点摊成负数</strong>。
+  </div>
+  <p>全篇收在一句口号上：<b>一笔足够长的钱 + 这套理论的熟练运用 = 战无不胜。市场，哪里有什么风险？</b></p>
+  <div class="callout warn">
+    <strong>但别忘第一节的前提</strong>　这句话有三个条件：<strong>钱足够长、标的还能交易、成交算数</strong>。缺一个，「战无不胜」立刻退回「最大死穴」。与技·13 的口气对照：技·13 说技术只是最粗浅的东西、最后比的是修养；这一篇的自信只覆盖「纯技术」这一层，且以交易延续为界，两者并不矛盾。
+  </div>
+</section>
+
+<section class="section" id="ask">
+  <h2>八、留给自己的三道题</h2>
+  <ol class="step-list">
+    <li>你手上这笔钱，最迟什么时候必须取出来？按第二节那张表，它允许你参与的最高级别是哪一级？你实际操作的级别如果比它高，风险具体落在哪一步？</li>
+    <li>挑一只你熟悉的票，用摊薄成本公式算一遍：要在什么价位、卖掉多大比例，成本才会转负？那个价位在你的走势图上，真的出现过买卖点吗？</li>
+    <li>原文说「交易什么根本不重要，只要市场有波动」。反过来说，一个长期横盘、波动极小的品种，对这套方法意味着什么？</li>
+  </ol>
+  <p>这一篇几乎没有图形，却是整套理论的地基：<b>先把「什么情况下理论会失效」和「钱能放多久」想清楚</b>，后面的中枢、背驰与买卖点才有落点。</p>
+
+  <div class="lesson-nav">
+    <a href="./kxiantu.html">← 技·15：吻、MACD、背驰与中枢 K 线图解</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./panzheng.html">技·17：盘整背驰与历史性底部 →</a>
+  </div>
+</section>
+</main>
+
+<footer class="mfoot">
+  <p>本站为个人学习整理，原文版权归原作者。理性看待，独立判断。</p>
+  <p>© <span id="js-year">2026</span> 缠论学习笔记 · 技术前篇 技·16</p>
+</footer>
+
+<script>
+document.getElementById("js-year").textContent = new Date().getFullYear();
+
+var timers = [];
+function clearAll(){
+  timers.forEach(function(t){ clearTimeout(t); });
+  timers = [];
+}
+function setOp(id, v){
+  var e = document.getElementById(id);
+  if (e) e.setAttribute("opacity", v ? "1" : "0");
+}
+function setList(ids, v){ ids.forEach(function(id){ setOp(id, v); }); }
+window.addEventListener("beforeunload", clearAll);
+
+/* 演示一：交易延续 / 突然停止 */
+(function(){
+  var read = document.getElementById("readP");
+  var steps = {
+    live: ["pmR1","pmR2","pmR3","pmR4","pmR5","pmR6","pmPath","pmL1"],
+    halt: ["pmR1","pmR2","pmR3","pmR4","pmR5","pmR6","pmPath","pmH1","pmH2","pmH3"]
+  };
+  var texts = {
+    live: "<b>交易延续</b>　风险照样会来，但它们全部先落在走势上；只要走势还在，理论就有东西可算。",
+    halt: "<b>突然停止 / 成交不算</b>　前提消失，任何技术都没有落点——这是唯一无法用技术处理的风险，也是唯一需要提前提防的。"
+  };
+  var mode = "live";
+  function show(m){
+    mode = m;
+    setOp("pmLive", m === "live");
+    setOp("pmHalt", m === "halt");
+    steps.live.concat(steps.halt).forEach(function(id){ setOp(id, 0); });
+    steps[m].forEach(function(id){ setOp(id, 1); });
+    document.getElementById("pmb1").classList.toggle("on", m === "live");
+    document.getElementById("pmb2").classList.toggle("on", m === "halt");
+    document.getElementById("pc1").classList.toggle("on", m === "live");
+    document.getElementById("pc2").classList.toggle("on", m === "halt");
+    read.innerHTML = texts[m];
+  }
+  document.getElementById("pmb1").addEventListener("click", function(){ clearAll(); show("live"); });
+  document.getElementById("pmb2").addEventListener("click", function(){ clearAll(); show("halt"); });
+  document.getElementById("pmbreset").addEventListener("click", function(){ clearAll(); show(mode); });
+  document.getElementById("pmplay").addEventListener("click", function(){
+    clearAll();
+    show(mode);
+    steps[mode].forEach(function(id){ setOp(id, 0); });
+    steps[mode].forEach(function(id, k){
+      timers.push(setTimeout(function(){ setOp(id, 1); }, 250 + k * 560));
+    });
+  });
+  show("live");
+})();
+
+/* 演示二：钱的期限决定级别 */
+(function(){
+  var read = document.getElementById("readT");
+  var steps = {
+    short: ["tmB1","tmB2","tmB3","tmB4","tmB5","tmB6","tmLk","tmLkT","tmS1"],
+    long: ["tmB1","tmB2","tmB3","tmB4","tmB5","tmB6","tmL1","tmL2"]
+  };
+  var texts = {
+    short: "<b>3 天后要用的钱</b>　六个级别都在那儿，但只有 1 分钟这一级允许你站上去：级别越低，越能在被关住之前跑掉。",
+    long: "<b>足够长的钱</b>　才有资格去等月线、周线的第二、三类买点——也就是大资金该站的位置。"
+  };
+  var mode = "short";
+  function show(m){
+    mode = m;
+    ["tmB1","tmB2","tmB3","tmB4","tmB5","tmB6","tmLk","tmLkT","tmS1","tmL1","tmL2"].forEach(function(id){ setOp(id, 0); });
+    steps[m].forEach(function(id){ setOp(id, 1); });
+    document.getElementById("tmb1").classList.toggle("on", m === "short");
+    document.getElementById("tmb2").classList.toggle("on", m === "long");
+    document.getElementById("tc1").classList.toggle("on", m === "short");
+    document.getElementById("tc2").classList.toggle("on", m === "long");
+    read.innerHTML = texts[m];
+  }
+  document.getElementById("tmb1").addEventListener("click", function(){ clearAll(); show("short"); });
+  document.getElementById("tmb2").addEventListener("click", function(){ clearAll(); show("long"); });
+  document.getElementById("tmreset").addEventListener("click", function(){ clearAll(); show(mode); });
+  document.getElementById("tmplay").addEventListener("click", function(){
+    clearAll();
+    show(mode);
+    steps[mode].forEach(function(id){ setOp(id, 0); });
+    steps[mode].forEach(function(id, k){
+      timers.push(setTimeout(function(){ setOp(id, 1); }, 250 + k * 520));
+    });
+  });
+  show("short");
+})();
+
+/* 演示三：成本穿过 0 轴 */
+(function(){
+  var read = document.getElementById("readN");
+  var steps = {
+    one: ["ngOne","ngF2"],
+    both: ["ngS0","ngS1","ngS2","ngZ","ngS3"]
+  };
+  var texts = {
+    one: "<b>只买不卖</b>　成本恒为 +10.00。涨得再高也不会自己变负，价格一回落就重新变成亏损。",
+    both: "<b>有卖点就卖</b>　① +7.33 → ② 累计卖出超过累计买入，成本转负 −2.33 → ③ 越做越负。剩下的仓位跌到 0 也不亏。"
+  };
+  var mode = "one";
+  function show(m){
+    mode = m;
+    setOp("ngOne", m === "one");
+    setOp("ngBoth", m === "both");
+    steps.one.concat(steps.both).forEach(function(id){ setOp(id, 0); });
+    steps[m].forEach(function(id){ setOp(id, 1); });
+    document.getElementById("ngb1").classList.toggle("on", m === "one");
+    document.getElementById("ngb2").classList.toggle("on", m === "both");
+    document.getElementById("nc1").classList.toggle("on", m === "one");
+    document.getElementById("nc2").classList.toggle("on", m === "both");
+    read.innerHTML = texts[m];
+  }
+  document.getElementById("ngb1").addEventListener("click", function(){ clearAll(); show("one"); });
+  document.getElementById("ngb2").addEventListener("click", function(){ clearAll(); show("both"); });
+  document.getElementById("ngreset").addEventListener("click", function(){ clearAll(); show(mode); });
+  document.getElementById("ngplay").addEventListener("click", function(){
+    clearAll();
+    show(mode);
+    steps[mode].forEach(function(id){ setOp(id, 0); });
+    steps[mode].forEach(function(id, k){
+      timers.push(setTimeout(function(){ setOp(id, 1); }, 250 + k * 700));
+    });
+  });
+  show("one");
+})();
+</script>
+<script src="../assets/catalog.js"></script>
+</body>
+</html>

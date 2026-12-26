@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·11：买卖点分析的完备性</title>
+<meta name="description" content="缠论技术前篇第十一讲：三类买卖点之外别无买点，100% 安全的含义，买卖点与最近一个中枢的对应关系，中枢延续/扩张/新生下买点的位置，二买与三买的重合条件，以及买卖点完备性与升跌完备性定理。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='78' font-size='78'>🌀</text></svg>">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+  .demo{border:1px solid #22303f;border-radius:14px;background:#0d1522;padding:18px 18px 14px;margin:22px 0}
+  .demo-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .dbtn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid #2b3d52;background:#111c2b;color:#9fb3c8;cursor:pointer;transition:all .2s}
+  .dbtn:hover{border-color:#22d3ee;color:#22d3ee}
+  .dbtn.on{background:#22d3ee14;border-color:#22d3ee;color:#22d3ee}
+  .demo-stage{width:100%;overflow:hidden;border-radius:10px;background:#0a121d;border:1px solid #1b2736}
+  .demo-stage svg{display:block;width:100%;height:auto}
+  .demo-caps{display:grid;gap:6px;margin-top:12px}
+  .cap{font-size:12.5px;line-height:1.7;color:#7f93a8;padding:7px 11px;border-left:2px solid #24344a;background:#0b1420;border-radius:0 6px 6px 0;opacity:.35;transition:opacity .35s,border-color .35s,color .35s}
+  .cap.on{opacity:1;border-left-color:#22d3ee;color:#c7d6e5}
+  .demo-readout{margin-top:11px;font-size:13px;color:#8fa6bb;line-height:1.75;min-height:3.4em;border-top:1px dashed #22303f;padding-top:10px}
+  .demo-readout b{color:#22d3ee}
+  .ln{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+  .card{border:1px solid #22303f;border-radius:12px;padding:14px 16px;background:#0d1522}
+  .card h4{margin:0 0 8px;font-size:14px;color:#c7d6e5}
+  .card p{margin:0;font-size:13px;line-height:1.8;color:#8fa6bb}
+  table.table-wrap{width:100%}
+  .sup{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid #7c5a1e;color:#e0b153;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow"></div>
+<nav class="topnav">
+  <span class="brand">🌀 缠论 · 技·11</span>
+  <div class="links">
+    <a href="#safe">什么算安全</a>
+    <a href="#relate">买点与中枢</a>
+    <a href="#life">三种命运</a>
+    <a href="#pos">三类买点位置</a>
+    <a href="#overlap">二三相重</a>
+    <a href="#theorem">完备性定理</a>
+    <a href="./index.html">缠论目录</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·11</div>
+  <h1>买卖点分析的完备性</h1>
+  <p class="lead">前面把三类买卖点一个个讲完了，剩下的问题只有一个：<strong>除了这三类，还有没有别的买卖点？</strong>答案是没有。这一讲把「没有第四类」证成可检查的结构结论，并说明每个买点都必须依附在同一个对象上——离它最近的那个中枢。</p>
+  <div class="hero-meta">
+    <span>原文：教你炒股票 21</span>
+    <span>类型：归类 · 定理</span>
+    <span>难度：★★★★</span>
+  </div>
+</header>
+
+<main>
+<section class="section" id="safe">
+  <h2>一、「100% 安全」到底在说什么</h2>
+  <p>原文的判断很直接：三类买卖点都是理论保证的安全点；如果对这份安全性没有真正理解，那就等于没有理解整套理论。这里的「安全」不是「一定赚钱」，而是一个更窄、也更硬的定义：</p>
+  <div class="callout info">
+    <strong>安全 = 此点之后必然转折，没有第三种可能</strong>　即：站在这个点上往后看，市场不可能停在「说不清会不会转折」的模糊状态里。凡是需要事后分辨、需要临场猜的地方，都不是这三类买卖点。
+  </div>
+  <p>于是整个论证就变成一道排除题：任何一个点，往后只面临两种命运——<b>走势类型的延续</b>，或者<b>由延续转为转折</b>。把这两种命运各自需要的前置条件写出来，买卖点的种类就被穷尽了。</p>
+  <div class="callout warn">
+    <strong>转写说明</strong>　原文此处有一大段关于「绝对性」「不患」的哲学发挥，并夹带对读者的直接调侃（自称「本 ID」、语气冲）。本站按教学口径转写：只保留「绝对性必须建立在结构上、而不是建立在信心上」这一层意思，删去论战与人身化的表述。
+  </div>
+</section>
+
+<section class="section" id="relate">
+  <h2>二、每个买卖点，只对应最近的那一个中枢</h2>
+  <p>延续要靠什么延续？靠前面已经存在的那个中枢。转折要扭转什么？扭转正在走的那一段走势类型。两种情况都指向同一件事：<b>这个点必然与「同级别里离它最近的那个中枢」发生关系</b>。</p>
+  <div class="grid2">
+    <div class="card"><h4>买点在中枢之上 → 延续</h4><p>既然价格已在最近中枢的上方还继续向上，那就只能是上升的延续；延续不需要扭转任何东西，只需要中枢已经在下面撑着。</p></div>
+    <div class="card"><h4>买点在中枢之下 → 转折</h4><p>被扭转的前一段只能是<b>下跌</b>或<b>盘整</b>；而无论下跌还是盘整，买点之前都必然已经有一个中枢走完。</p></div>
+  </div>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="r1">中枢之上：延续型买点</button>
+      <button class="dbtn" id="r2">中枢之下：转折型买点</button>
+      <button class="dbtn" id="rplay">逐步播放</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 300" preserveAspectRatio="xMidYMid meet">
+        <g id="rA">
+          <rect x="330" y="150" width="210" height="60" fill="#22d3ee10" stroke="#22d3ee55" stroke-dasharray="4 4" rx="4"/>
+          <text x="330" y="144" fill="#22d3ee" font-size="11">ZG</text>
+          <text x="330" y="226" fill="#22d3ee" font-size="11">ZD</text>
+          <line x1="50" y1="150" x2="800" y2="150" stroke="#22d3ee44" stroke-dasharray="3 5"/>
+          <path class="ln" id="raP1" d="M50 240 L90 215 L130 232 L170 200 L210 222 L250 196 L290 178 L330 190 L370 172 L410 196 L450 176 L490 190 L530 172 L570 156" stroke="#e0b153"/>
+          <path class="ln" id="raP2" d="M570 156 L600 118 L630 96 L660 132 L690 96 L730 70 L775 56" stroke="#2ee6a8" opacity="0"/>
+          <circle id="raK" cx="660" cy="132" r="5" fill="#2ee6a8" opacity="0"/>
+          <text id="raT1" x="600" y="152" fill="#2ee6a8" font-size="12" opacity="0">回抽低点仍在 ZG 之上（价格更高）</text>
+          <text id="raT2" x="676" y="88" fill="#2ee6a8" font-size="12" opacity="0">第三类买点</text>
+          <text id="raT3" x="60" y="46" fill="#7f93a8" font-size="12" opacity="0">中枢已在下方 → 这个点只能属于「上升的延续」</text>
+        </g>
+        <g id="rB" opacity="0">
+          <rect x="330" y="100" width="210" height="55" fill="#ff6b7a10" stroke="#ff6b7a55" stroke-dasharray="4 4" rx="4"/>
+          <text x="330" y="94" fill="#ff6b7a" font-size="11">ZG</text>
+          <text x="330" y="171" fill="#ff6b7a" font-size="11">ZD</text>
+          <line x1="50" y1="155" x2="800" y2="155" stroke="#ff6b7a33" stroke-dasharray="3 5"/>
+          <path class="ln" id="rbP1" d="M50 50 L90 76 L130 62 L170 92 L210 78 L250 104 L290 90 L330 108 L370 96 L410 118 L450 104 L490 128 L530 152" stroke="#e0b153"/>
+          <path class="ln" id="rbP2" d="M530 152 L560 186 L590 224 L620 258 L650 230 L690 194 L730 164 L775 148" stroke="#2ee6a8" opacity="0"/>
+          <circle id="rbK" cx="620" cy="258" r="5" fill="#2ee6a8" opacity="0"/>
+          <text id="rbT1" x="560" y="286" fill="#2ee6a8" font-size="12" opacity="0">离开中枢向下之后的最低点 → 第一类买点</text>
+          <text id="rbT2" x="60" y="250" fill="#7f93a8" font-size="12" opacity="0">前一段是下跌 → 这个点只能属于「转折」</text>
+        </g>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap on" id="rc1">先看这个点上方有没有中枢：有，且价格在其上继续向上 → 延续型买点（第三类）。</div>
+      <div class="cap" id="rc2">再看这个点是不是在最近中枢的下方：是，且前面是下跌 → 转折型买点（第一类）。</div>
+      <div class="cap" id="rc3">两种情形合起来，买点只可能出现在「最近一个中枢」的上方或下方，没有第三条路。</div>
+    </div>
+    <div class="demo-readout" id="readR">先选一种情形，再点「逐步播放」：第一段长到中枢，第二段才揭示买点位置。</div>
+  </div>
+</section>
+
+<section class="section" id="life">
+  <h2>三、中枢的三种命运，决定买点出现在哪一侧</h2>
+  <p>把「中枢之后会怎样」摊开，只有三种：<b>延续</b>、<b>扩张</b>、<b>新生</b>。三种命运直接决定中枢上方有没有买点。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>中枢的命运</th><th>中枢上方</th><th>中枢下方</th><th>结果</th></tr></thead>
+      <tbody>
+        <tr><td>延续</td><td><b>不可能有买点</b>，只可能有卖点</td><td>不必然产生买点</td><td>中枢还在，级别不变</td></tr>
+        <tr><td>扩张</td><td>有买点（第三类）</td><td>—</td><td>形成一个更大级别的中枢</td></tr>
+        <tr><td>新生</td><td>有买点（第三类）</td><td>—</td><td>形成上涨趋势</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>所以在中枢之上出现的买点，必然属于第三类；而中枢之下的买点，只有在中枢处于<b>下跌</b>之中才有保证——这一条下一节再展开。</p>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="l1">中枢延续</button>
+      <button class="dbtn" id="l2">中枢扩张</button>
+      <button class="dbtn" id="l3">中枢新生</button>
+      <button class="dbtn" id="lplay">逐步播放</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 280" preserveAspectRatio="xMidYMid meet">
+        <rect x="90" y="170" width="160" height="60" fill="#22d3ee10" stroke="#22d3ee55" stroke-dasharray="4 4" rx="4"/>
+        <text x="90" y="164" fill="#22d3ee" font-size="11">ZG</text>
+        <text x="90" y="246" fill="#22d3ee" font-size="11">ZD</text>
+        <path class="ln" d="M40 206 L70 178 L100 212 L130 182 L160 214 L190 180 L220 212 L248 180" stroke="#e0b153"/>
+        <g id="lA">
+          <rect id="laRect" x="250" y="170" width="180" height="60" fill="#22d3ee08" stroke="#22d3ee33" stroke-dasharray="3 5" rx="4" opacity="0"/>
+          <path class="ln" id="laP" d="M248 180 L278 212 L310 182 L340 214 L372 180 L404 212 L430 184" stroke="#e0b153" opacity="0"/>
+          <g id="laK" opacity="0">
+            <circle cx="70" cy="178" r="4" fill="#ff6b7a"/>
+            <circle cx="190" cy="180" r="4" fill="#ff6b7a"/>
+            <circle cx="310" cy="182" r="4" fill="#ff6b7a"/>
+            <circle cx="430" cy="184" r="4" fill="#ff6b7a"/>
+            <text x="86" y="152" fill="#ff6b7a" font-size="11">中枢之上：只有卖点</text>
+          </g>
+          <text id="laT" x="250" y="262" fill="#7f93a8" font-size="12" opacity="0">波动反复触及中枢区间 → 同一中枢延伸，级别不变</text>
+        </g>
+        <g id="lB" opacity="0">
+          <path class="ln" id="lbP" d="M248 180 L278 144 L308 122 L336 150 L368 116 L398 132 L424 118 L458 100 L492 128 L526 100 L560 118 L592 96 L628 108 L662 92" stroke="#e0b153" opacity="0"/>
+          <circle id="lbK" cx="336" cy="150" r="5" fill="#2ee6a8" opacity="0"/>
+          <text id="lbK1" x="300" y="180" fill="#2ee6a8" font-size="11" opacity="0">三买</text>
+          <rect id="lbBand" x="380" y="148" width="290" height="26" fill="#e0b15318" stroke="#e0b153" stroke-dasharray="3 3" opacity="0"/>
+          <text id="lbT3" x="386" y="192" fill="#e0b153" font-size="11" opacity="0">波动区间交叉 → 级别升一档</text>
+          <rect id="lbR" x="424" y="95" width="160" height="50" fill="#ff6b7a10" stroke="#ff6b7a55" stroke-dasharray="4 4" rx="4" opacity="0"/>
+          <text id="lbT1" x="430" y="86" fill="#ff6b7a" font-size="11" opacity="0">后中枢（更高，但与波动区间交叉）</text>
+          <text id="lbT2" x="430" y="58" fill="#7f93a8" font-size="12" opacity="0">扩张 → 只得到一个更大级别的中枢</text>
+        </g>
+        <g id="lC" opacity="0">
+          <path class="ln" id="lcP" d="M248 180 L278 144 L308 122 L336 150 L370 112 L400 96 L424 78 L458 62 L492 82 L526 58 L560 72 L594 50 L632 38 L666 28" stroke="#e0b153" opacity="0"/>
+          <circle id="lcK" cx="336" cy="150" r="5" fill="#2ee6a8" opacity="0"/>
+          <text id="lcK1" x="300" y="180" fill="#2ee6a8" font-size="11" opacity="0">三买</text>
+          <rect id="lcR" x="424" y="40" width="160" height="46" fill="#2ee6a814" stroke="#2ee6a866" stroke-dasharray="4 4" rx="4" opacity="0"/>
+          <text id="lcT1" x="430" y="32" fill="#2ee6a8" font-size="11" opacity="0">后中枢完全脱离前中枢</text>
+          <text id="lcT2" x="430" y="258" fill="#7f93a8" font-size="12" opacity="0">新生 → 中枢一个比一个高，这就是上涨趋势</text>
+        </g>
+      </svg>
+    </div>
+    <div class="demo-readout" id="readL">切换三种命运：中枢之上到底有没有买点，取决于中枢接下来是往下压还是往上开。</div>
+  </div>
+
+  <div class="callout info">
+    <strong>第三类买点之后必然出现的两种情况</strong>　中枢扩张，或中枢新生。前者只是级别升了一档，后者才是一个像样的上涨趋势。操作上当然希望遇到后者，但原文强调：<b>不论哪一种，只要三买的条件成立，其后必然有利润</b>——这是「完备」的意义，不是「必赚」的承诺。扩张情形下的应对办法与前两讲一致：确认没走出趋势，就在盘整的高点处理掉。
+  </div>
+</section>
+
+<section class="section" id="pos">
+  <h2>四、三类买点的位置与力度</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>买点</th><th>位置</th><th>为什么安全</th></tr></thead>
+      <tbody>
+        <tr><td>第一类</td><td>下跌确立后的中枢<b>下方</b></td><td>上涨趋势一旦确立，就不可能再出现一买、二买，只可能有三买；盘整中中枢的扩张/新生也可能向下发展，所以只有「下跌之后」的那个中枢下方才作数</td></tr>
+        <tr><td>第二类</td><td>一买之后第二段次级别走势的<b>低点</b>，位置可上可下</td><td>一买之后只会出现盘整或上涨，按「走势必完美」，其后必然还有第三段向上的次级别走势</td></tr>
+        <tr><td>第三类</td><td>中枢<b>上方</b>，第一次向上离开后的回试低点不破 ZG</td><td>对应中枢的扩张或新生，两种结果都会给出高点</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>第二类买点的位置虽然不固定，但<b>位置本身就是力度信息</b>：中枢下方出现的二买，其后力度值得怀疑，走成扩张性中枢的可能性极大；在中枢中间出现的，扩张与新生各占一半；在中枢上方出现的，中枢新生的机会就很大。</p>
+  <div class="callout warn">
+    <strong>三者的位置关系</strong>　一买与二买前后相连，不会重合；一买在中枢下、三买在中枢上，也不可能重合。唯一可能重合的是<b>二买与三买</b>——下一节专门讲这一种。
+  </div>
+</section>
+
+<section class="section" id="overlap">
+  <h2>五、二买与三买的重合：唯一可能重合的组合</h2>
+  <p>重合的条件写得非常具体：一买出现之后，<b>一个次级别走势凌厉地直接上破前面下跌的最后一个中枢</b>，然后在这个中枢<b>之上</b>产生一个次级别的回抽，且回抽<b>完全不触及</b>该中枢。此时这一个点既是第二类买点，也是第三类买点。</p>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="o1">普通情形：三点分离</button>
+      <button class="dbtn" id="o2">重合情形：二买＝三买</button>
+      <button class="dbtn" id="oplay">逐步播放</button>
+      <button class="dbtn" id="oreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 300" preserveAspectRatio="xMidYMid meet">
+        <rect x="300" y="110" width="140" height="55" fill="#22d3ee10" stroke="#22d3ee55" stroke-dasharray="4 4" rx="4"/>
+        <text x="300" y="104" fill="#22d3ee" font-size="11">ZG</text>
+        <text x="300" y="181" fill="#22d3ee" font-size="11">ZD</text>
+        <text x="304" y="200" fill="#4b5c6e" font-size="11">下跌中最后一个中枢</text>
+        <g id="oA">
+          <path class="ln" id="oaP1" d="M40 60 L80 86 L120 70 L160 104 L200 88 L240 118 L280 104 L320 126 L358 112 L398 130 L440 118 L480 168 L510 205" stroke="#e0b153"/>
+          <path class="ln" id="oaP2" d="M510 205 L548 168 L588 196" stroke="#e0b153" opacity="0"/>
+          <path class="ln" id="oaP3" d="M588 196 L622 160 L656 134 L690 148 L720 122 L752 90 L780 108 L812 88" stroke="#e0b153" opacity="0"/>
+          <circle id="oaK1" cx="510" cy="205" r="5" fill="#2ee6a8" opacity="0"/>
+          <text id="oaT1" x="452" y="228" fill="#2ee6a8" font-size="11" opacity="0">一买</text>
+          <circle id="oaK2" cx="588" cy="196" r="5" fill="#e0b153" opacity="0"/>
+          <text id="oaT2" x="562" y="222" fill="#e0b153" font-size="11" opacity="0">二买（中枢下方）</text>
+          <circle id="oaK3" cx="780" cy="108" r="5" fill="#2ee6a8" opacity="0"/>
+          <text id="oaT3" x="712" y="66" fill="#2ee6a8" font-size="11" opacity="0">三买（更晚、更高）</text>
+          <text id="oaT4" x="600" y="262" fill="#7f93a8" font-size="12" opacity="0">三者位置不同、时间上先后有序 → 不会重合</text>
+        </g>
+        <g id="oB" opacity="0">
+          <path class="ln" id="obP1" d="M40 60 L80 86 L120 70 L160 104 L200 88 L240 118 L280 104 L320 126 L358 112 L398 130 L440 118 L480 168 L510 205" stroke="#e0b153"/>
+          <path class="ln" id="obP2" d="M510 205 L548 166 L584 136 L618 100 L650 70" stroke="#2ee6a8" opacity="0"/>
+          <path class="ln" id="obP3" d="M650 70 L680 96 L708 88 L742 62 L780 44 L816 34" stroke="#2ee6a8" opacity="0"/>
+          <circle id="obK1" cx="510" cy="205" r="5" fill="#2ee6a8" opacity="0"/>
+          <text id="obT1" x="452" y="228" fill="#2ee6a8" font-size="11" opacity="0">一买</text>
+          <circle id="obK2" cx="680" cy="96" r="7" fill="none" stroke="#e0b153" stroke-width="2" opacity="0"/>
+          <circle id="obK3" cx="680" cy="96" r="3.5" fill="#e0b153" opacity="0"/>
+          <text id="obT2" x="622" y="126" fill="#e0b153" font-size="11" opacity="0">回抽不触及中枢</text>
+          <text id="obT3" x="692" y="74" fill="#e0b153" font-size="12" opacity="0">二买 = 三买（重合）</text>
+          <text id="obT4" x="440" y="266" fill="#7f93a8" font-size="12" opacity="0">凌厉上破中枢 → 其上回抽不碰中枢 → 同一点兼两职</text>
+        </g>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap on" id="oc1">普通情形：一买在中枢下方；二买是一买之后第二段次级别低点；三买要等价格向上离开中枢、回抽不破 ZG。</div>
+      <div class="cap" id="oc2">重合情形：一买之后价格凌厉地直接越过中枢，在中枢之上回抽且丝毫不碰中枢 → 二买、三买落在同一点。</div>
+      <div class="cap" id="oc3">注意：回抽一旦触及中枢，就退回普通情形，重合不成立。</div>
+    </div>
+    <div class="demo-readout" id="readO">选一种情形，再点「逐步播放」看走势长出三个点；随时可「重置」回到初始状态。</div>
+  </div>
+
+  <div class="callout info">
+    <strong>原文的案例（只保留判定链）</strong>　1994 年 7 月底指数跌到 325 点后跳空高开，5 分钟级别形成单边上涨，直接突破前面的 30 分钟中枢；次日在高位大幅回洗，形成 5 分钟级别的回抽，回抽不触及被突破的中枢——于是二买与三买重合。原文据此把它视为补进位置，其后指数继续上行。<b>具体点位与幅度属于历史个案</b>，本页不复述为目标位，仅用它说明判定链如何落地。
+  </div>
+  <div class="callout warn">
+    <strong>转写说明</strong>　原文在案例之后延伸出一大段关于年线中枢与「大牛市」的宏观推演（含具体点位的走势猜测）。这类内容与「完备性」的论证无关，且带明显的时间与行情判断，本站不收录，只留一条方法论提醒：<b>同一套结构判据在年线和 1 分钟线上是同一套规则</b>，但「规则成立」不等于「预测成立」。
+  </div>
+</section>
+
+<section class="section" id="theorem">
+  <h2>六、两条完备性定理与一道思考题</h2>
+  <div class="grid2">
+    <div class="card"><h4>买卖点完备性定理</h4><p>市场必然产生赢利的买卖点，<b>只有第一、二、三类</b>。三类之外没有第四类，这就是「完备」二字的全部含义。</p></div>
+    <div class="card"><h4>升跌完备性定理</h4><p>市场中任何向上与下跌，都必然从三类买卖点中的某一类<b>开始</b>以及<b>结束</b>。换言之：走势由这样的线段构成，而线段的端点，必然是某级别三类买卖点中的某一类。</p></div>
+  </div>
+  <p>原文留的思考题：任何一条线段，两个端点必然是一买点与一卖点，请穷举各类买卖点之间的组合；如果线段两端是<b>同级别</b>的买卖点，哪些组合绝对不可能出现？</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>线段端点组合</th><th>是否可能</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td>一买 → 一卖（及反向：一卖 → 一买）</td><td>可能</td><td>最标准的一段上涨/下跌，两端分属底部与顶部</td></tr>
+        <tr><td>二买 → 一卖，三买 → 一卖</td><td>可能</td><td>起点位置不同，但终点仍是同级别顶部的那一类卖点</td></tr>
+        <tr><td>买点 → 买点（一买→二买、二买→三买、一买→三买）</td><td><b>不可能</b></td><td>线段两端必须一买一卖；两个端点同为买点，方向不成立。卖点同理</td></tr>
+        <tr><td>三买 → 三卖（同一级别）</td><td>视级别而定</td><td>三买之后若只形成更大级别中枢，转折的第一类卖点会落到更高级别上，此时两端不同级</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">表格为本站按原文两道思考题整理的参考，不是原文结论；穷举本身建议自己动手画一遍。</p>
+
+  <div class="callout risk">
+    完备性说的是「买卖点只有这三类」，不是「按三类操作必然获利」。级别判断错、把盘整当趋势、把回抽当回试，都会让看似成立的点失效。任何依据本页内容的操作与后果由自己承担，本站不构成投资建议。
+  </div>
+
+  <div class="lesson-nav">
+    <a href="./kuozhang.html">← 技·10：中枢级别扩张与第三类买卖点</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./dazijin.html">技·12：大资金进场与三类买点的取舍 →</a>
+  </div>
+</section>
+</main>
+
+<footer class="mfoot">
+  <p>本站为个人学习整理，原文版权归原作者。理性看待，独立判断。</p>
+  <p>© <span id="js-year">2026</span> 缠论学习笔记 · 技术前篇 技·11</p>
+</footer>
+
+<script>
+document.getElementById("js-year").textContent = new Date().getFullYear();
+
+var timers = [];
+function clearAll(){ timers.forEach(clearTimeout); timers = []; }
+function setOp(id, v){ var e = document.getElementById(id); if (e) e.setAttribute("opacity", v ? "1" : "0"); }
+window.addEventListener("beforeunload", clearAll);
+
+/* 演示一：买点在中枢之上 / 之下 */
+(function(){
+  var A = document.getElementById("rA"), B = document.getElementById("rB");
+  var read = document.getElementById("readR");
+  var texts = {
+    up: "<b>延续</b>　价格已经在最近中枢的上方并继续向上，那么这个买点只能属于「上升的延续」。延续不需要扭转任何东西——中枢早已在下方撑着，所以它必然是第三类买点。",
+    down: "<b>转折</b>　若这个买点要扭转什么，被扭转的前一段只能是下跌或盘整；而无论哪一种，买点之前都必然已经有一个中枢走完。这个位于中枢下方的转折点，就是第一类买点。"
+  };
+  var steps = { up: ["raP2","raK","raT1","raT2","raT3"], down: ["rbP2","rbK","rbT1","rbT2"] };
+  var mode = "up";
+  function show(m){
+    mode = m;
+    A.setAttribute("opacity", m === "up" ? "1" : "0");
+    B.setAttribute("opacity", m === "down" ? "1" : "0");
+    document.getElementById("rc1").classList.toggle("on", m === "up");
+    document.getElementById("rc2").classList.toggle("on", m === "down");
+    read.innerHTML = texts[m];
+    steps[m].forEach(function(id){ setOp(id, 0); });
+  }
+  document.getElementById("r1").addEventListener("click", function(){ clearAll(); show("up"); });
+  document.getElementById("r2").addEventListener("click", function(){ clearAll(); show("down"); });
+  document.getElementById("rplay").addEventListener("click", function(){
+    clearAll();
+    var ids = steps[mode];
+    ids.forEach(function(id){ setOp(id, 0); });
+    ids.forEach(function(id, k){
+      timers.push(setTimeout(function(){ setOp(id, 1); }, 300 + k * 900));
+    });
+  });
+  show("up");
+})();
+
+/* 演示二：中枢的三种命运 */
+(function(){
+  var read = document.getElementById("readL");
+  var texts = {
+    a: "<b>延续</b>　价格反复回到中枢区间，中枢既不升级也不搬家。中枢延续要求中枢之上的走势都向下转折，所以那个位置只可能是<b>卖点</b>，买点不会出现在这里。",
+    b: "<b>扩张</b>　向上离开后回试不破 ZG，构成第三类买点；但新的中枢虽然更高，其波动区间仍与前中枢交叉 → 只得到一个更大级别的中枢。",
+    c: "<b>新生</b>　同样先有第三类买点，但新中枢完全脱离前中枢，不再有任何重叠 → 中枢一个比一个高，形成同级别上涨趋势。"
+  };
+  var steps = {
+    a: ["laRect","laP","laK","laT"],
+    b: ["lbP","lbK","lbK1","lbR","lbBand","lbT3","lbT1","lbT2"],
+    c: ["lcP","lcK","lcK1","lcR","lcT1","lcT2"]
+  };
+  var groups = { a: "lA", b: "lB", c: "lC" };
+  var mode = "a";
+  function show(m){
+    mode = m;
+    Object.keys(groups).forEach(function(k){
+      var g = document.getElementById(groups[k]);
+      if (g) g.setAttribute("opacity", k === m ? "1" : "0");
+    });
+    document.getElementById("l1").classList.toggle("on", m === "a");
+    document.getElementById("l2").classList.toggle("on", m === "b");
+    document.getElementById("l3").classList.toggle("on", m === "c");
+    read.innerHTML = texts[m];
+    steps[m].forEach(function(id){ setOp(id, 0); });
+  }
+  document.getElementById("l1").addEventListener("click", function(){ clearAll(); show("a"); });
+  document.getElementById("l2").addEventListener("click", function(){ clearAll(); show("b"); });
+  document.getElementById("l3").addEventListener("click", function(){ clearAll(); show("c"); });
+  document.getElementById("lplay").addEventListener("click", function(){
+    clearAll();
+    var ids = steps[mode];
+    ids.forEach(function(id){ setOp(id, 0); });
+    ids.forEach(function(id, k){
+      timers.push(setTimeout(function(){ setOp(id, 1); }, 250 + k * 850));
+    });
+  });
+  show("a");
+})();
+
+/* 演示三：三类买点的时序与二三相重 */
+(function(){
+  var A = document.getElementById("oA"), B = document.getElementById("oB");
+  var read = document.getElementById("readO");
+  var texts = {
+    normal: "<b>普通情形</b>　一买在中枢下方，二买是它之后第二段次级别低点；此时价格还在中枢下方或中枢里。要等价格向上离开中枢、回抽不破 ZG，三买才出现——三点位置不同、先后有序。",
+    merge: "<b>重合情形</b>　一买之后，一个次级别走势凌厉地直接上破前面下跌的最后一个中枢（绿线），随后在其上回抽、完全不触及该中枢 → 这一个点同时是二买与三买。"
+  };
+  var steps = {
+    normal: ["oaP2","oaK1","oaT1","oaK2","oaT2","oaP3","oaK3","oaT3","oaT4"],
+    merge: ["obP2","obK1","obT1","obK2","obK3","obT2","obT3","obT4"]
+  };
+  var mode = "normal";
+  function show(m){
+    mode = m;
+    A.setAttribute("opacity", m === "normal" ? "1" : "0");
+    B.setAttribute("opacity", m === "merge" ? "1" : "0");
+    document.getElementById("oc1").classList.toggle("on", m === "normal");
+    document.getElementById("oc2").classList.toggle("on", m === "merge");
+    document.getElementById("o1").classList.toggle("on", m === "normal");
+    document.getElementById("o2").classList.toggle("on", m === "merge");
+    read.innerHTML = texts[m];
+    steps[m].forEach(function(id){ setOp(id, 0); });
+  }
+  document.getElementById("o1").addEventListener("click", function(){ clearAll(); show("normal"); });
+  document.getElementById("o2").addEventListener("click", function(){ clearAll(); show("merge"); });
+  document.getElementById("oplay").addEventListener("click", function(){
+    clearAll();
+    var ids = steps[mode];
+    ids.forEach(function(id){ setOp(id, 0); });
+    ids.forEach(function(id, k){
+      timers.push(setTimeout(function(){ setOp(id, 1); }, 250 + k * 780));
+    });
+  });
+  document.getElementById("oreset").addEventListener("click", function(){
+    clearAll(); show(mode);
+  });
+  show("normal");
+})();
+</script>
+<script src="../assets/catalog.js"></script>
+</body>
+</html>

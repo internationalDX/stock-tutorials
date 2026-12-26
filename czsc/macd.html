@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·14：MACD 对背驰的辅助判断</title>
+<meta name="description" content="《教你炒股票24》导读：背驰-买卖点定理；用 MACD 判断背驰的 A/B/C 三段前提与柱子面积比较；面积不必等走完（乘 2 估算法）；盘整背驰的两种结局；逐柱判定实例；背驰与盘整背驰的区别；以及这套方法 90% 与 100% 的边界。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='78' font-size='78'>🌀</text></svg>">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+  .demo{border:1px solid #22303f;border-radius:14px;background:#0d1522;padding:18px 18px 14px;margin:22px 0}
+  .demo-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .dbtn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid #2b3d52;background:#111c2b;color:#9fb3c8;cursor:pointer;transition:all .2s}
+  .dbtn:hover{border-color:#22d3ee;color:#22d3ee}
+  .dbtn.on{background:#22d3ee14;border-color:#22d3ee;color:#22d3ee}
+  .demo-stage{width:100%;overflow:hidden;border-radius:10px;background:#0a121d;border:1px solid #1b2736}
+  .demo-stage svg{display:block;width:100%;height:auto}
+  .demo-caps{display:grid;gap:6px;margin-top:12px}
+  .cap{font-size:12.5px;line-height:1.7;color:#7f93a8;padding:7px 11px;border-left:2px solid #24344a;background:#0b1420;border-radius:0 6px 6px 0;opacity:.35;transition:opacity .35s,border-color .35s,color .35s}
+  .cap.on{opacity:1;border-left-color:#22d3ee;color:#c7d6e5}
+  .demo-readout{margin-top:11px;font-size:13px;color:#8fa6bb;line-height:1.75;min-height:3.4em;border-top:1px dashed #22303f;padding-top:10px}
+  .demo-readout b{color:#22d3ee}
+  .ln{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+  .card{border:1px solid #22303f;border-radius:12px;padding:14px 16px;background:#0d1522}
+  .card h4{margin:0 0 8px;font-size:14px;color:#c7d6e5}
+  .card p{margin:0;font-size:13px;line-height:1.8;color:#8fa6bb}
+  table.table-wrap{width:100%}
+  .sup{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid #7c5a1e;color:#e0b153;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow"></div>
+<nav class="topnav">
+  <span class="brand">🌀 缠论 · 技·14</span>
+  <div class="links">
+    <a href="#intro">为什么插一章</a>
+    <a href="#level">级别与逆转</a>
+    <a href="#abc">三段结构</a>
+    <a href="#pan">盘整背驰</a>
+    <a href="#count">逐柱判定</a>
+    <a href="#diff">两种背驰之辨</a>
+    <a href="#limit">方法边界</a>
+    <a href="./index.html">缠论目录</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·14</div>
+  <h1>MACD 对背驰的辅助判断</h1>
+  <p class="lead">这一章原本不在计划里。它承认自己「不绝对精确」，却给出一条不必先精通中枢也能用的路子：把走势切成 <strong>A、B、C 三段</strong>，比较两段 MACD 柱子的<strong>面积</strong>。原文的估算是：光用 MACD，只要能分清这三段，准确率也应在 90% 以上；配合中枢，才是 100%。</p>
+  <div class="hero-meta">
+    <span>原文：教你炒股票 24</span>
+    <span>类型：指标 · 辅助判定</span>
+    <span>难度：★★★☆</span>
+  </div>
+</header>
+
+<main>
+<section class="section" id="intro">
+  <h2>一、为什么突然插进这一章</h2>
+  <p>原文开头就说清楚了：这一章<b>完全不在计划之中</b>。背驰在前面已经讲过（技·4 的周线三吻、技·5 的趋势力度），这里再讲一次，是因为「绝大多数人还是搞不懂」。要彻底解决背驰，必须对中枢做更进一步的分析，那是以后章节的事；而现在大家急于用，所以先给一个<b>不绝对精确、但方便、容易理解</b>的方法。</p>
+  <p>换句话说：MACD 法不是替代中枢分析，而是一条<b>应急通道</b>——如果你一时真搞不懂中枢，用这个方法，也足以应付一般情况。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>路线</th><th>依据</th><th>精确性</th><th>上手难度</th><th>什么时候用</th></tr></thead>
+      <tbody>
+        <tr><td>中枢法</td><td>中枢区间、级别、走势类型</td><td>原文：配合中枢是 100%，可由纯数学推理证明</td><td>高：要先分清级别与中枢</td><td>有把握时，这是唯一严格的做法</td></tr>
+        <tr><td>MACD 法</td><td>A / B / C 三段 + 柱子面积</td><td>原文：只要能分清 A、B、C 三段，准确率也应在 90% 以上</td><td>低：看懂红绿柱与黄白线即可</td><td>中枢还没搞懂时的过渡方案</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <strong>转写说明</strong>　原文这一段夹着不少自嘲式调侃（「本 ID 会彻底晕倒」「到证券部举个牌子，写上谁是黄白线」，以及对读者水平的直接批评）。本站保留「这是给初学者的一条近似路径」这层意思，删去调侃与人身化措辞。
+  </div>
+</section>
+
+<section class="section" id="level">
+  <h2>二、背驰有级别，逆转有边界</h2>
+  <p>原文先立三条规矩，再讲 MACD 怎么用：</p>
+  <ol>
+    <li><b>背驰是分级别的</b>：一个 1 分钟级别的背驰，在绝大多数情况下不会制造一个周线级别的大顶——除非日线上同时也出现背驰。</li>
+    <li><b>出现背驰，必然有逆转</b>，这一点没有任何商量的余地。</li>
+    <li><b>逆转多少？</b>就是<b>重新出现新的次级别买卖点</b>为止。</li>
+  </ol>
+  <div class="callout info">
+    <strong>CZSC 背驰-买卖点定理</strong>　任一背驰都必然制造某级别的买卖点；任一级别的买卖点都必然源自某级别走势的背驰。
+  </div>
+  <p>这个定理是双向的：看到背驰，就必然有逆转；而任何买卖点往上追，都追到某个级别的背驰。所以「背驰」在这里不是一个参考指标，它是<b>买卖点的来源</b>。</p>
+  <p>但逆转不等于永远。原文的例子很具体：日线上向上的背驰制造一个卖点，回跌后，在 5 分钟或 30 分钟出现向下的背驰、制造一个买点，由这个买点开始又可以重新上涨，甚至创新高——这完全正常。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>背驰级别</th><th>通常能制造什么</th><th>要注意</th></tr></thead>
+      <tbody>
+        <tr><td>1 分钟</td><td>次级别的短促转折</td><td>不会做成周线大顶，除非日线同时也背驰</td></tr>
+        <tr><td>5–30 分钟</td><td>一段修复或一段反弹</td><td>常用来做短差与回补</td></tr>
+        <tr><td>日线</td><td>一段中级转折</td><td>会与 5/30 分钟的背驰互相嵌套</td></tr>
+        <tr><td>周线</td><td>大级别转折</td><td>需要日线上同时出现背驰才成立</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <strong>最容易误读的一句</strong>　「背驰必然逆转」不等于「背驰之后一定反向走很久」。逆转的终点是<strong>重新出现次级别买卖点</strong>，不是「回到原点」，也不是「趋势终结」。
+  </div>
+</section>
+
+<section class="section" id="abc">
+  <h2>三、标准背驰的四个条件：A、B、C 三段</h2>
+  <p>用 MACD 判断背驰，首先要有<b>两段同向的趋势</b>。同向趋势之间一定有一个盘整或反向趋势把它们连接起来，于是把这三段分别叫做 <b>A 段、B 段、C 段</b>。</p>
+  <div class="grid2">
+    <div class="card"><h4>① B 的级别最大</h4><p>B 里的中枢级别必须比 A、C 里的中枢级别都大，否则 A、B、C 会连成一个大的趋势，或者并成一个大中枢——那样就没有「两段同向趋势」可比了。</p></div>
+    <div class="card"><h4>② A 之前必须已有中枢</h4><p>A 段之前一定是和 B 同级别或更大级别的一个中枢，而且<b>不能是与 A 逆向的趋势</b>，否则这三段会被关在一个大中枢里。</p></div>
+    <div class="card"><h4>③ B 把黄白线拉回 0 轴</h4><p>B 是这个大趋势里的另一个中枢，它一般会把黄白线（DIFF 与 DEA）回拉到 0 轴附近。这一条是最好认的视觉信号。</p></div>
+    <div class="card"><h4>④ C 的面积小于 A</h4><p>C 段走势类型完成时，对应的 MACD 柱子面积（向上看红柱、向下看绿柱）比 A 段小。这是判定的落点。</p></div>
+  </div>
+  <p>四条同时满足，才构成<b>标准背驰</b>。第 ④ 条是判定的落点，前三条是它的前提——前三条不成立时，面积比较本身就没有意义。</p>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="s1">C 面积 &lt; A 面积（标准背驰）</button>
+      <button class="dbtn" id="s2">C 面积 ≥ A 面积（不构成）</button>
+      <button class="dbtn" id="splay">逐步播放</button>
+      <button class="dbtn" id="sreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 440" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="26" fill="#5d7186" font-size="12">A 段 / B 中枢 / C 段：比的是 MACD 柱子面积</text>
+        <text x="150" y="46" fill="#7f93a8" font-size="12">A 段</text>
+        <text x="378" y="46" fill="#22d3ee" font-size="12">B 段（中枢）</text>
+        <text x="618" y="46" fill="#7f93a8" font-size="12">C 段</text>
+        <path class="ln" d="M40 186 L70 168 L100 174 L130 150 L160 156 L190 132 L220 140 L250 118 L280 126 L310 116 L340 128 L370 118 L400 130 L430 120 L460 128 L490 118 L520 100 L550 108 L580 86 L610 94 L640 72 L670 80 L700 60 L730 68 L760 50" stroke="#e0b153"/>
+        <rect x="300" y="112" width="170" height="22" rx="4" fill="#22d3ee10" stroke="#22d3ee55" stroke-dasharray="4 4"/>
+        <line x1="40" y1="300" x2="790" y2="300" stroke="#2b3d52"/>
+        <text x="762" y="296" fill="#5d7186" font-size="10">0 轴</text>
+        <g id="bzA">
+          <rect x="80" y="240" width="28" height="60" fill="#ff6b7a66"/>
+          <rect x="120" y="220" width="28" height="80" fill="#ff6b7a88"/>
+          <rect x="160" y="230" width="28" height="70" fill="#ff6b7a88"/>
+          <rect x="200" y="250" width="28" height="50" fill="#ff6b7a66"/>
+          <rect x="240" y="270" width="28" height="30" fill="#ff6b7a44"/>
+          <text id="bzA1" x="150" y="212" fill="#ff6b7a" font-size="11" opacity="0">A 段红柱</text>
+        </g>
+        <g id="bzD" opacity="0">
+          <polyline fill="none" stroke="#e0b153" stroke-width="1.6" points="60,250 110,236 160,244 210,226 260,238 310,256 360,278 410,294 460,280 510,258 560,242 610,228 660,216 710,224 760,210"/>
+          <polyline fill="none" stroke="#dbe4ee" stroke-width="1.6" points="60,258 110,244 160,252 210,234 260,246 310,264 360,286 410,300 460,288 510,266 560,250 610,236 660,224 710,232 760,218"/>
+          <text id="bzD1" x="360" y="330" fill="#e0b153" font-size="11" opacity="0">B 段把黄白线回拉 0 轴</text>
+        </g>
+        <g id="bzC" opacity="0">
+          <rect x="500" y="250" width="28" height="50" fill="#ff6b7a66"/>
+          <rect x="545" y="238" width="28" height="62" fill="#ff6b7a88"/>
+          <rect x="590" y="260" width="28" height="40" fill="#ff6b7a66"/>
+          <rect x="635" y="272" width="28" height="28" fill="#ff6b7a44"/>
+          <text id="bzC1" x="498" y="204" fill="#ff6b7a" font-size="11" opacity="0">C 段红柱（明显更矮）</text>
+        </g>
+        <g id="bzM" opacity="0">
+          <text x="46" y="366" fill="#22d3ee" font-size="11">A 面积</text>
+          <rect x="120" y="354" width="240" height="14" rx="4" fill="#22d3ee55" stroke="#22d3ee"/>
+          <text x="46" y="394" fill="#2ee6a8" font-size="11">C 面积</text>
+          <rect x="120" y="382" width="150" height="14" rx="4" fill="#2ee6a855" stroke="#2ee6a8"/>
+          <text x="392" y="366" fill="#2ee6a8" font-size="12">C &lt; A → 标准背驰</text>
+        </g>
+        <g id="bzNo" opacity="0">
+          <g id="bzA2">
+            <rect x="80" y="240" width="28" height="60" fill="#ff6b7a66"/>
+            <rect x="120" y="220" width="28" height="80" fill="#ff6b7a88"/>
+            <rect x="160" y="230" width="28" height="70" fill="#ff6b7a88"/>
+            <rect x="200" y="250" width="28" height="50" fill="#ff6b7a66"/>
+            <rect x="240" y="270" width="28" height="30" fill="#ff6b7a44"/>
+            <text id="bzA3" x="150" y="212" fill="#ff6b7a" font-size="11" opacity="0">A 段红柱</text>
+          </g>
+          <g id="bzD2" opacity="0">
+            <polyline fill="none" stroke="#e0b153" stroke-width="1.6" points="60,250 110,236 160,244 210,226 260,238 310,256 360,278 410,294 460,280 510,258 560,242 610,228 660,216 710,224 760,210"/>
+            <polyline fill="none" stroke="#dbe4ee" stroke-width="1.6" points="60,258 110,244 160,252 210,234 260,246 310,264 360,286 410,300 460,288 510,266 560,250 610,236 660,224 710,232 760,218"/>
+            <text x="360" y="330" fill="#e0b153" font-size="11">B 段把黄白线回拉 0 轴</text>
+          </g>
+          <g id="bzC2" opacity="0">
+            <rect x="500" y="220" width="28" height="80" fill="#ff6b7a88"/>
+            <rect x="545" y="205" width="28" height="95" fill="#ff6b7a99"/>
+            <rect x="590" y="230" width="28" height="70" fill="#ff6b7a88"/>
+            <rect x="635" y="255" width="28" height="45" fill="#ff6b7a66"/>
+            <text x="498" y="186" fill="#ff6b7a" font-size="11">C 段红柱更高</text>
+          </g>
+          <g id="bzM2" opacity="0">
+            <text x="46" y="366" fill="#22d3ee" font-size="11">A 面积</text>
+            <rect x="120" y="354" width="240" height="14" rx="4" fill="#22d3ee55" stroke="#22d3ee"/>
+            <text x="46" y="394" fill="#ff6b7a" font-size="11">C 面积</text>
+            <rect x="120" y="382" width="286" height="14" rx="4" fill="#ff6b7a55" stroke="#ff6b7a"/>
+            <text x="420" y="366" fill="#ff6b7a" font-size="12">C ≥ A → 不构成背驰</text>
+          </g>
+        </g>
+        <text x="40" y="426" fill="#4b5c6e" font-size="11">面积＝柱高之和；向上看红柱、向下看绿柱。B 段只是中枢，它的柱子不参与比较</text>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap on" id="bz1">前提：A 之前已有中枢，B 是另一个更大的中枢，C 与 A 同向。三条不满足，后面的面积比较就不作数。</div>
+      <div class="cap" id="bz2">判定的落点：C 段完成时，红柱面积比 A 段小 → 标准背驰。注意 C 段照样创新高，价格更高但力度更弱，这才是背驰。</div>
+      <div class="cap" id="bz3">反例：C 段面积不小于 A 段，即使价格创新高，也只是「继续走强」，不构成背驰，不能据此离场。</div>
+    </div>
+    <div class="demo-readout" id="readS">切换两种结果：<b>价格创新高不代表背驰</b>，要比的是力度——同一级别、两段同向走势的 MACD 柱子面积。</div>
+  </div>
+
+  <h3>面积不必等走完：乘 2 估算法</h3>
+  <p>原文给了一个很实用的近似：<b>看 MACD 柱子的面积，不需要等柱子全部出来</b>。一般当柱子伸长的力度开始变慢时，把已经出现的面积<b>乘 2</b>，就当成该段的面积。</p>
+  <p>所以实际操作中，根本不用等回跌之后才发现背驰——<b>在上涨或下跌的最后阶段，判断就出来了</b>，一般都可以抛到最高价位附近、买在最低价位附近。</p>
+  <div class="callout warn">
+    <strong>乘 2 的前提</strong>　A、B、C 三段已经分对。三段分错，乘 2 只是把一个错的面积放大了两倍；这条捷径省的是「等」，不是「分」。
+  </div>
+</section>
+
+<section class="section" id="pan">
+  <h2>四、盘整背驰：盘整里也能用同一套办法</h2>
+  <p>先把口径说清：<b>不特别声明时，「背驰」都指最标准趋势中形成的背驰</b>。在盘整里用类似的方法判断，就叫<b>盘整背驰</b>。</p>
+  <p>以向上为例（向下反之）：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>情况</th><th>判据</th><th>结论</th><th>后续怎么处理</th></tr></thead>
+      <tbody>
+        <tr><td>① C 段<b>没有</b>突破中枢</td><td>C 段柱面积小于 A 段</td><td>其后<b>必定有回跌</b></td><td>按盘整内做短差处理，不必当成趋势转折</td></tr>
+        <tr><td>② C 段上破中枢，面积仍小于 A 段</td><td>面积已经不足，但价格创了新高</td><td>原则是<b>先出来</b></td><td>若回跌<b>不重新跌回</b>中枢 → 在次级别第一类买点回补，这个回补点刚好构成该级别的<b>第三类买点</b></td></tr>
+        <tr><td>③ 同 ②，但回跌跌回中枢</td><td>回抽失败</td><td>背驰成立、突破失败</td><td><b>继续该盘整</b>，不要按三买处理</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout info">
+    <strong>为什么 ② 会打出一个三买</strong>　第三类买点本来就是「离开中枢后回抽不再回到中枢」。盘整背驰让你「先出来」，等的正是这个回抽：它不回中枢，你就把筹码在次级别第一类买点上捡回来，而这个位置正好是该级别的三买。
+  </div>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="p1">① C 不破中枢</button>
+      <button class="dbtn" id="p2">② 上破且不回中枢</button>
+      <button class="dbtn" id="p3">③ 上破但跌回中枢</button>
+      <button class="dbtn" id="pplay">逐步播放</button>
+      <button class="dbtn" id="preset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 370" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="26" fill="#5d7186" font-size="12">盘整背驰的三种结局：破不破中枢、回不回中枢</text>
+        <g id="pnA">
+          <g transform="translate(0,-58)">
+            <rect x="230" y="190" width="240" height="32" rx="4" fill="#22d3ee10" stroke="#22d3ee55" stroke-dasharray="4 4"/>
+            <text x="232" y="186" fill="#22d3ee" font-size="10">ZG</text>
+            <text x="232" y="238" fill="#22d3ee" font-size="10">ZD</text>
+            <path class="ln" d="M40 250 L80 236 L120 222 L160 212 L200 202 L240 210 L280 196 L320 206 L360 194 L400 204 L440 192 L480 202 L520 214 L570 228 L620 220 L680 232 L740 224" stroke="#e0b153"/>
+            <text id="pnA1" x="480" y="182" fill="#2ee6a8" font-size="11" opacity="0">C 段始终没破中枢</text>
+          </g>
+          <text id="pnA2" x="40" y="292" fill="#7f93a8" font-size="12" opacity="0">C 段面积小于 A 段 → 其后必定有回跌（图中随即回落）</text>
+          <text id="pnA3" x="40" y="316" fill="#4b5c6e" font-size="11" opacity="0">处理：按盘整内的短差来做，不当趋势转折</text>
+        </g>
+        <g id="pnB" opacity="0">
+          <g transform="translate(0,-58)">
+            <rect x="230" y="190" width="240" height="32" rx="4" fill="#22d3ee10" stroke="#22d3ee55" stroke-dasharray="4 4"/>
+            <text x="232" y="186" fill="#22d3ee" font-size="10">ZG</text>
+            <path class="ln" d="M40 250 L80 236 L120 222 L160 210 L200 200 L240 208 L280 194 L320 204 L360 192 L400 202 L440 186 L480 160 L520 140 L560 128 L590 150 L620 138 L660 120 L700 110 L750 96" stroke="#e0b153"/>
+            <circle id="pnBK" cx="590" cy="150" r="5" fill="#2ee6a8" opacity="0"/>
+            <text id="pnB1" x="456" y="120" fill="#ff6b7a" font-size="11" opacity="0">上破中枢但面积更小 → 先出来</text>
+            <text id="pnB2" x="556" y="180" fill="#2ee6a8" font-size="11" opacity="0">回抽不回中枢 → 次级别一买回补（＝三买）</text>
+          </g>
+          <text id="pnB3" x="40" y="292" fill="#7f93a8" font-size="12" opacity="0">这是三买的来源之一：盘整背驰先走，回抽不回中枢再回补</text>
+        </g>
+        <g id="pnC" opacity="0">
+          <g transform="translate(0,-58)">
+            <rect x="230" y="190" width="240" height="32" rx="4" fill="#22d3ee10" stroke="#22d3ee55" stroke-dasharray="4 4"/>
+            <text x="232" y="186" fill="#22d3ee" font-size="10">ZG</text>
+            <path class="ln" d="M40 250 L80 236 L120 222 L160 210 L200 200 L240 208 L280 194 L320 204 L360 192 L400 202 L440 186 L480 160 L520 142 L560 130 L590 158 L620 178 L660 198 L700 208 L750 202" stroke="#e0b153"/>
+            <text id="pnC1" x="456" y="120" fill="#ff6b7a" font-size="11" opacity="0">同样上破，但面积更小</text>
+            <text id="pnC2" x="600" y="196" fill="#ff6b7a" font-size="11" opacity="0">回跌重回中枢 → 继续盘整</text>
+          </g>
+          <text id="pnC3" x="40" y="292" fill="#7f93a8" font-size="12" opacity="0">突破失败，不能按三买处理：走势还在原来的盘整里打转</text>
+        </g>
+        <text x="40" y="344" fill="#4b5c6e" font-size="11">共同的判据只有一个：C 段与 A 段的柱子面积比；破不破中枢、回不回中枢，决定的是「接下来怎么处理」</text>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap on" id="pn1">① 没破中枢：C 段面积更小 → 必有回跌。这是盘整里最常规的一次短差机会，不是趋势结束。</div>
+      <div class="cap" id="pn2">② 上破但不回中枢：先出来，再在次级别第一类买点回补——这个回补点就是该级别的第三类买点。</div>
+      <div class="cap" id="pn3">③ 上破却跌回中枢：突破失败，继续盘整。最容易错的地方，就是把 ③ 当成 ② 去追。</div>
+    </div>
+    <div class="demo-readout" id="readP">切换三种结局：同样是「C 段面积更小」，<b>回抽有没有回到中枢</b>决定了它是短差机会、三买回补点，还是继续盘整。</div>
+  </div>
+</section>
+
+<section class="section" id="count">
+  <h2>五、逐柱判定：一个盘整背驰的完整推演</h2>
+  <p>原文用当时上海 5 分钟图走了一遍：A 段是 12 日 14:35 到 16 日 9:45，B 段是 16 日 9:45 到 13:30（制造了黄白线对 0 轴的回拉），C 段是 16 日 13:30 到 17 日 13:05。C 段与 A 段构成背驰。</p>
+  <p>真正有教学价值的是它<b>逐根红柱</b>的推演过程：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>时点</th><th>当下看到什么</th><th>判定</th><th>为什么</th></tr></thead>
+      <tbody>
+        <tr><td>9:35 第一根红柱</td><td>价格没有创新高</td><td>不构成背驰</td><td>C 段连新高都没出现，这一段的走势还没走完</td></tr>
+        <tr><td>10:40 第二根红柱</td><td>红柱出现，但 C 段还没形成中枢</td><td>继续持有，不动</td><td>根据「走势必完美」，没有中枢的走势类型还没完成，C 段肯定没完</td></tr>
+        <tr><td>13:05 第三根红柱</td><td>三根红柱面积加起来，仍小于 A 段两根红柱之和</td><td>背驰成立 → 走人</td><td>此时 C 段结构完成，面积比较才有意义</td></tr>
+        <tr><td>随后回跌</td><td>马上跌回大中枢之内</td><td>不可能有三买</td><td>回抽回到了中枢，三买的前提不成立；但超短线若出现次级别第一类买点，可重新介入</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>这段推演最值得记住的是中间那一步：<b>第二根红柱出现时，多数人会急着判背驰，正确的动作却是「不动」</b>。理由不是感觉，而是「走势必完美」——C 段还没有中枢，就还没走完。</p>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn" id="nplay">逐步播放</button>
+      <button class="dbtn" id="nreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 380" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="26" fill="#5d7186" font-size="12">逐根红柱：每出现一根，只回答一个问题——C 段走完了吗？</text>
+        <g id="ctC1">
+          <rect x="30" y="54" width="180" height="128" rx="10" fill="#22d3ee0d" stroke="#22d3ee55"/>
+          <text x="46" y="78" fill="#22d3ee" font-size="12">① 9:35</text>
+          <text x="46" y="102" fill="#c7d6e5" font-size="12">第一根红柱</text>
+          <text x="46" y="126" fill="#e0b153" font-size="11">价格没创新高</text>
+          <text x="46" y="152" fill="#7f93a8" font-size="11">→ 不构成背驰</text>
+        </g>
+        <g id="ctA1" opacity="0">
+          <line x1="214" y1="118" x2="226" y2="118" stroke="#22d3ee" stroke-width="2"/>
+          <path d="M226 118 l-7 -4 v8 z" fill="#22d3ee"/>
+        </g>
+        <g id="ctC2">
+          <rect x="230" y="54" width="180" height="128" rx="10" fill="#22d3ee0d" stroke="#22d3ee55"/>
+          <text x="246" y="78" fill="#22d3ee" font-size="12">② 10:40</text>
+          <text x="246" y="102" fill="#c7d6e5" font-size="12">第二根红柱</text>
+          <text x="246" y="126" fill="#e0b153" font-size="11">C 段还没有中枢</text>
+          <text x="246" y="152" fill="#7f93a8" font-size="11">→ 走势必完美，没完</text>
+        </g>
+        <g id="ctA2" opacity="0">
+          <line x1="414" y1="118" x2="426" y2="118" stroke="#22d3ee" stroke-width="2"/>
+          <path d="M426 118 l-7 -4 v8 z" fill="#22d3ee"/>
+        </g>
+        <g id="ctC3">
+          <rect x="430" y="54" width="180" height="128" rx="10" fill="#ff6b7a10" stroke="#ff6b7a66"/>
+          <text x="446" y="78" fill="#ff6b7a" font-size="12">③ 13:05</text>
+          <text x="446" y="102" fill="#c7d6e5" font-size="12">第三根红柱</text>
+          <text x="446" y="126" fill="#e0b153" font-size="11">三柱和 &lt; A 段两柱和</text>
+          <text x="446" y="152" fill="#7f93a8" font-size="11">→ 背驰成立，走人</text>
+        </g>
+        <g id="ctA3" opacity="0">
+          <line x1="614" y1="118" x2="626" y2="118" stroke="#22d3ee" stroke-width="2"/>
+          <path d="M626 118 l-7 -4 v8 z" fill="#22d3ee"/>
+        </g>
+        <g id="ctC4">
+          <rect x="630" y="54" width="180" height="128" rx="10" fill="#22d3ee0d" stroke="#22d3ee55"/>
+          <text x="646" y="78" fill="#22d3ee" font-size="12">④ 随后</text>
+          <text x="646" y="102" fill="#c7d6e5" font-size="12">回跌</text>
+          <text x="646" y="126" fill="#e0b153" font-size="11">跌回大中枢之内</text>
+          <text x="646" y="152" fill="#7f93a8" font-size="11">→ 无三买；次级别一买可回</text>
+        </g>
+        <g id="ctArea" opacity="0">
+          <text x="30" y="222" fill="#5d7186" font-size="12">面积比较：C 段三根 vs A 段两根</text>
+          <text x="30" y="254" fill="#22d3ee" font-size="11">A 段＝两根之和</text>
+          <rect x="190" y="243" width="200" height="13" rx="4" fill="#22d3ee55" stroke="#22d3ee"/>
+          <text x="30" y="282" fill="#2ee6a8" font-size="11">C 段＝三根之和</text>
+          <rect x="190" y="271" width="130" height="13" rx="4" fill="#2ee6a855" stroke="#2ee6a8"/>
+          <text x="404" y="254" fill="#2ee6a8" font-size="12">三根加起来仍更小 → 背驰</text>
+        </g>
+        <text x="30" y="336" fill="#4b5c6e" font-size="11">注意 ③ 的位置：不是「柱子变短就背驰」，而是「C 段结构完成 + 面积更小」同时成立</text>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap on" id="ct1">第一根：没有新高，段没走完，谈不上背驰。此时任何判断都只是猜。</div>
+      <div class="cap" id="ct2">第二根：段仍未形成中枢，按「走势必完美」继续等。这一步最反直觉，也最容易做错。</div>
+      <div class="cap" id="ct3">第三根：段结构完成，三根柱子加起来仍小于 A 段两根之和 → 背驰，兑现。</div>
+      <div class="cap" id="ct4">随后回跌跌回大中枢：三买不成立。要做只能等次级别的第一类买点。</div>
+    </div>
+    <div class="demo-readout" id="readN">点「逐步播放」：判定是<b>逐根推进</b>的，每一步的结论都可能是「继续等」——忍住这一等，才是这套方法的门槛。</div>
+  </div>
+</section>
+
+<section class="section" id="diff">
+  <h2>六、背驰与盘整背驰：只差一句话</h2>
+  <p>原文的总结很短：两者之中，<b>背驰是最重要的</b>。一旦出现背驰，它的回跌<b>一定至少重新回到 B 段的中枢里</b>；而盘整背驰一般只在盘整里做短差时用到，如果其间突破中枢，回跌就必须分清前面 ② ③ 两种情况。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>背驰（趋势中）</th><th>盘整背驰</th></tr></thead>
+      <tbody>
+        <tr><td>前提</td><td>A、B、C 在一个大趋势里，B 是其中更大的那个中枢</td><td>走势还在盘整里，没有形成新的趋势</td></tr>
+        <tr><td>回跌要求</td><td><b>一定至少重新回到 B 段的中枢里</b></td><td>只在盘整内部，不保证回到哪个具体位置</td></tr>
+        <tr><td>用途</td><td>判断趋势力度的衰竭、兑现</td><td>盘整中做短差</td></tr>
+        <tr><td>能否转出三买</td><td>不涉及</td><td>上破中枢且回跌不回 → 回补点就是三买（情况 ②）</td></tr>
+        <tr><td>重要性</td><td>最重要</td><td>辅助</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>原文当天的两条补充</h3>
+  <p>① <b>第三类买点的结束位置，不一定是整个回拉的最低位置</b>。因为三段回来，C 段并不一定创新低；更复杂的回拉还有三角形 5 段回拉，<b>只要最后一次回拉不回到原来的中枢</b>，就仍然成立。</p>
+  <p>② <b>中枢的级别是逐步加大的</b>：从一个 5 分钟的中枢，慢慢扩张成 30 分钟、日线，甚至周线。这在调整中十分常见，就是技·10 讲的「中枢扩张」。所以问「这波下来是 5 分钟还是 30 分钟」，答案常常是「现在已经是日线的，30 分钟是后来形成的」。</p>
+  <div class="callout warn">
+    <strong>两条其实是一件事</strong>　级别与结构是<strong>长出来</strong>的，不是一开始就定死的。用固定的级别去套调整，会不断对不上，然后误以为理论失效。
+  </div>
+</section>
+
+<section class="section" id="limit">
+  <h2>七、这套方法的边界：90% 与 100%</h2>
+  <p>原文最后把话说得很清楚：无论背驰还是盘整背驰，只要满足相应标准，<b>技术上都是绝对的，没有任何或然</b>。问题不在技术的准确性，而在<b>操作者判断的准确性</b>——必须先分清什么叫背驰、什么叫盘整背驰、它们的标准是什么。</p>
+  <div class="grid2">
+    <div class="card"><h4>90%：只看 MACD</h4><p>只要能分清 A、B、C 三段，即使对中枢不太清楚，准确率也应在 90% 以上。原文对这个结果的态度是「已经足够好了」。</p></div>
+    <div class="card"><h4>100%：配合中枢</h4><p>加上中枢的分析，就是 100% 绝对——因为这可以用纯数学的推理逻辑地证明。证明本身留到后面的章节。</p></div>
+    <div class="card"><h4>局限：MACD 只是辅助</h4><p>原文承认 MACD 本身有局限性：要<b>精确</b>判断背驰，仍然要从中枢本身出发。MACD 的价值是让一般人更容易把握。</p></div>
+  </div>
+  <div class="callout info">
+    <strong>使用顺序</strong>　先分三段（A 与 C 同向、B 是中间的中枢）→ 再看 B 有没有把黄白线拉回 0 轴 → 最后比 C 与 A 的柱子面积。顺序反了，就会变成拿两根柱子猜背驰。
+  </div>
+  <div class="callout risk">
+    本页为教学整理，所有图形为示意，不指向任何真实标的，也不构成投资建议。原文所举个股与时段属于特定历史行情，无法复制。
+  </div>
+</section>
+
+<section class="section" id="ask">
+  <h2>八、留给自己的三道题</h2>
+  <ol class="step-list">
+    <li>在你常用的级别上，把最近一次「以为背驰」的走势重新画一遍 A、B、C 三段：B 的中枢级别真的比 A、C 大吗？如果不大，面积比较还成立吗？</li>
+    <li>「第二根红柱出现时该不动」——这条为什么难执行？把理由换成「走势必完美」之后，你的操作会有什么变化？</li>
+    <li>盘整背驰的 ② 和 ③，事后看差别只有「回抽有没有回到中枢」。事前有没有办法提高区分度？提示：看回抽的<b>级别</b>与<b>是否形成中枢</b>。</li>
+  </ol>
+  <p>原文还留了一句方法论：先把标准搞清楚，再谈应用。这句话和第 13 讲（技·13）的「技术只是最粗浅的东西，关键在于应用」是同一件事的两面——<b>标准是应用的前提，不是应用的替代</b>。</p>
+
+  <div class="lesson-nav">
+    <a href="./shichang.html">← 技·13：市场与人生</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./kxiantu.html">技·15：吻、MACD、背驰与中枢 K 线图解 →</a>
+  </div>
+</section>
+</main>
+
+<footer class="mfoot">
+  <p>本站为个人学习整理，原文版权归原作者。理性看待，独立判断。</p>
+  <p>© <span id="js-year">2026</span> 缠论学习笔记 · 技术前篇 技·14</p>
+</footer>
+
+<script>
+document.getElementById("js-year").textContent = new Date().getFullYear();
+
+var timers = [], flowTimer = null;
+function clearAll(){
+  timers.forEach(function(t){ clearTimeout(t); });
+  timers = [];
+  if (flowTimer) { clearInterval(flowTimer); flowTimer = null; }
+}
+function setOp(id, v){
+  var e = document.getElementById(id);
+  if (e) e.setAttribute("opacity", v ? "1" : "0");
+}
+function setList(ids, v){ ids.forEach(function(id){ setOp(id, v); }); }
+window.addEventListener("beforeunload", clearAll);
+
+/* 演示一：标准背驰的面积比较 */
+(function(){
+  var read = document.getElementById("readS");
+  var stdIds = ["bzA","bzD","bzC","bzM"];
+  var noIds = ["bzA2","bzA3","bzD2","bzC2","bzM2"];
+  var steps = {
+    std: [["bzA"], ["bzD","bzD1"], ["bzC","bzC1"], ["bzM"]],
+    no:  [["bzA2","bzA3"], ["bzD2"], ["bzC2"], ["bzM2"]]
+  };
+  var capsByMode = { std: [0,1], no: [0,2] };
+  var texts = {
+    std: "<b>C 面积 &lt; A 面积</b>　价格照样创新高，但红柱面积明显更小 → 标准背驰：力度衰竭，该兑现。",
+    no: "<b>C 面积 ≥ A 面积</b>　价格创新高、力度也更强 → 不构成背驰，这只是「继续走强」，不能据此离场。"
+  };
+  var caps = ["bz1","bz2","bz3"];
+  var mode = "std";
+  function setCaps(list){
+    caps.forEach(function(id, i){ document.getElementById(id).classList.toggle("on", list.indexOf(i) >= 0); });
+  }
+  function show(m){
+    mode = m;
+    setList(stdIds, m === "std");
+    setOp("bzNo", m === "no");
+    setList(noIds, m === "no");
+    document.getElementById("s1").classList.toggle("on", m === "std");
+    document.getElementById("s2").classList.toggle("on", m === "no");
+    setCaps(capsByMode[m]);
+    read.innerHTML = texts[m];
+  }
+  document.getElementById("s1").addEventListener("click", function(){ clearAll(); show("std"); });
+  document.getElementById("s2").addEventListener("click", function(){ clearAll(); show("no"); });
+  document.getElementById("sreset").addEventListener("click", function(){ clearAll(); show(mode); });
+  document.getElementById("splay").addEventListener("click", function(){
+    clearAll();
+    show(mode);
+    setList(stdIds, 0);
+    setList(noIds, 0);
+    setOp("bzNo", mode === "no");
+    setCaps([]);
+    steps[mode].forEach(function(ids, k){
+      timers.push(setTimeout(function(){ setList(ids, 1); }, 250 + k * 800));
+    });
+    var capPlan = mode === "std" ? [[250, [0]], [2500, [0,1]]] : [[250, [0]], [2500, [0,2]]];
+    capPlan.forEach(function(c){
+      timers.push(setTimeout(function(){ setCaps(c[1]); }, c[0]));
+    });
+  });
+  show("std");
+})();
+
+/* 演示二：盘整背驰的三种结局 */
+(function(){
+  var read = document.getElementById("readP");
+  var steps = {
+    A: ["pnA1","pnA2","pnA3"],
+    B: ["pnB1","pnBK","pnB2","pnB3"],
+    C: ["pnC1","pnC2","pnC3"]
+  };
+  var groups = { A: "pnA", B: "pnB", C: "pnC" };
+  var texts = {
+    A: "<b>① 不破中枢</b>　C 段面积更小 → 其后必有回跌。这是盘整里最常规的一次短差，不是趋势结束。",
+    B: "<b>② 上破但不回中枢</b>　先出来，再在次级别第一类买点回补——这个回补点就是该级别的第三类买点。",
+    C: "<b>③ 上破却跌回中枢</b>　突破失败，继续盘整。最容易错的地方，就是把 ③ 当成 ② 去追。"
+  };
+  var mode = "A";
+  function show(m){
+    mode = m;
+    Object.keys(groups).forEach(function(k){ setOp(groups[k], k === m); });
+    steps[m].forEach(function(id){ setOp(id, 1); });
+    ["p1","p2","p3"].forEach(function(id, i){
+      document.getElementById(id).classList.toggle("on", ["A","B","C"][i] === m);
+    });
+    ["pn1","pn2","pn3"].forEach(function(id, i){
+      document.getElementById(id).classList.toggle("on", ["A","B","C"][i] === m);
+    });
+    read.innerHTML = texts[m];
+  }
+  document.getElementById("p1").addEventListener("click", function(){ clearAll(); show("A"); });
+  document.getElementById("p2").addEventListener("click", function(){ clearAll(); show("B"); });
+  document.getElementById("p3").addEventListener("click", function(){ clearAll(); show("C"); });
+  document.getElementById("preset").addEventListener("click", function(){ clearAll(); show(mode); });
+  document.getElementById("pplay").addEventListener("click", function(){
+    clearAll();
+    show(mode);
+    steps[mode].forEach(function(id){ setOp(id, 0); });
+    steps[mode].forEach(function(id, k){
+      timers.push(setTimeout(function(){ setOp(id, 1); }, 250 + k * 780));
+    });
+  });
+  show("A");
+})();
+
+/* 演示三：逐根红柱的判定过程 */
+(function(){
+  var read = document.getElementById("readN");
+  var caps = ["ct1","ct2","ct3","ct4"];
+  var all = ["ctC1","ctA1","ctC2","ctA2","ctC3","ctArea","ctA3","ctC4"];
+  function setCaps(n){ caps.forEach(function(id, i){ document.getElementById(id).classList.toggle("on", i < n); }); }
+  function settled(){
+    setList(all, 1);
+    setCaps(4);
+    read.innerHTML = "<b>四步判定</b>　不构成 → 继续等 → 背驰成立 → 回跌无三买。每一步的结论都由结构决定，不由柱子的颜色决定。";
+  }
+  document.getElementById("nreset").addEventListener("click", function(){ clearAll(); settled(); });
+  document.getElementById("nplay").addEventListener("click", function(){
+    clearAll();
+    settled();
+    setList(all, 0);
+    setCaps(0);
+    var seq = [
+      {t:250,  ids:["ctC1"], cap:1},
+      {t:750,  ids:["ctA1"]},
+      {t:1050, ids:["ctC2"], cap:2},
+      {t:1550, ids:["ctA2"]},
+      {t:1850, ids:["ctC3"], cap:3},
+      {t:2200, ids:["ctArea"]},
+      {t:2750, ids:["ctA3"]},
+      {t:3050, ids:["ctC4"], cap:4}
+    ];
+    seq.forEach(function(s){
+      timers.push(setTimeout(function(){
+        setList(s.ids, 1);
+        if (s.cap) setCaps(s.cap);
+      }, s.t));
+    });
+  });
+  settled();
+})();
+</script>
+<script src="../assets/catalog.js"></script>
+</body>
+</html>

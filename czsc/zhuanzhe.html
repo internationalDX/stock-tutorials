@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·19：转折的力度与级别</title>
+<meta name="description" content="《教你炒股票29》导读：在某级别盘整中没有转折问题、须站到次级别看；CZSC 背驰-转折定理给出的三种演化（最后一个中枢的级别扩展 / 该级别更大级别的盘整 / 该级别以上级别的反趋势）；DD=min(dn) 为什么是定理保证的反弹目标；「下跌+盘整」的盘整级别为什么必须更大（9 个 1 分钟走势类型的数量平衡）；级别扩展不是「下跌+盘整」；用第一次次级别回抽是否回到最后一个中枢来现场分辨；以及 20070206 的底部回放与操作流程。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='78' font-size='78'>🌀</text></svg>">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+  .demo{border:1px solid #22303f;border-radius:14px;background:#0d1522;padding:18px 18px 14px;margin:22px 0}
+  .demo-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .dbtn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid #2b3d52;background:#111c2b;color:#9fb3c8;cursor:pointer;transition:all .2s}
+  .dbtn:hover{border-color:#22d3ee;color:#22d3ee}
+  .dbtn.on{background:#22d3ee14;border-color:#22d3ee;color:#22d3ee}
+  .demo-stage{width:100%;overflow:hidden;border-radius:10px;background:#0a121d;border:1px solid #1b2736}
+  .demo-stage svg{display:block;width:100%;height:auto}
+  .demo-caps{display:grid;gap:6px;margin-top:12px}
+  .cap{font-size:12.5px;line-height:1.7;color:#7f93a8;padding:7px 11px;border-left:2px solid #24344a;background:#0b1420;border-radius:0 6px 6px 0;opacity:.35;transition:opacity .35s,border-color .35s,color .35s}
+  .cap.on{opacity:1;border-left-color:#22d3ee;color:#c7d6e5}
+  .demo-readout{margin-top:11px;font-size:13px;color:#8fa6bb;line-height:1.75;min-height:3.4em;border-top:1px dashed #22303f;padding-top:10px}
+  .demo-readout b{color:#22d3ee}
+  .ln{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+  .card{border:1px solid #22303f;border-radius:12px;padding:14px 16px;background:#0d1522}
+  .card h4{margin:0 0 8px;font-size:14px;color:#c7d6e5}
+  .card p{margin:0;font-size:13px;line-height:1.8;color:#8fa6bb}
+  table.table-wrap{width:100%}
+  .sup{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid #7c5a1e;color:#e0b153;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow"></div>
+<nav class="topnav">
+  <span class="brand">🌀 缠论 · 技·19</span>
+  <div class="links">
+    <a href="#level">转折有级别</a>
+    <a href="#theorem">背驰-转折定理</a>
+    <a href="#expand">级别扩展</a>
+    <a href="#count">9 段算术</a>
+    <a href="#extvs">扩展 ≠ 盘整</a>
+    <a href="#trade">怎么用</a>
+    <a href="#align">与前课对齐</a>
+    <a href="#ask">自测</a>
+    <a href="./index.html">缠论目录</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·19</div>
+  <h1>转折的力度与级别</h1>
+  <p class="lead">前几篇解决的是「怎么判断背驰」。这一篇往前提一步：<strong>背驰判出来之后，接下来必然发生什么</strong>。答案不是「反转」，而是一个完备的三分法——<strong>最后一个中枢的级别扩展、该级别更大级别的盘整、该级别以上级别的反趋势</strong>。三种演化的力度一个比一个大，而现场分辨它们只需要看一件事：<strong>反弹的第一波，有没有重新回到最后一个中枢里</strong>。</p>
+  <div class="hero-meta">
+    <span>原文：教你炒股票 29</span>
+    <span>类型：定理 · 走势演化</span>
+    <span>难度：★★★★☆</span>
+  </div>
+</header>
+
+<main>
+<section class="section" id="level">
+  <h2>一、转折是有级别的</h2>
+  <p>原文开篇先把「转折」这个词摆正位置：<b>在某级别的盘整中，或者说围绕某级别中枢的震荡、延续中，不存在转折的问题，除非站在次级别图形中，才有转折问题的探讨</b>。</p>
+  <p>这句话有两层。第一层：中枢震荡本身谈不上转折——那只是同一个走势类型内部的来回，必须走完才算数（技·7 的「走势终完美」）。第二层：要研究转折，就必须降到<b>次级别</b>去。5 分钟中枢的震荡，在 5 分钟图上是看不出转折的，得去 1 分钟图上找那个走势类型在哪里结束。这也解释了为什么原文后面反复出现「用 1 分钟以及 1 分钟以下级别的背驰做精确定位」——找转折点，永远是降级找。</p>
+  <p>第二件事更反直觉：<b>对于上涨的转折，有两种情况：下跌与盘整；对于下跌的转折，也有两种情况：上涨与盘整</b>。所以在这套理论里，<strong>转折不等于反转</strong>。一段下跌走完，接上来的可能是一段上涨，也可能只是一段盘整——两种都算转折，只是力度差一个档。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>走完的是</th><th>转折成</th><th>术语</th><th>力度</th></tr></thead>
+      <tbody>
+        <tr><td>下跌趋势</td><td>上涨</td><td>反趋势</td><td>最强</td></tr>
+        <tr><td>下跌趋势</td><td>盘整</td><td>更大级别的盘整</td><td>中</td></tr>
+        <tr><td>上涨趋势</td><td>下跌</td><td>反趋势</td><td>最强</td></tr>
+        <tr><td>上涨趋势</td><td>盘整</td><td>更大级别的盘整</td><td>中</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>第三件事只有四个字，却是全篇的地基：<b>转折是有级别的</b>。同一个转折点，在 1 分钟图上是一次趋势的结束，在 30 分钟图上可能只是一个中枢里的一个次级别回调。技·15 说过「离开级别谈涨跌没有意义」，这一篇补的是另一半：<strong>离开级别谈转折，连「转折了没有」这句话都不成立</strong>。</p>
+  <div class="callout info">
+    <strong>承上</strong>　技·5 给出了上涨 / 下跌 / 盘整的严格定义，技·7 给出「走势终完美」，技·14 给出趋势背驰的四个条件。本篇不重复判据，它接着往下问一句：<strong>背驰确认之后，走势被强制变成哪几种样子？</strong>
+  </div>
+  <div class="callout info">
+    <strong>转写说明</strong>　原文在这里插入了一段很长的自我评价（与牛顿、爱因斯坦相比，并自称书名可叫《市场哲学的数学原理》）。本站保留它的<strong>技术主张</strong>——纯逻辑推演、完备分类、不放过任何一种情况；删去其中的比较级表述。凡属本站补写的推导与图示，均标注「本站补充」。
+  </div>
+</section>
+
+<section class="section" id="theorem">
+  <h2>二、CZSC 背驰-转折定理</h2>
+  <p>原文给的定理只有一句话：</p>
+  <div class="callout warn">
+    <strong>CZSC 背驰-转折定理</strong>　某级别趋势的背驰，将导致<strong>该趋势最后一个中枢的级别扩展</strong>、<strong>该级别更大级别的盘整</strong>或<strong>该级别以上级别的反趋势</strong>。
+  </div>
+  <p>三个词都要抠准。<b>某级别趋势</b>：至少两个同级别中枢，且同向（技·7）；这也是为什么技术上讲「背驰不会出现在第一个中枢之后」（技·17）。<b>背驰</b>：按技·14 的四条件判，不是看着跌不动了就算。<b>导致</b>：不是「可能」，而是这三种情况必居其一、且只有这三种。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>演化</th><th>一句话</th><th>反弹的落点</th><th>力度</th></tr></thead>
+      <tbody>
+        <tr><td>一、最后一个中枢的级别扩展</td><td>最弱的反弹，把最后一个中枢升了一级</td><td>只触及最后一个中枢的 DD，进不去</td><td>最弱</td></tr>
+        <tr><td>二、该级别更大级别的盘整</td><td>反弹回到最后一个中枢，然后横向走成更大级别</td><td>回到中枢区间，但不形成反向趋势</td><td>中</td></tr>
+        <tr><td>三、该级别以上级别的反趋势</td><td>反弹回到中枢并继续向上，做出新的同向中枢</td><td>回到中枢，而且形成第三类买点</td><td>最强</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>原文对「例子里那个 5 分钟背驰段的下跌」说得很清楚：<b>最终通过 1 分钟以及 1 分钟以下级别的精确定位，可以找到背驰的精确点，其后就发生反弹</b>。然后它特意提醒：<b>反弹只是一般的术语，在本理论中，对这反弹会有一个很明确的界定</b>——就是上面这三种情况之一。换句话说，<strong>「反弹」在这里不是一个模糊的形容，而是一个被三种走势类型穷尽了的分类</strong>。</p>
+  <p><span class="sup">本站补充</span>把三种演化画在同一张图上，只让反弹的那一段换：</p>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="evb1">① 只到 DD：级别扩展</button>
+      <button class="dbtn" id="evb2">② 回到中枢：更大盘整</button>
+      <button class="dbtn" id="evb3">③ 回到中枢并向上：反趋势</button>
+      <button class="dbtn" id="evplay">逐步播放</button>
+      <button class="dbtn" id="evreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 356" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="24" fill="#5d7186" font-size="12">一个 5 分钟下跌：a + A + b + B + c，c 是 1 分钟以下级别的背驰段</text>
+        <text x="820" y="24" fill="#4b5c6e" font-size="11" text-anchor="end">□ = 5 分钟中枢</text>
+
+        <g id="ev1">
+          <path class="ln" d="M48 50 L92 84 L120 104 L152 88 L184 108 L216 92" stroke="#22d3ee"/>
+          <rect x="92" y="84" width="124" height="24" rx="4" fill="#22d3ee0d" stroke="#22d3ee55" stroke-dasharray="5 4"/>
+          <text x="154" y="78" fill="#8fa6bb" font-size="11" text-anchor="middle">A</text>
+        </g>
+
+        <g id="ev2">
+          <path class="ln" d="M216 92 L248 136 L276 168 L304 154 L332 176 L360 162 L392 186" stroke="#22d3ee"/>
+          <rect x="286" y="154" width="110" height="34" rx="4" fill="#22d3ee0d" stroke="#22d3ee55" stroke-dasharray="5 4"/>
+          <text x="341" y="142" fill="#8fa6bb" font-size="11" text-anchor="middle">B（最后一个中枢）</text>
+          <path d="M330 196 L812 196" stroke="#e0b153" stroke-width="1.4" stroke-dasharray="7 5"/>
+          <text x="812" y="190" fill="#e0b153" font-size="11" text-anchor="end">DD = min(dn)</text>
+        </g>
+
+        <g id="ev3">
+          <path class="ln" d="M392 186 L416 220 L436 244 L452 230 L466 262" stroke="#22d3ee"/>
+          <circle cx="466" cy="262" r="4.5" fill="#22d3ee"/>
+          <text x="474" y="278" fill="#22d3ee" font-size="11">① 背驰点 = 第一类买点</text>
+        </g>
+
+        <g id="evA1">
+          <path class="ln" d="M466 262 L494 240 L518 214 L540 200 L560 196 L582 206" stroke="#ff6b7a"/>
+        </g>
+        <g id="evA2">
+          <rect x="276" y="150" width="380" height="78" rx="6" fill="#a78bfa10" stroke="#a78bfa66" stroke-dasharray="6 4"/>
+          <text x="268" y="200" fill="#a78bfa" font-size="11" text-anchor="end">→ 扩展为 30 分钟中枢</text>
+        </g>
+        <g id="evA3">
+          <path class="ln" d="M582 206 L604 184 L626 206 L648 186 L666 204" stroke="#ff6b7a" stroke-width="1.8"/>
+          <text x="420" y="340" fill="#e0b153" font-size="12" text-anchor="middle">演化一：最弱反弹 → 最后一个中枢被迫升一级，走势还在同一个类型里</text>
+        </g>
+
+        <g id="evB1">
+          <path class="ln" d="M466 262 L494 232 L518 202 L544 180 L566 168 L588 180 L610 166" stroke="#a78bfa"/>
+          <text x="470" y="160" fill="#a78bfa" font-size="11">回到 B 的区间</text>
+        </g>
+        <g id="evB2">
+          <rect x="470" y="96" width="332" height="110" rx="6" fill="#a78bfa10" stroke="#a78bfa66" stroke-dasharray="6 4"/>
+          <text x="636" y="88" fill="#a78bfa" font-size="11" text-anchor="middle">至少 30 分钟级别的盘整</text>
+        </g>
+        <g id="evB3">
+          <path class="ln" d="M610 166 L634 196 L658 164 L682 198 L706 166 L730 196" stroke="#a78bfa" stroke-width="1.8"/>
+          <text x="420" y="340" fill="#e0b153" font-size="12" text-anchor="middle">演化二：转折发生了，但转折成的是盘整——级别比下跌大一级</text>
+        </g>
+
+        <g id="evC1">
+          <path class="ln" d="M466 262 L494 226 L518 196 L544 172 L566 160 L590 132" stroke="#34d399"/>
+          <text x="470" y="150" fill="#34d399" font-size="11">回到 B 并向上突破</text>
+        </g>
+        <g id="evC2">
+          <rect x="586" y="108" width="112" height="30" rx="4" fill="#34d39910" stroke="#34d39966" stroke-dasharray="5 4"/>
+          <text x="642" y="100" fill="#34d399" font-size="11" text-anchor="middle">新的 5 分钟中枢</text>
+        </g>
+        <g id="evC3">
+          <path class="ln" d="M590 132 L618 110 L646 130 L674 108 L706 86" stroke="#34d399" stroke-width="1.8"/>
+          <text x="420" y="340" fill="#e0b153" font-size="12" text-anchor="middle">演化三：转折成上涨——级别至少与原趋势同级，所以叫「以上级别」</text>
+        </g>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap" id="evc1">① 5 分钟下跌里有两个 5 分钟中枢 A、B；B 是「最后一个」，因为 c 已经跌到它下面去了。</div>
+      <div class="cap" id="evc2">② 背驰段 c 必然是 1 分钟以下级别的走势，否则 B 就不是最后一个 5 分钟中枢。反弹的第一道门槛是 B 的 DD。</div>
+      <div class="cap" id="evc3">③ 反弹落在哪里，就决定演化成哪一种：只到 DD / 回到 B / 回到 B 并向上——三种，没有第四种。</div>
+    </div>
+    <div class="demo-readout" id="readE">点上方按钮切换三种演化，或点「逐步播放」：<b>区别只在反弹的那一段</b>，下跌部分完全一样。</div>
+  </div>
+
+  <div class="callout info">
+    <strong>粗糙的说法</strong>　原文承认：第一种情况很少发生，且与第二种有所类似，所以<strong>粗糙地说，也可以说背驰以后就意味着盘整和反趋势</strong>。但接着它强调：<strong>这里说的是最精确的情况</strong>，理论上要完全精确、不放过任何一种情况。教学上可以先用粗口径，实盘报单前必须用细口径——因为第一种情况的处置方式（马上找机会退出）与后两种完全不同。
+  </div>
+  <div class="callout warn">
+    <strong>易误读</strong>　定理说的是「背驰 <strong>导致</strong> 哪一种演化」，不是「背驰之后一定上涨」。三种里有两种（级别扩展、更大级别盘整）在相当长时间内都不会给你一段像样的上涨；把定理读成「一买必涨」，就是把完备分类读成了单边结论。
+  </div>
+</section>
+<section class="section" id="expand">
+  <h2>三、演化一：最后一个中枢的级别扩展</h2>
+  <p>这是三种里最弱、也最少见的一种，原文却给了它最长的推导，因为它是唯一需要「反证」的：</p>
+  <p><b>5 分钟级别趋势发生背驰，那这个 5 分钟趋势里所具有的中枢都是 5 分钟级别的，假设共有 N 个，显然 N≥2</b>。考虑最后一个中枢：<b>最后的背驰段跌破该中枢后，该背驰段显然是一个 1 分钟以下级别的走势，否则就和该中枢是 5 分钟级别趋势的最后一个中枢的前提矛盾了</b>。</p>
+  <p>关键的一步在反弹：<b>该背驰段出现第一类买点发生反弹，显然，该反弹一定触及最后一个中枢的 DD = min(dn)，也就是围绕该中枢震荡的最低点</b>。为什么是「一定」？<b>否则，如果反弹连这都触及不了，就等于在下面又至少形成一个新的 5 分钟中枢，这与上中枢是最后一个矛盾</b>。</p>
+  <div class="callout info">
+    <strong>DD 是哪来的</strong>　DD 是技·10 里 Z 走势段的记号之一：围绕中枢震荡的最低点（ZG / ZD 是中枢区间的上下沿，GG / DD 是整段震荡的最高与最低）。所以反弹的目标不是中枢下沿 ZD，而是更低的 DD——这是唯一一个<strong>由定理保证</strong>的反弹目标，也是下一篇操作流程里「超跌」的定量标准。
+  </div>
+  <p>于是第一种演化有了严格定义：<b>这种只触及最后一个中枢的 DD 的反弹，就是背驰后最弱的反弹</b>；<b>这种反弹，将把最后一个中枢变成一个级别上的扩展，例如把 5 分钟的中枢扩展成 30 分钟甚至更大的中枢</b>。</p>
+  <p>原文对它的态度很实用：<b>第一类买点是绝对安全的，即使是这样一种最低级别的反弹，也有足够的空间让买入获利</b>；但<b>一般这种情况出现得特别少，很特殊的情况</b>。理论上要完全精确、不能放过任何一种情况；真碰上了，<b>在资金利用率的要求下，当然是要找机会马上退出，否则就会浪费时间了</b>。</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>它和「盘整背驰转第三类卖点」怎么分</h4>
+      <p>原文给了一条干净的判据：那种情况下<b>反弹的级别一定比最后一个中枢低</b>，而这种情况<b>反弹的级别一定等于或大于最后一个中枢</b>。两者的图形很像，级别一比就分开了。</p>
+    </div>
+    <div class="card">
+      <h4>它为什么算「最弱」</h4>
+      <p>因为反弹连中枢都没能回去。价格没有回到原来的战场，只是在下面把中枢「摊」得更大——走势类型还没走完，行情在时间上被拉长、在空间上被压平。</p>
+    </div>
+  </div>
+  <div class="callout warn">
+    <strong>易误读</strong>　「级别扩展」听起来像「升级了，所以更强」，实际正相反：它是三种演化中力度最弱的一种。<strong>升级的是时间的容器，不是价格的动能。</strong>把它当成强势信号，等于把最弱的当最强的用。
+  </div>
+  <div class="callout info">
+    <strong>与技·10 的分工</strong>　技·10 回答的是「怎么判定一个中枢已经升级了」（延伸、扩张的图形判据）；本篇回答的是「为什么它<strong>必然</strong>升级」——因为反弹弱到无法在下面形成新的同级别中枢。一个判据，一个成因。
+  </div>
+</section>
+
+<section class="section" id="count">
+  <h2>四、演化二与三：更大的盘整，或更大的上涨</h2>
+  <p>剩下两种才是真正的「转折」：<b>当反弹至少要重新触及最后一个中枢，这样，将发生转折，也就是出现盘整与上涨两种情况</b>。对那个 5 分钟下跌的例子来说，就是<b>将出现 5 分钟级别更大的盘整或 5 分钟级别以上的上涨</b>，于是<b>两段走势类型的连接，就有两种情况：下跌+盘整，或者下跌+上涨</b>。</p>
+  <p>接下来是全篇最容易被跳过、也最容易搞错的一句：<b>这里的盘整的中枢级别一定大于下跌中的中枢级别，否则就和下跌的延伸或第一种该趋势最后一个中枢的级别扩展搞混了。而上涨的中枢，不一定大于下跌中的中枢</b>——<b>一个 5 分钟级别的下跌后反过来是一个 5 分钟级别的上涨，这是很正常的，但如果是盘整，那就至少是 30 分钟级别的</b>。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>5 分钟下跌之后接</th><th>允许吗</th><th>名字</th><th>为什么</th></tr></thead>
+      <tbody>
+        <tr><td>5 分钟盘整</td><td><b>不允许</b></td><td>（不存在）</td><td>级别一样就只有两种可能：下跌延伸，或最后一个中枢扩展</td></tr>
+        <tr><td>30 分钟盘整</td><td>允许</td><td>下跌 + 盘整</td><td>盘整的中枢级别必须更大，才成为两段走势类型的连接</td></tr>
+        <tr><td>5 分钟上涨</td><td>允许</td><td>下跌 + 上涨</td><td>上涨不受此限，同级反趋势很正常</td></tr>
+        <tr><td>30 分钟上涨</td><td>允许</td><td>下跌 + 上涨</td><td>更大力度的反趋势</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>原文自己预判了读者的疑问，给了两条理由。第一条是数量平衡：</p>
+  <p><b>一个 5 分钟的下跌，至少有两个中枢，最一般的情况就是 a+A+b+B+c</b>。其中 <b>a、b、c 的级别最多就是 1 分钟级别，甚至最极端的情况，可以就是一个缺口</b>；而 A、B 既然是 5 分钟中枢，<b>至少由 3 段 1 分钟的走势类型构成</b>。全部按 1 分钟计量、并假设 a、b、c 各是 1 分钟走势类型，那么 <b>a+A+b+B+c 就有 9 个 1 分钟的走势类型</b>。另一边：<b>一个 30 分钟的盘整，至少有 3 个 5 分钟的走势类型，而 1 个 5 分钟的走势类型至少有 3 个 1 分钟的走势类型</b>——<b>也就是一个 30 分钟盘整，就至少有 9 个 1 分钟的走势类型</b>。</p>
+  <p><span class="sup">本站补充</span>把这道加法做成可以逐格点亮的计数：</p>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn" id="cntplay">逐步播放</button>
+      <button class="dbtn" id="cntreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 340" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="24" fill="#5d7186" font-size="12">把每一段都换算成 1 分钟级别的走势类型，再数个数</text>
+
+        <text x="60" y="54" fill="#8fa6bb" font-size="12">5 分钟下跌 ＝ a ＋ A ＋ b ＋ B ＋ c</text>
+        <g id="cn1">
+          <rect x="60" y="62" width="44" height="48" rx="5" fill="#22d3ee10" stroke="#22d3ee66"/>
+          <text x="82" y="92" fill="#22d3ee" font-size="13" text-anchor="middle">a</text>
+        </g>
+        <g id="cn2">
+          <rect x="114" y="62" width="44" height="48" rx="5" fill="#a78bfa12" stroke="#a78bfa66"/>
+          <rect x="168" y="62" width="44" height="48" rx="5" fill="#a78bfa12" stroke="#a78bfa66"/>
+          <rect x="222" y="62" width="44" height="48" rx="5" fill="#a78bfa12" stroke="#a78bfa66"/>
+          <text x="136" y="92" fill="#a78bfa" font-size="13" text-anchor="middle">A</text>
+          <text x="190" y="92" fill="#a78bfa" font-size="13" text-anchor="middle">A</text>
+          <text x="244" y="92" fill="#a78bfa" font-size="13" text-anchor="middle">A</text>
+        </g>
+        <g id="cn3">
+          <rect x="276" y="62" width="44" height="48" rx="5" fill="#22d3ee10" stroke="#22d3ee66"/>
+          <text x="298" y="92" fill="#22d3ee" font-size="13" text-anchor="middle">b</text>
+        </g>
+        <g id="cn4">
+          <rect x="330" y="62" width="44" height="48" rx="5" fill="#a78bfa12" stroke="#a78bfa66"/>
+          <rect x="384" y="62" width="44" height="48" rx="5" fill="#a78bfa12" stroke="#a78bfa66"/>
+          <rect x="438" y="62" width="44" height="48" rx="5" fill="#a78bfa12" stroke="#a78bfa66"/>
+          <text x="352" y="92" fill="#a78bfa" font-size="13" text-anchor="middle">B</text>
+          <text x="406" y="92" fill="#a78bfa" font-size="13" text-anchor="middle">B</text>
+          <text x="460" y="92" fill="#a78bfa" font-size="13" text-anchor="middle">B</text>
+        </g>
+        <g id="cn5">
+          <rect x="492" y="62" width="44" height="48" rx="5" fill="#22d3ee10" stroke="#22d3ee66"/>
+          <text x="514" y="92" fill="#22d3ee" font-size="13" text-anchor="middle">c</text>
+        </g>
+        <g id="cn6">
+          <text x="556" y="76" fill="#e0b153" font-size="13">＝ 9 个 1 分钟走势类型</text>
+          <text x="60" y="130" fill="#4b5c6e" font-size="11">1（a）＋ 3（A）＋ 1（b）＋ 3（B）＋ 1（c）＝ 9</text>
+        </g>
+
+        <g id="cn7">
+          <text x="60" y="166" fill="#8fa6bb" font-size="12">若后面接的是 5 分钟盘整：</text>
+          <rect x="60" y="176" width="44" height="48" rx="5" fill="#ff6b7a10" stroke="#ff6b7a55"/>
+          <rect x="114" y="176" width="44" height="48" rx="5" fill="#ff6b7a10" stroke="#ff6b7a55"/>
+          <rect x="168" y="176" width="44" height="48" rx="5" fill="#ff6b7a10" stroke="#ff6b7a55"/>
+          <text x="240" y="206" fill="#ff6b7a" font-size="12">＝ 3 个 → 3 ≠ 9，配不上</text>
+        </g>
+        <g id="cn8">
+          <text x="60" y="264" fill="#8fa6bb" font-size="12">若后面接的是 30 分钟盘整（≥ 3 个 5 分钟走势类型，每个 ≥ 3 段 1 分钟）：</text>
+          <rect x="60" y="276" width="44" height="48" rx="5" fill="#34d39910" stroke="#34d39955"/>
+          <rect x="114" y="276" width="44" height="48" rx="5" fill="#34d39910" stroke="#34d39955"/>
+          <rect x="168" y="276" width="44" height="48" rx="5" fill="#34d39910" stroke="#34d39955"/>
+          <rect x="222" y="276" width="44" height="48" rx="5" fill="#34d39910" stroke="#34d39955"/>
+          <rect x="276" y="276" width="44" height="48" rx="5" fill="#34d39910" stroke="#34d39955"/>
+          <rect x="330" y="276" width="44" height="48" rx="5" fill="#34d39910" stroke="#34d39955"/>
+          <rect x="384" y="276" width="44" height="48" rx="5" fill="#34d39910" stroke="#34d39955"/>
+          <rect x="438" y="276" width="44" height="48" rx="5" fill="#34d39910" stroke="#34d39955"/>
+          <rect x="492" y="276" width="44" height="48" rx="5" fill="#34d39910" stroke="#34d39955"/>
+          <text x="556" y="304" fill="#34d399" font-size="13">＝ 9 个 → 9 ＝ 9</text>
+        </g>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap" id="cnc1">① a、b、c 是连接段，级别最多 1 分钟，最极端时就是一个缺口；A、B 是 5 分钟中枢，各至少 3 段 1 分钟走势类型。</div>
+      <div class="cap" id="cnc2">② 全按 1 分钟计量：1 + 3 + 1 + 3 + 1 ＝ 9 段。这是「一段 5 分钟下跌」的真实体量。</div>
+      <div class="cap" id="cnc3">③ 接 5 分钟盘整只有 3 段，接 30 分钟盘整正好 9 段——数量上只有后者配得上，这就是「级别必须更大」的算术来源。</div>
+    </div>
+    <div class="demo-readout" id="readN">点「逐步播放」：先把下跌拆成 9 个 1 分钟走势类型，再去数两种候选盘整，<b>配不配得上，一数就知道</b>。</div>
+  </div>
+
+  <p>但原文紧接着泼了冷水：<b>当然，「下跌+盘整」中盘整的级别一定比下跌的级别大，最主要的原因还不是这个</b>——数量只是直觉——<b>而是上面说到的，如果该级别一样，那只有两种情况，下跌延伸或下跌最后一个中枢扩展，和「下跌+盘整」是不搭界的</b>。所以这条规则的本质是<b>分类互斥</b>：级别一样时，图形已经被「延伸」和「扩展」占满了，再叫它「盘整」就是重复命名。</p>
+  <div class="callout info">
+    <strong>与技·8 接上</strong>　技·8 讲「走势类型的延伸」：盘整延伸＝不产生新中枢，趋势延伸＝同向中枢不断产生。本篇说的正是它的另一半——<strong>延伸与转折的分界，就在「级别有没有升上去」</strong>：级别不升，只能叫延伸；级别升了，才叫转折。
+  </div>
+</section>
+
+<section class="section" id="extvs">
+  <h2>五、级别扩展 ≠「下跌+盘整」</h2>
+  <p>原文自问自答了最后一个容易混的地方：<b>如果下跌最后一个中枢扩展，例如 5 分钟扩展成 30 分钟，那和「5 分钟下跌 + 30 分钟盘整」有什么区别？</b></p>
+  <p>答案是：<b>区别大了</b>。在前者（下跌+盘整）里，<b>下跌和盘整都是完成的走势类型，这意味着是两个走势类型的连接</b>；而<b>下跌最后一个中枢扩展，是一个未完成的走势类型的延续，还在一个走势类型里</b>。</p>
+  <p>原文还给了一套记号推演，把这层区别算得很清楚：在 a+A+b+B+c 里，<b>如果 B+c 发生中枢扩展、从 5 分钟扩展成 30 分钟，那么 a+A+b 就是一个 5 分钟的走势类型</b>，把它记作 a~；<b>而 B+c 发生中枢扩展用 A~ 表示</b>，<b>那么整个走势就表示成 a~ + A~</b>。其后的走势<b>还可以继续演化，形成 a~+A~+b~+B~+c~，也就是扩展成一个 30 分钟级别的下跌</b>——<b>总之，是必须把走势类型给完成了</b>。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>情形</th><th>结构记号</th><th>走势类型完成了吗</th><th>本质</th></tr></thead>
+      <tbody>
+        <tr><td>下跌 + 盘整</td><td>a+A+b+B+c ＋ 30 分钟盘整</td><td>两段都完成了</td><td>两个走势类型的<b>连接</b></td></tr>
+        <tr><td>最后一个中枢扩展</td><td>a~ + A~（可再续 b~+B~+c~）</td><td>没有，仍在同一个类型里</td><td>一个走势类型的<b>延续</b></td></tr>
+        <tr><td>下跌延伸</td><td>a+A+b+B+c+d+…</td><td>没有，同向中枢不断增加</td><td>趋势的延伸（技·8）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <strong>一句话记住</strong>　<strong>级别扩展是「同一句话还没说完，只是换了口气」；下跌+盘整是「这句话说完了，另起一句」。</strong>判断两者的唯一标准不是图形像不像，而是<strong>前一段走势类型有没有完成</strong>。
+  </div>
+  <div class="callout info">
+    <strong>与技·11 的呼应</strong>　技·11 证明了三类买卖点之外没有第四类；本篇用「是否已完成」这个判据把延伸、扩展、连接三者分开。两者是同一种思路：<strong>先把所有情况分类清楚，再让图形去归位，而不是看到图形就临时起名</strong>。
+  </div>
+</section>
+<section class="section" id="trade">
+  <h2>六、现场怎么分辨，实际怎么做</h2>
+  <p>三种演化在图上长得很像，原文给的判别方法只有一句话：<b>关键就是看反弹中第 1 个前趋势最后一个中枢级别的次级别走势（例如前面的下跌是 5 分钟级别，就看 1 分钟级别的第 1 次反弹），是否重新回抽最后一个中枢里</b>。<b>如果不能，那第一种情况的可能就很大了，而且也证明反弹的力度值得怀疑</b>。原文同时老实交代：<b>这种判别不是绝对的，但有效性很大</b>。</p>
+  <div class="callout info">
+    <strong>原文备注（别忽略）</strong>　<strong>第一次次级别回抽即使回到中枢，也有可能是级别扩展。</strong>所以「回到中枢」只是排除了最弱的那一种的高概率，而不是签发了一张上涨许可证。这一点与技·11 的精神一致：理论给的是分类，不是保证。
+  </div>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn" id="tdplay">逐步播放</button>
+      <button class="dbtn" id="tdreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 380" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="24" fill="#5d7186" font-size="12">5 分钟下跌背驰之后的标准处置：先买、先出、再回补</text>
+
+        <g id="td1">
+          <path class="ln" d="M40 58 L76 96 L104 82 L136 118 L164 104 L196 146 L232 186 L258 172 L288 204 L318 190 L348 214 L376 244 L400 230 L424 262 L448 250 L470 286" stroke="#22d3ee"/>
+          <rect x="232" y="172" width="116" height="34" rx="4" fill="#22d3ee0d" stroke="#22d3ee55" stroke-dasharray="5 4"/>
+          <text x="290" y="166" fill="#8fa6bb" font-size="11" text-anchor="middle">最后一个中枢</text>
+          <path d="M330 236 L810 236" stroke="#e0b153" stroke-width="1.4" stroke-dasharray="7 5"/>
+          <text x="812" y="190" fill="#e0b153" font-size="11" text-anchor="end">DD = min(dn)</text>
+          <circle cx="470" cy="286" r="5" fill="#22d3ee"/>
+          <text x="478" y="302" fill="#22d3ee" font-size="11">① 一买：离 DD 越远，超跌越足</text>
+        </g>
+
+        <g id="td2">
+          <path class="ln" d="M470 286 L498 262 L522 240 L544 222 L566 204 L588 190" stroke="#22d3ee"/>
+          <text x="470" y="160" fill="#22d3ee" font-size="11">第一波回到最后一个中枢</text>
+        </g>
+
+        <g id="td3">
+          <circle cx="588" cy="190" r="5" fill="#e0b153"/>
+          <path class="ln" d="M588 190 L614 216 L636 202" stroke="#8fa6bb" stroke-width="1.8"/>
+          <path d="M592 198 L602 246" stroke="#4b5c6e" stroke-width="1"/>
+          <text x="606" y="258" fill="#e0b153" font-size="11">② 次级别背驰 → 先出</text>
+          <text x="40" y="330" fill="#ff6b7a" font-size="11">分支：若第一波连最后一个中枢都摸不到 → 这个票基本不考虑</text>
+        </g>
+
+        <g id="td4">
+          <circle cx="636" cy="202" r="5" fill="#22d3ee"/>
+          <path d="M642 210 L656 268" stroke="#4b5c6e" stroke-width="1"/>
+          <text x="660" y="280" fill="#22d3ee" font-size="11">③ 回试站稳 → 回补</text>
+        </g>
+
+        <g id="td5">
+          <path class="ln" d="M636 202 L672 166 L700 140 L724 120 L748 134" stroke="#34d399"/>
+          <circle cx="748" cy="134" r="5" fill="#34d399"/>
+          <text x="808" y="112" fill="#34d399" font-size="11" text-anchor="end">④ 次级别盘整背驰 → 出</text>
+        </g>
+
+        <g id="td6">
+          <text x="40" y="358" fill="#34d399" font-size="11">没出现盘整背驰 ＝ V 型反转，其后力度不会小（如何预判，本章不解决）</text>
+        </g>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap" id="tdc1">① 第一次抄底只挑一类：当下位置离最后一个中枢的 DD 幅度最大。定理保证反弹一定到 DD 之上，这就是「超跌」的定量标准。</div>
+      <div class="cap" id="tdc2">② 第一波次级别背驰就出掉，不看盈亏。出掉后看它有没有回到最后一个中枢：回不去，基本可以不看了。</div>
+      <div class="cap" id="tdc3">③ 回补要等回试站稳、最好形成第三类买点。之后还有一段次级别向上走势——它出现盘整背驰就出，不出现就是 V 型反转。</div>
+    </div>
+    <div class="demo-readout" id="readT">点「逐步播放」：<b>买在背驰点、出在第一波、回补在回试</b>，每一步都由定理给出，不由情绪给出。</div>
+  </div>
+
+  <h3>原文给出的三条操作口径</h3>
+  <p><b>第一，盘整还是上涨，看得出、但不必分开做。</b><b>这两种情况并没有多大的区别，关键看突破第一个中枢后是否形成第三类买点</b>。操作上是<b>在第一、二类买点先买了，然后观察第三类买点是否出现，出现就继续持有，否则就可以抛出</b>——所以<b>在操作上不会造成任何困难</b>。这也正是技·11「三类买卖点完备性」的操作版：有第三类买点＝走势延续，没有＝进入更大级别盘整。</p>
+  <p><b>第二，小资金可以多做一个来回。</b><b>如果是资金量特别小，或者对理论达到小学毕业水平，那么完全可以在突破的次级别走势背驰时先出掉，然后看回试是否形成第三类买点，形成就回补，不形成就不回补</b>。前提取决于一件事：<b>你根本分辨不清楚盘整背驰与第三类买点的转化关系，怎么可能操作</b>——而这个分辨能力，技·17 的「双次拉回＝最小级别第三类卖点」已经给过一半。<b>这种操作必须反复看图、实际操作，才可能精通、熟练。</b></p>
+  <p><b>第三，效率最高的抄底有明确的选股标准。</b><b>在第一次抄底时，最好就是买那些当下位置离最后一个中枢的 DD = min(dn) 幅度最大的，所谓的超跌，应该以此为标准。</b>理由是定理级的：<b>反弹一定达到 DD = min(dn) 之上</b>。然后<b>在反弹的第 1 波次级别背驰后出掉</b>；<b>如果这个位置还不能达到最后一个中枢，那么这个股票可以基本不考虑</b>。<b>然后在反弹的第一次次级别回试后，买入那些反弹能达到最后一个中枢的股票，而且最好是突破该中枢的、回试后能站稳的</b>。之后<b>根据走势必完美，一定还有一个次级别的向上走势类型</b>：<b>如果这走势类型出现盘整背驰，那就要出掉；如果不出现，那就要恭喜你了，你买到了一个所谓 V 型反转的股票，其后的力度当然不会小</b>。<b>至于如何预先判断 V 型反转，这就不是本章定理可以解决的问题</b>——原文把它留给了后面的课程。</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>「超跌」被量化了</h4>
+      <p>不是跌幅大、也不是便宜，而是<b>离最后一个中枢的 DD 有多远</b>。距离越远，定理保证的反弹空间越大。这是一句可以直接写进选股条件的话。</p>
+    </div>
+    <div class="card">
+      <h4>「先出」不是胆小</h4>
+      <p>第一波次级别背驰先出，是为了换取一个可观察的位置：回试是否形成第三类买点。<b>它把「判断盘整还是上涨」这个难题，换成了「等一个信号出现没有」这种简单题。</b></p>
+    </div>
+  </div>
+  <h3>原文的实盘回放：20070206 的底部</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>时点</th><th>发生了什么</th><th>按本章定理怎么读</th></tr></thead>
+      <tbody>
+        <tr><td>底部</td><td>5 分钟背驰段，用 1 分钟以及 1 分钟以下级别的背驰做精确定位</td><td>背驰点＝第一类买点；「可以极为精确地把握这个底部」</td></tr>
+        <tr><td>反弹第一波</td><td>1 分钟走势<b>马上回到</b>从 2980 开始的 5 分钟下跌的最后一个中枢里</td><td>回到中枢 → <b>第一种最弱情况的可能性可以完全排除</b></td></tr>
+        <tr><td>随后</td><td>1 分钟走势继续完成，扩展成一个 5 分钟上涨</td><td>演化三：反趋势，级别至少与原趋势同级</td></tr>
+        <tr><td>2007-02-07 11 点前后</td><td>1 分钟背驰，上涨结束，进入中枢震荡</td><td>按本章定理，这个中枢<b>至少是 5 分钟级别</b></td></tr>
+        <tr><td>实际演化</td><td>该中枢演化成 30 分钟级别</td><td><b>快速 5 分钟上涨的可能就没有了</b></td></tr>
+        <tr><td>之后</td><td>只剩两种可能：30 分钟以上级别的盘整，或 30 分钟以上级别的上涨</td><td>哪种？<b>必须看后面走势的演化</b>，不预测</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <strong>这段回放真正教的东西</strong>　不是「抄到了底」，而是<strong>每一步都在把可能性一条条划掉</strong>：第一波回到中枢 → 划掉最弱情况；中枢升级到 30 分钟 → 划掉「快速 5 分钟上涨」。<strong>剩下的可能性越来越少，操作越来越确定</strong>——这就是「走势终完美」在实盘里的用法。
+  </div>
+</section>
+<section class="section" id="align">
+  <h2>七、与本模块前课的逐条对齐</h2>
+  <div class="callout warn">
+    <strong>原文最后一条备注，也是最重要的限制</strong>　<strong>趋势背驰后 3 种演化可能，很大程度受制于该走势在更大级别走势中的位置，即更大级别走势影响本级别走势。</strong>同一个 5 分钟背驰，如果发生在一个 30 分钟上涨的中途回调里，与发生在 30 分钟下跌的末端，三种演化的概率完全不同。这条备注等于给整篇定理加了一个前缀：<strong>所有的「导致」，都要先问一句「在更大级别里，你在哪」</strong>。
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>课程</th><th>关系</th><th>一句话对齐</th></tr></thead>
+      <tbody>
+        <tr><td>技·3 退出的条件</td><td><b>具体化</b></td><td>「退出看走势是否还能搞、不看盈亏」在这里有了触发点：反弹第 1 波次级别背驰就出</td></tr>
+        <tr><td>技·5 没有趋势，没有背驰</td><td>前提</td><td>能叫「背驰」的必须是趋势；盘整里只有盘整背驰，而盘整里根本谈不上转折</td></tr>
+        <tr><td>技·7 走势终完美 / 技·8 延伸</td><td><b>接续</b></td><td>本篇补上「延伸 ↔ 转折」的分界：级别不升是延伸，级别升了才是转折</td></tr>
+        <tr><td>技·10 中枢级别扩张与 GG / DD</td><td><b>共用记号</b></td><td>DD 来自技·10 的 Z 走势段；技·10 给图形判据，本篇给「为什么必然升级」的成因</td></tr>
+        <tr><td>技·11 买卖点分析的完备性</td><td><b>同构</b></td><td>三类买卖点是「点」的完备分类，三种演化是「一买之后」的完备分类；两者都不留第四种</td></tr>
+        <tr><td>技·14 趋势背驰四条件</td><td>分工</td><td>技·14 判「是不是背驰」，本篇判「背驰之后变成什么」——判据与后果，不要混着用</td></tr>
+        <tr><td>技·15 级别口径</td><td><b>强化</b></td><td>「离开级别谈涨跌没有意义」；本篇再加一句：离开级别，连「转折了没有」都不成立</td></tr>
+        <tr><td>技·16 钱的期限</td><td><b>约束操作方式</b></td><td>「先出再回补」是小资金才做得到的动作；有限期的钱连这一轮都等不起</td></tr>
+        <tr><td>技·17 盘整背驰与双次拉回</td><td><b>划清边界</b></td><td>本篇明确区分「盘整背驰转第三类卖点」（反弹级别更低）与「级别扩展」（反弹级别相等或更高）</td></tr>
+        <tr><td>技·18 年线是长线的上限</td><td>量级一致</td><td>年线一买一卖就是一生，与「背驰之后至少还要走完一个更大的走势类型」是同一套时间尺度感</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout info">
+    <strong>本站补充：三种演化的概率不是均匀的</strong>　原文说第一种「特别少」，粗口径可以直接说「背驰以后就是盘整和反趋势」。但概率再低也不能从分类里删掉——因为它的处置动作（马上找机会退出）与另外两种相反。<strong>完备分类的价值，正在于把小概率的那一支也写在纸上，而不是等它发生时临时发挥。</strong>
+  </div>
+</section>
+
+<section class="section" id="ask">
+  <h2>八、留给自己的三道题</h2>
+  <ol class="step-list">
+    <li>找一个你已经确认过背驰的下跌（任何级别都行）。问自己：当时的反弹，第一波有没有回到最后一个中枢的区间？回去的那一次，后来形成第三类买点了吗？</li>
+    <li>在你习惯的级别上，最后一个中枢的 DD 画得出来吗？画不出来，说明你还没有「最后一个中枢」这个概念——那所谓「超跌」就只是感觉。</li>
+    <li>你上一次「背驰了就买、然后一直拿着」的单子，实际演化成了三种里的哪一种？如果是最弱的那种，你当时是不是把它当成了「马上要大涨」？</li>
+  </ol>
+  <p>这一篇的技术含量集中在两处：<b>背驰之后的三分法（完备分类）</b>，和<b>用「第一次次级别回抽是否回到最后一个中枢」做现场判别</b>。其余部分都在讲同一件事——<b>把「接下来会怎样」从猜测变成枚举：先划掉不可能，再在剩下的可能里等信号。</b></p>
+
+  <div class="lesson-nav">
+    <a href="./jijin.html">← 技·18：下一目标：摧毁基金</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./jueduixing.html">技·20：缠中说禅理论的绝对性 →</a>
+  </div>
+</section>
+</main>
+<footer class="mfoot">
+  <p>本站为个人学习整理，原文版权归原作者。理性看待，独立判断。</p>
+  <p>© <span id="js-year">2026</span> 缠论学习笔记 · 技术前篇 技·19</p>
+</footer>
+
+<script>
+document.getElementById("js-year").textContent = new Date().getFullYear();
+
+var timers = [];
+function clearAll(){
+  timers.forEach(function(t){ clearTimeout(t); });
+  timers = [];
+}
+function setOp(id, v){
+  var e = document.getElementById(id);
+  if (e) e.setAttribute("opacity", v ? "1" : "0");
+}
+function setList(ids, v){ ids.forEach(function(id){ setOp(id, v); }); }
+window.addEventListener("beforeunload", clearAll);
+
+/* 演示一：三种演化 */
+(function(){
+  var read = document.getElementById("readE");
+  var base = ["ev1","ev2","ev3"];
+  var steps = {
+    a: base.concat(["evA1","evA2","evA3"]),
+    b: base.concat(["evB1","evB2","evB3"]),
+    c: base.concat(["evC1","evC2","evC3"])
+  };
+  var texts = {
+    a: "<b>① 级别扩展</b>　反弹只摸到 DD，连中枢都进不去——若连 DD 都碰不到，就等于在下面又形成了一个新的 5 分钟中枢，与「B 是最后一个」矛盾，所以只能把 B 升一级。一买仍然安全，但随后要找机会退出。",
+    b: "<b>② 更大级别的盘整</b>　反弹回到 B 的区间，然后横向走成 30 分钟级别。转折发生了，只是转折成盘整——级别必须比下跌大一级，否则只能叫延伸或扩展。",
+    c: "<b>③ 反趋势</b>　反弹回到 B 并且向上做出新的同级别中枢。转折成上涨，级别至少与原趋势同级，所以定理说「以上级别的反趋势」。"
+  };
+  var caps = ["evc1","evc2","evc3"];
+  var mode = "a";
+  function setCaps(n){ caps.forEach(function(id, i){ document.getElementById(id).classList.toggle("on", i < n); }); }
+  function show(m){
+    mode = m;
+    steps.a.concat(steps.b, steps.c).forEach(function(id){ setOp(id, 0); });
+    steps[m].forEach(function(id){ setOp(id, 1); });
+    document.getElementById("evb1").classList.toggle("on", m === "a");
+    document.getElementById("evb2").classList.toggle("on", m === "b");
+    document.getElementById("evb3").classList.toggle("on", m === "c");
+    setCaps(3);
+    read.innerHTML = texts[m];
+  }
+  document.getElementById("evb1").addEventListener("click", function(){ clearAll(); show("a"); });
+  document.getElementById("evb2").addEventListener("click", function(){ clearAll(); show("b"); });
+  document.getElementById("evb3").addEventListener("click", function(){ clearAll(); show("c"); });
+  document.getElementById("evreset").addEventListener("click", function(){ clearAll(); show(mode); });
+  document.getElementById("evplay").addEventListener("click", function(){
+    clearAll();
+    show(mode);
+    setList(steps[mode], 0);
+    setCaps(0);
+    steps[mode].forEach(function(id, k){
+      timers.push(setTimeout(function(){
+        setOp(id, 1);
+        if (k === 0) setCaps(1);
+        if (k === 1) setCaps(2);
+        if (k === 2) setCaps(3);
+      }, 250 + k * 640));
+    });
+  });
+  show("a");
+})();
+
+/* 演示二：9 个 1 分钟走势类型的计数 */
+(function(){
+  var read = document.getElementById("readN");
+  var steps = ["cn1","cn2","cn3","cn4","cn5","cn6","cn7","cn8"];
+  var caps = ["cnc1","cnc2","cnc3"];
+  function setCaps(n){ caps.forEach(function(id, i){ document.getElementById(id).classList.toggle("on", i < n); }); }
+  function settled(){
+    setList(steps, 1);
+    setCaps(3);
+    read.innerHTML = "<b>9 ＝ 9</b>　下跌的体量是 9 个 1 分钟走势类型，5 分钟盘整只有 3 个，30 分钟盘整正好 9 个——所以「下跌 + 盘整」里的盘整，级别必须比下跌大一级。";
+  }
+  document.getElementById("cntreset").addEventListener("click", function(){ clearAll(); settled(); });
+  document.getElementById("cntplay").addEventListener("click", function(){
+    clearAll();
+    settled();
+    setList(steps, 0);
+    setCaps(0);
+    steps.forEach(function(id, k){
+      timers.push(setTimeout(function(){
+        setOp(id, 1);
+        if (k === 0) setCaps(1);
+        if (k === 5) setCaps(2);
+        if (k === 7) setCaps(3);
+      }, 300 + k * 600));
+    });
+  });
+  settled();
+})();
+
+/* 演示三：先买、先出、再回补 */
+(function(){
+  var read = document.getElementById("readT");
+  var steps = ["td1","td2","td3","td4","td5","td6"];
+  var caps = ["tdc1","tdc2","tdc3"];
+  function setCaps(n){ caps.forEach(function(id, i){ document.getElementById(id).classList.toggle("on", i < n); }); }
+  function settled(){
+    setList(steps, 1);
+    setCaps(3);
+    read.innerHTML = "<b>三步都有定理支撑</b>　买：离 DD 越远越好；出：第一波次级别背驰；回补：回试站稳 / 形成三买。最后一段次级别向上走势若盘整背驰，仍然是出。";
+  }
+  document.getElementById("tdreset").addEventListener("click", function(){ clearAll(); settled(); });
+  document.getElementById("tdplay").addEventListener("click", function(){
+    clearAll();
+    settled();
+    setList(steps, 0);
+    setCaps(0);
+    steps.forEach(function(id, k){
+      timers.push(setTimeout(function(){
+        setOp(id, 1);
+        if (k === 0) setCaps(1);
+        if (k === 2) setCaps(2);
+        if (k === 3) setCaps(3);
+      }, 300 + k * 720));
+    });
+  });
+  settled();
+})();
+</script>
+<script src="../assets/catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>技术前篇 · 技·12：大资金进场与三类买点的取舍</title>
+<meta name="description" content="缠论技术前篇第十二讲：大资金不想做庄时如何分批进场，7+1 的资金结构与机动仓，标的的五门门槛，三类买点在资金视角下的取舍，四种庄家脾性对应打法，资金安全的三条硬前提，以及三买有效位置的技术补丁。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='78' font-size='78'>🌀</text></svg>">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+  .demo{border:1px solid #22303f;border-radius:14px;background:#0d1522;padding:18px 18px 14px;margin:22px 0}
+  .demo-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .dbtn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid #2b3d52;background:#111c2b;color:#9fb3c8;cursor:pointer;transition:all .2s}
+  .dbtn:hover{border-color:#22d3ee;color:#22d3ee}
+  .dbtn.on{background:#22d3ee14;border-color:#22d3ee;color:#22d3ee}
+  .demo-stage{width:100%;overflow:hidden;border-radius:10px;background:#0a121d;border:1px solid #1b2736}
+  .demo-stage svg{display:block;width:100%;height:auto}
+  .demo-caps{display:grid;gap:6px;margin-top:12px}
+  .cap{font-size:12.5px;line-height:1.7;color:#7f93a8;padding:7px 11px;border-left:2px solid #24344a;background:#0b1420;border-radius:0 6px 6px 0;opacity:.35;transition:opacity .35s,border-color .35s,color .35s}
+  .cap.on{opacity:1;border-left-color:#22d3ee;color:#c7d6e5}
+  .demo-readout{margin-top:11px;font-size:13px;color:#8fa6bb;line-height:1.75;min-height:3.4em;border-top:1px dashed #22303f;padding-top:10px}
+  .demo-readout b{color:#22d3ee}
+  .ln{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .px{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset 1.2s linear}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+  .card{border:1px solid #22303f;border-radius:12px;padding:14px 16px;background:#0d1522}
+  .card h4{margin:0 0 8px;font-size:14px;color:#c7d6e5}
+  .card p{margin:0;font-size:13px;line-height:1.8;color:#8fa6bb}
+  table.table-wrap{width:100%}
+  .sup{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid #7c5a1e;color:#e0b153;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow"></div>
+<nav class="topnav">
+  <span class="brand">🌀 缠论 · 技·12</span>
+  <div class="links">
+    <a href="#diff">大小资金</a>
+    <a href="#split">7+1 结构</a>
+    <a href="#pick">选谁</a>
+    <a href="#which">三类买点取舍</a>
+    <a href="#tempers">四种脾性</a>
+    <a href="#safe">硬前提</a>
+    <a href="#patch">三买有效性</a>
+    <a href="./index.html">缠论目录</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·12</div>
+  <h1>大资金进场与三类买点的取舍</h1>
+  <p class="lead">前面十一讲的买点，默认你是<strong>跟着买</strong>的那个人。这一讲换一个位置：如果你手里是一笔大钱，进去又不想变成庄家，买点该怎么用？原文用「把 8 亿大米装进 5 个庄家的肚子里」这个比喻讲完了整套流程，本页把其中的资金结构、选股条件与风险约束摊开讲。</p>
+  <div class="hero-meta">
+    <span>原文：教你炒股票 22</span>
+    <span>类型：资金 · 实战取舍</span>
+    <span>难度：★★★★☆</span>
+  </div>
+</header>
+
+<main>
+<section class="section" id="diff">
+  <h2>一、小资金与大资金，不是同一道题</h2>
+  <p>小资金的优势是<b>可以完全不管别人</b>：买点出现，跟着买就行，几十万进出对盘面几乎没有影响。大资金一旦进场，问题立刻变成四个：</p>
+  <div class="grid2">
+    <div class="card"><h4>① 藏不住</h4><p>买得越多，成交越显眼。还没买够，价格已经被自己推上去，等于向全市场宣布「这里有大资金在建仓」。</p></div>
+    <div class="card"><h4>② 会被针对</h4><p>一旦暴露，对手可以先用洗盘把你震出来，或者把价格拉到你不敢追的位置。原文的说法：你一进去大家都看着你，找机会吃你，还往哪里潜伏？</p></div>
+    <div class="card"><h4>③ 不想变庄家</h4><p>买到一定程度就成了这只票的庄家，从此要为它的走势负责——这与「只想提高资金利用率」的初衷完全相反。</p></div>
+    <div class="card"><h4>④ 所以要「阻击」而不是「扫货」</h4><p>目标是：在别人没反应过来的位置进去，拿到筹码，随时能走，且不让局面变成长时间的互相消耗。</p></div>
+  </div>
+  <div class="callout warn">
+    <strong>转写说明</strong>　原文这一讲全程用荤段子与性隐喻写作（「面首」「体液」「打乱仗」等），并夹带对具体个股代码的点评。本站按教学口径<b>全部转写为中性表述</b>，只保留资金结构、选股条件、脾性应对与风险约束这些可检验的内容；个股代码与个股点评一律不复述，避免被当成标的推荐。
+  </div>
+</section>
+
+<section class="section" id="split">
+  <h2>二、8 亿怎么拆：7 亿建仓 + 1 亿机动</h2>
+  <p>原文的核心结构只有一句话：<b>不能把 8 亿一次性塞进去</b>。先分出 7 亿慢慢铺到 5 个标的上，剩下 1 亿留作机动。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>资金</th><th>用途</th><th>约束</th></tr></thead>
+      <tbody>
+        <tr><td>7 亿</td><td>分散到 5 个标的，分批建仓</td><td>单只不超过自身容量；浮码多的标的可以藏得更多更快</td></tr>
+        <tr><td>1 亿</td><td>机动仓：哪个标的不听话（洗盘、砸盘），就出手教训</td><td><b>不固定在任何一个标的上</b>，每天在 5 个之间流动；规模随盘面在 0.5–1.5 亿之间变化</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>这 1 亿不是为了赚钱，而是为了<b>维持秩序</b>：它让 7 亿的建仓不被随意打断。原文强调这是「后话」——前提是另外 7 亿已经进了 5 个标的，机动仓才有意义。</p>
+
+  <h3>单只标的装多少：容量的粗算</h3>
+  <p>7 亿分成 5 份，但每份多大不是平均分出来的，而是被<b>流动性</b>反推出来的。原文只说「单只不超过自身容量」，没有给算法；这里给一个可以自己动手算的粗口径<span class="sup">本站补充的工程化方法</span>：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>参数</th><th>取值口径</th><th>举例</th></tr></thead>
+      <tbody>
+        <tr><td>日均成交额</td><td>近 20 日均值，宁可取偏小的一档</td><td>8 亿</td></tr>
+        <tr><td>你能占的比例</td><td>超过 5% 就开始显眼；浮码特别多的可以放宽到 8%</td><td>5% → 0.4 亿/天</td></tr>
+        <tr><td>可用建仓天数</td><td>不能长到让对方看出意图，一般不超过 10 个交易日</td><td>0.4 × 10 = 4 亿</td></tr>
+        <tr><td>再打一次折</td><td>买入容易卖出难，出清要留余量，所以上限还要砍半</td><td>单只实际上限约 2 亿</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>算完会发现：<b>容量是由「能不能出来」定死的，不是由「能买多少」定的</b>。如果算出来的持仓需要比建仓更长的时间才能出清，那已经不是阻击，而是在做庄——这正是原文说的「最失败的阻击就是阻击成了庄家」。</p>
+
+  <h3>机动仓的三条出手规则</h3>
+  <p>原文只说这 1 亿会「流动」，没有讲细则。要让它真的维持秩序、而不是变成第二份建仓，至少要守住三条<span class="sup">本站补充</span>：</p>
+  <div class="grid2">
+    <div class="card"><h4>何时出手：只在「没有理由的打压」时</h4><p>价格回到成本区、且这波下跌找不到结构依据（不是次级别卖点、不是中枢整体下移），才出手。有结构依据的下跌是市场自己在走，救了反而逆势。</p></div>
+    <div class="card"><h4>出多少：一次不超过三分之一</h4><p>单次投入不超过机动仓的 1/3，两次出手之间至少隔一个次级别走势。留足余量，才有第二次、第三次。</p></div>
+    <div class="card"><h4>怎么回收：先回笼，再谈盈亏</h4><p>价格回到中枢上沿后，在反弹里把加进去的量还回去，让机动仓回到 1 亿附近。回收的优先级永远高于这一笔短差的盈亏。</p></div>
+  </div>
+  <p>一句话概括：<b>机动仓以「秩序恢复」为目标函数，不以盈亏为目标函数</b>。它一旦开始追求收益，就会和那 7 亿抢筹码，两边同时暴露。</p>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn" id="a1">一次性砸入（错误做法）</button>
+      <button class="dbtn on" id="a2">7 + 1 分批（原文做法）</button>
+      <button class="dbtn" id="aplay">逐步播放</button>
+      <button class="dbtn" id="areset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 470" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="26" fill="#5d7186" font-size="12">标的仓位与机动仓</text>
+        <g id="acBoxA"><rect x="50" y="150" width="130" height="56" rx="6" fill="#22d3ee10" stroke="#22d3ee55"/>
+          <text x="115" y="174" fill="#c7d6e5" font-size="12" text-anchor="middle">标的 A</text>
+          <text x="115" y="194" fill="#22d3ee" font-size="11" text-anchor="middle">2.0 亿</text></g>
+        <g id="acBoxB"><rect x="195" y="150" width="130" height="56" rx="6" fill="#22d3ee10" stroke="#22d3ee55"/>
+          <text x="260" y="174" fill="#c7d6e5" font-size="12" text-anchor="middle">标的 B</text>
+          <text x="260" y="194" fill="#22d3ee" font-size="11" text-anchor="middle">1.6 亿</text></g>
+        <g id="acBoxC"><rect x="340" y="150" width="130" height="56" rx="6" fill="#22d3ee10" stroke="#22d3ee55"/>
+          <text x="405" y="174" fill="#c7d6e5" font-size="12" text-anchor="middle">标的 C</text>
+          <text x="405" y="194" fill="#22d3ee" font-size="11" text-anchor="middle">1.4 亿</text></g>
+        <g id="acBoxD"><rect x="485" y="150" width="130" height="56" rx="6" fill="#22d3ee10" stroke="#22d3ee55"/>
+          <text x="550" y="174" fill="#c7d6e5" font-size="12" text-anchor="middle">标的 D</text>
+          <text x="550" y="194" fill="#22d3ee" font-size="11" text-anchor="middle">1.2 亿</text></g>
+        <g id="acBoxE"><rect x="630" y="150" width="130" height="56" rx="6" fill="#22d3ee10" stroke="#22d3ee55"/>
+          <text x="695" y="174" fill="#c7d6e5" font-size="12" text-anchor="middle">标的 E</text>
+          <text x="695" y="194" fill="#22d3ee" font-size="11" text-anchor="middle">0.8 亿</text></g>
+        <g id="acChipA" opacity="0"><rect x="40" y="96" width="150" height="34" rx="8" fill="#22d3ee22" stroke="#22d3ee"/>
+          <text x="115" y="118" fill="#22d3ee" font-size="12" text-anchor="middle">机动仓</text></g>
+        <g id="acChipB" opacity="0"><rect x="185" y="96" width="150" height="34" rx="8" fill="#22d3ee22" stroke="#22d3ee"/>
+          <text x="260" y="118" fill="#22d3ee" font-size="12" text-anchor="middle">机动仓</text></g>
+        <g id="acChipC" opacity="0"><rect x="330" y="96" width="150" height="34" rx="8" fill="#22d3ee22" stroke="#22d3ee"/>
+          <text x="405" y="118" fill="#22d3ee" font-size="12" text-anchor="middle">机动仓</text></g>
+        <g id="acChipD" opacity="0"><rect x="475" y="96" width="150" height="34" rx="8" fill="#22d3ee22" stroke="#22d3ee"/>
+          <text x="550" y="118" fill="#22d3ee" font-size="12" text-anchor="middle">机动仓</text></g>
+        <g id="acChipE" opacity="0"><rect x="620" y="96" width="150" height="34" rx="8" fill="#22d3ee22" stroke="#22d3ee"/>
+          <text x="695" y="118" fill="#22d3ee" font-size="12" text-anchor="middle">机动仓</text></g>
+        <text id="acT1" x="50" y="238" fill="#7f93a8" font-size="12" opacity="0">7 亿分散到 5 个标的：单只藏量看容量与换手，不平均分</text>
+        <text id="acT2" x="50" y="262" fill="#7f93a8" font-size="12" opacity="0">1 亿机动：哪个标的不听话就出手，规模在 0.5–1.5 亿间浮动</text>
+        <g id="acBad" opacity="0">
+          <rect x="50" y="96" width="710" height="40" rx="8" fill="#ff6b7a12" stroke="#ff6b7a" stroke-dasharray="5 4"/>
+          <text x="80" y="122" fill="#ff6b7a" font-size="13">8 亿一次性砸入</text>
+          <text id="acT3" x="50" y="228" fill="#ff6b7a" font-size="12" opacity="0">成交价被自己推高 → 成本上来，意图也暴露</text>
+          <text id="acT4" x="50" y="252" fill="#ff6b7a" font-size="12" opacity="0">对手可以顺势洗盘或反手拉高 → 变成长时间的互相消耗</text>
+        </g>
+        <text x="20" y="292" fill="#5d7186" font-size="12">成交均价（示意）：同样的盘面，两种买法最后拿到的成本不一样</text>
+        <line x1="50" y1="400" x2="790" y2="400" stroke="#1b2736"/>
+        <line x1="50" y1="305" x2="790" y2="305" stroke="#17222f"/>
+        <line x1="50" y1="335" x2="790" y2="335" stroke="#17222f"/>
+        <line x1="50" y1="365" x2="790" y2="365" stroke="#17222f"/>
+        <path id="aPxBad" class="px" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" opacity="0" stroke="#ff6b7a" d="M50 396 L118 395 L176 391 L224 380 L252 344 L280 362 L308 334 L336 354 L364 328 L392 346 L420 320 L448 340 L476 314 L504 332 L532 306 L560 326 L588 300 L616 318 L644 292 L672 306 L700 282 L728 296 L756 274 L772 282"/>
+        <path id="aPxGood" class="px" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" opacity="0" stroke="#22d3ee" d="M50 396 L140 394 L230 390 L320 386 L410 380 L500 374 L590 367 L680 359 L772 352"/>
+        <text id="aPxT1" opacity="0" x="548" y="262" fill="#ff6b7a" font-size="12">均价被自己推高 → 成本更高</text>
+        <text id="aPxT2" opacity="0" x="586" y="334" fill="#22d3ee" font-size="12">均价贴着原趋势</text>
+        <text x="50" y="432" fill="#5d7186" font-size="12">建仓进度</text>
+        <rect x="140" y="422" width="650" height="12" rx="6" fill="#1b2736"/>
+        <rect id="aProg" x="140" y="422" width="0" height="12" rx="6" fill="#22d3ee"/>
+        <text id="aProgT" x="140" y="458" fill="#7f93a8" font-size="12">已建仓 0 / 8 亿</text>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap" id="ac1">一次性砸入：8 亿打进少数标的，成交价被自己推高，意图瞬间暴露，等于把主动权交给对手。</div>
+      <div class="cap on" id="ac2">7 + 1：7 亿分散藏进 5 个标的，1 亿留在外面做机动——「后话」才成立，机动仓只在建仓铺开之后才有意义。</div>
+      <div class="cap" id="ac3">机动仓不固定在任何一个标的上：每天在 5 个标的之间流动，规模随盘面变化，作用是维持秩序而不是赚钱。</div>
+    </div>
+    <div class="demo-readout" id="readA">选一种做法，再点「逐步播放」：分批模式会依次点亮 5 个标的，随后机动仓在标的之间循环流动；下方的成交均价与建仓进度会同步演示。</div>
+  </div>
+</section>
+
+<section class="section" id="pick">
+  <h2>三、选谁：四道门槛加一条总原则</h2>
+  <p>标的不是随便挑五个，原文的门槛很具体：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>门槛</th><th>原文依据</th><th>为什么重要</th></tr></thead>
+      <tbody>
+        <tr><td>① 低位、大级别的第三类买点</td><td>月线圆底呼之欲出、周线中枢向上</td><td>位置低，离庄家成本不远；打压时你有空间顶住，不容易被洗出去</td></tr>
+        <tr><td>② 浮码多、换手充分</td><td>浮码多、水就混，藏米又快又多</td><td>筹码松散，你的买入不容易被识别成一笔明确的攻击</td></tr>
+        <tr><td>③ 脾性可判、题材不迫在眉睫</td><td>对方若无迫在眉睫的题材，才可能留下来陪你耗</td><td>能预判对方是洗盘还是真出货，避免陷入持久战</td></tr>
+        <tr><td>④ 留一只随时能变现的</td><td>组合里必须有一只稳健的，随时变现去增援</td><td>对整体资金来说，安全第一，而安全的核心是<b>变现能力</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>总原则可以概括成一句：<b>组合里要有「进攻位」，也必须有一个「提款位」</b>。前三个门槛让资金进得去，第四个门槛保证它能出来。</p>
+
+  <h3>「位置低、离庄家成本不远」怎么判</h3>
+  <p>这是整套方法里最关键、原文也最含糊的一句。下面用<b>底部第一个中枢的区间</b>当成本区的替身，给出四条可检验的代理指标<span class="sup">本站补充</span>：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>判据</th><th>怎么看</th><th>不合格长什么样</th></tr></thead>
+      <tbody>
+        <tr><td>① 空间：涨幅</td><td>现价相对底部中枢 ZG 的涨幅在 30%–50% 以内（日线级别）</td><td>已经翻倍，早就离开了成本区</td></tr>
+        <tr><td>② 结构：中枢个数</td><td>仍处在第一个（最多第二个）中枢的离开段里</td><td>日线已经连着出现两三个向上中枢</td></tr>
+        <tr><td>③ 时间：磨与拉之比</td><td>这波拉升用的时间，不超过底部盘整时间的 2 倍</td><td>底部磨了半年、三周就拉完——对方有明确的出货窗口</td></tr>
+        <tr><td>④ 回撤：你的承受力</td><td>若回落到 ZD，总浮亏仍在你顶得住的范围内</td><td>一算就顶不住，只能被动割在最低处</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>四条压成一句可执行的话：<b>「离成本不远」＝ 价格回到成本区时，你还顶得住</b>。顶不住的位置，结构再漂亮也不该是大资金的介入点——这就是后文「先绝对安全，再选更有效」的由来。</p>
+</section>
+
+<section class="section" id="which">
+  <h2>四、三类买点，资金视角下的取舍</h2>
+  <p>同一套三类买卖点，用大资金的眼睛看，差别不在「安全不安全」，而在<b>暴露度</b>——你买的时候，有多少人正看着你。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>买点</th><th>原文判断</th><th>资金视角</th></tr></thead>
+      <tbody>
+        <tr><td>第一类</td><td><b>不适合</b>：你先进去，大家都看着你，找机会吃你，还往哪里潜伏？</td><td>位置最便宜，但成交最显眼，大资金无法隐藏</td></tr>
+        <tr><td>第二类</td><td>可以，但一般都采取比较温柔的办法，慢慢来</td><td>能进，但只能吸、不能扫；节奏被拉长</td></tr>
+        <tr><td>第三类</td><td>介入有点硬来的感觉，要求功力；安全性来自<b>时间利用率高</b>与<b>位置低</b></td><td>「箭在弦上」——突破瞬间大家都在动，突然横插一刀最不显眼</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="b1">第一类买点</button>
+      <button class="dbtn" id="b2">第二类买点</button>
+      <button class="dbtn" id="b3">第三类买点</button>
+      <button class="dbtn" id="bplay">逐步播放</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 410" preserveAspectRatio="xMidYMid meet">
+        <rect x="300" y="120" width="140" height="55" fill="#22d3ee10" stroke="#22d3ee55" stroke-dasharray="4 4" rx="4"/>
+        <text x="300" y="114" fill="#22d3ee" font-size="11">ZG</text>
+        <text x="300" y="191" fill="#22d3ee" font-size="11">ZD</text>
+        <text id="bExpT" x="560" y="244" fill="#5d7186" font-size="11">资金暴露度 24%</text>
+        <text x="560" y="284" fill="#4b5c6e" font-size="10">＝ 你的单量 ÷ 当时该价格带成交额</text>
+        <rect x="560" y="252" width="240" height="14" rx="7" fill="#1b2736"/>
+        <rect id="bFill" x="560" y="252" width="240" height="14" rx="7" fill="#ff6b7a"/>
+        <g id="bA">
+          <path class="ln" d="M40 70 L80 95 L120 80 L160 110 L200 95 L240 125 L280 108 L320 132 L358 118 L398 138 L440 126 L470 175 L500 225 L525 252 L560 222 L600 192 L640 172 L680 160" stroke="#e0b153"/>
+          <circle id="baK" cx="525" cy="252" r="5" fill="#2ee6a8" opacity="0"/>
+          <text id="baT1" x="386" y="208" fill="#2ee6a8" font-size="12" opacity="0">一买：位置最便宜</text>
+          <text id="baT2" x="60" y="292" fill="#ff6b7a" font-size="12" opacity="0">但你一进去，所有人都看见这里有大资金 → 没法潜伏</text>
+          <rect x="508" y="198" width="34" height="58" fill="#ff6b7a14" stroke="#ff6b7a55" stroke-dasharray="3 3" rx="3"/>
+          <text id="baT3" x="300" y="266" fill="#ff6b7a" font-size="11" opacity="0">这一带成交稀薄：你的单量占比高得刺眼</text>
+        </g>
+        <g id="bB" opacity="0">
+          <path class="ln" d="M40 70 L80 95 L120 80 L160 110 L200 95 L240 125 L280 108 L320 132 L358 118 L398 138 L440 126 L470 175 L500 225 L525 252 L560 222 L592 240 L624 206 L662 182 L700 168" stroke="#e0b153"/>
+          <circle id="bbK1" cx="525" cy="252" r="4" fill="#2ee6a8" opacity="0"/>
+          <circle id="bbK2" cx="592" cy="240" r="5" fill="#e0b153" opacity="0"/>
+          <text id="bbT1" x="546" y="268" fill="#e0b153" font-size="11" opacity="0">二买</text>
+          <text id="bbT2" x="60" y="292" fill="#e0b153" font-size="12" opacity="0">可以进，但只能温柔：慢慢吸，别惊动对方</text>
+        </g>
+        <g id="bC" opacity="0">
+          <path class="ln" d="M40 152 L80 170 L120 156 L160 178 L200 162 L240 182 L280 166 L320 176 L358 164 L398 172 L440 158 L480 120 L512 94 L542 116 L572 88 L612 70 L652 60" stroke="#e0b153"/>
+          <circle id="bcK" cx="542" cy="116" r="5" fill="#2ee6a8" opacity="0"/>
+          <text id="bcT1" x="470" y="200" fill="#2ee6a8" font-size="12" opacity="0">三买：箭在弦上</text>
+          <text id="bcT2" x="60" y="292" fill="#2ee6a8" font-size="12" opacity="0">前提是位置低、离庄家成本不远 → 突然横插一刀，打压也顶得住</text>
+          <rect x="446" y="76" width="176" height="106" fill="#2ee6a80d" stroke="#2ee6a855" stroke-dasharray="3 3" rx="4"/>
+          <text id="bcT3" x="618" y="150" fill="#2ee6a8" font-size="11" opacity="0">突破放量区</text>
+        </g>
+        <text x="20" y="318" fill="#5d7186" font-size="12">同样一笔 1 亿，为什么显眼程度差这么多？看它占当时成交的多大一块</text>
+        <text id="bNum" x="60" y="344" fill="#ff6b7a" font-size="12">一买：当日成交 4.2 亿，1 亿占 24% —— 等于举牌，谁都看得见</text>
+        <text id="bNum2" x="60" y="368" fill="#7f93a8" font-size="12">同一笔钱：放在成交稀薄处是「暴露」，放进放量里只是「噪声」</text>
+        <text x="60" y="392" fill="#4b5c6e" font-size="11">（数值为示意，只用来说明「占比」这个口径；实际以当时的成交量结构为准）</text>
+      </svg>
+    </div>
+    <div class="demo-readout" id="readB">切换三类买点：注意左下角的「资金暴露度」——越低，越适合一笔大钱悄悄进场。</div>
+  </div>
+
+  <div class="callout warn">
+    <strong>容易误读的地方</strong>　「第三类买点最安全」这句话是对<b>结构</b>说的，不是对<b>资金</b>说的。三买之所以适合大资金，是因为它时间利用率高、能突然介入；但原文同时给了三个前置条件：<b>位置必须在低位、离庄家成本不能太远、且你有实力顶住突然变向的打压</b>。少一条，这个位置就不适合重仓硬来。
+  </div>
+
+  <h3>为什么「时间利用率高」就等于安全</h3>
+  <p>原文用一句话点出三买的安全性来源：<b>时间利用率高、位置低</b>。这句话很容易被当成形容词滑过去，其实它是一道算术：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>买点</th><th>买入后多久才知道对错</th><th>判断错了的代价</th><th>风险＝代价 × 暴露次数</th></tr></thead>
+      <tbody>
+        <tr><td>第一类</td><td>不确定：要等走势自己「走出来」，可能是几周横盘</td><td>跌回前低，止损距离长</td><td>资金被长期占用，还全程暴露在所有人的视线里</td></tr>
+        <tr><td>第二类</td><td>偏长：要慢慢吸，节奏被主动拉长</td><td>回抽失败，再下一个台阶</td><td>暴露时间最长，成交量还得压着，效率最低</td></tr>
+        <tr><td>第三类</td><td>很短：突破后不回抽，就直接被证伪</td><td>回抽破 ZG 立刻离场，止损距离近</td><td>持仓短、单次代价小，同一笔钱能试更多次</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>所以「安全」不是「不会跌」，而是<b>单位时间内你承担的不确定性更少</b>：三买把「判断」压缩到几天内完成，错了立刻出局，对了就一路持有。同一笔资金在规定时间里能完成的试错次数越多，整体风险反而越低——这才是「箭在弦上」真正的含义。</p>
+  <div class="callout info">
+    <strong>反过来看</strong>　如果三买出现在<b>高位</b>，止损距离被拉长（要跌回 ZG 得跌一大段），时间利用率的优势立刻消失，只剩「硬来」。这就是为什么原文要把「时间利用率高」和「位置低」绑在同一句话里说。
+  </div>
+</section>
+
+<section class="section" id="tempers">
+  <h2>五、四种脾性，四种打法</h2>
+  <p>原文把五个标的按「脾性」分了类，并给了对应手法。这一段的核心不是套路，而是<b>先判断对手，再决定节奏</b>：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>脾性</th><th>表现</th><th>对应打法</th><th>逻辑</th></tr></thead>
+      <tbody>
+        <tr><td>抠门型</td><td>很在意低价筹码，一动就往上飞</td><td>以吸为主，偶尔恐吓；反复做短差，砸狠了就顶、拉狠了就等</td><td>它怕丢筹码，所以恐吓有效；但不能硬顶成本</td></tr>
+        <tr><td>迟钝型</td><td>反应慢，走势反复缠绵</td><td>平时轻轻扫，关键时刻狠狠一下</td><td>受惊后会顺着惯性走，不需要持续施压</td></tr>
+        <tr><td>浮码型</td><td>换手大、筹码散</td><td>打乱仗、混着藏（原文：水混才好藏米）</td><td>成交杂乱，你的买入被淹没在噪声里</td></tr>
+        <tr><td>稳健型</td><td>跟着大盘走，没惊喜</td><td>留作流动性储备，需要时立刻变现</td><td>它是组合里的「提款位」，不负责进攻</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout info">
+    <strong>为什么「打乱仗」反而安全</strong>　浮码多说明筹码分散，你的买盘不会显得突兀；但代价是价格波动也更无序，所以这一类只适合「藏量」，不适合用来精确控制成本。
+  </div>
+</section>
+
+<section class="section" id="safe">
+  <h2>六、三条硬前提与三种误读</h2>
+  <div class="grid2">
+    <div class="card"><h4>前提一：资金绝对自由</h4><p>原文的原话：一笔自有的、没有利息压力、没有期限的资金，是阻击最安全的保障。有期限的钱，在持久战里第一个出局。</p></div>
+    <div class="card"><h4>前提二：控制量</h4><p>最失败的阻击，就是阻击成了庄家。你的目标是把钱放进去再拿出来，不是替这只票的走势负责。</p></div>
+    <div class="card"><h4>前提三：只打低位三买</h4><p>庄家已持有不少筹码、成本就在附近，你在这个位置顶住，对方没有必要亏着把货倒给你；离成本太远则完全不同。</p></div>
+  </div>
+  <p>三种常见误读：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>误读</th><th>纠正</th></tr></thead>
+      <tbody>
+        <tr><td>把它当成「跟庄秘籍」，照着买就能赢</td><td>原文自己就写明这是「梦话」，并明说存在风险：里面的人看到了会狂洗盘。它是<b>资金组织方法</b>，不是收益承诺。</td></tr>
+        <tr><td>只看买点，不看变现能力</td><td>原文：市场里安全是第一的，而对资金的总体安全来说，一定的快速变现能力最重要。没有提款位的组合，是纸面上的组合。</td></tr>
+        <tr><td>以为可以无限加仓摊薄</td><td>能「熬」的前提是资金无期限、且能通过不断做短差把成本降下来；否则越加越被动。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>如果还是陷入了持久战</h3>
+  <p>把前面的条件全守住，也只是把概率压低，并不能消除。原文承认这一点，所以留了后手——被拖住时可以动的手段有三个，而且必须<b>按顺序</b>用：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>顺序</th><th>手段</th><th>成立条件</th><th>什么时候该放弃这一步</th></tr></thead>
+      <tbody>
+        <tr><td>一</td><td>降成本：用机动仓在次级别低点做一次完整的往返短差，把成本压向中枢下沿</td><td>资金无期限、标的还有波动、且这笔短差不会制造更大的暴露</td><td>做两次都没把成本降下来，说明当前波动结构不配合</td></tr>
+        <tr><td>二</td><td>换标的：把资金挪到时间利用率更高的标的上</td><td>手里始终留着一个「提款位」可以随时变现</td><td>所有标的都走到同一节奏里，换等于没换</td></tr>
+        <tr><td>三</td><td>退出：承认这次判断失效，把仓位让出去</td><td>不需要条件，只需要承认</td><td>不该存在「再等等」的第四步</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>要特别说明：<b>短差不是高频交易</b>。它指的是「用机动仓在次级别买卖点上做一次完整往返」，做成一次成本降一点；做不成也要能原样退出，绝不能越做越重。这和原文说的「不断做短差把成本降下来」是同一件事，原文没有展开，这里补成一条可执行的链条。</p>
+
+  <div class="callout risk">
+    本页讲的是资金组织与风险约束，不是操作建议。原文所述为特定历史环境下的个人做法，规模、成本与标的都无法复制；任何据此进行的交易，风险与后果由自己承担。
+  </div>
+</section>
+
+<section class="section" id="patch">
+  <h2>七、技术补丁：三买的「有效位置」</h2>
+  <p>原文在后续的盘面点评里补了三条判定，把「三买能不能用」进一步收紧：</p>
+  <div class="grid2">
+    <div class="card"><h4>① 最有效的三买在最底部</h4><p>第三类买点最有效的，就是<b>最底部那个中枢</b>产生的。因为即使后来扩张成更大的中枢，位置离成本区依旧不远，问题不大。</p></div>
+    <div class="card"><h4>② 第二个中枢之后别再用三买</h4><p>日线上已经出现第二个以上中枢时，就不该再用三买了；这时候改用<b>低级别的第一类买点</b>去找中枢震荡的低点，特别是<b>第二次下探的低点</b>，更有效。</p></div>
+  </div>
+  <p>还有一句是方法论层面的：<b>买法首先要绝对安全，在绝对安全的基础上，再选择更有效的</b>。顺序不能颠倒——先挑「有效」而不安全的位置，是大资金最容易犯的错。</p>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="c1">底部第一个中枢</button>
+      <button class="dbtn" id="c2">第二个中枢之后</button>
+      <button class="dbtn" id="cplay">逐步播放</button>
+      <button class="dbtn" id="creset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 390" preserveAspectRatio="xMidYMid meet">
+        <g id="cA">
+          <rect x="250" y="170" width="140" height="55" fill="#22d3ee10" stroke="#22d3ee55" stroke-dasharray="4 4" rx="4"/>
+          <text x="250" y="164" fill="#22d3ee" font-size="11">ZG</text>
+          <text x="250" y="241" fill="#22d3ee" font-size="11">ZD</text>
+          <text x="380" y="246" fill="#4b5c6e" font-size="11">第一个（底部）中枢</text>
+          <path class="ln" d="M40 90 L80 115 L120 100 L160 130 L200 118 L240 145 L280 132 L320 158 L360 172 L400 162 L440 135 L480 105 L505 122 L540 92 L580 70 L620 58" stroke="#e0b153"/>
+          <circle id="caK" cx="505" cy="122" r="5" fill="#2ee6a8" opacity="0"/>
+          <text id="caT1" x="512" y="178" fill="#2ee6a8" font-size="12" opacity="0">回抽不破 ZG → 三买</text>
+          <text id="caT2" x="60" y="286" fill="#7f93a8" font-size="12" opacity="0">底部中枢给出的三买最有效：即使后来扩张成更大级别中枢，问题也不大</text>
+        </g>
+        <g id="cB" opacity="0">
+          <rect x="170" y="200" width="120" height="50" fill="#22d3ee10" stroke="#22d3ee55" stroke-dasharray="4 4" rx="4"/>
+          <text x="200" y="196" fill="#22d3ee" font-size="10">中枢 1</text>
+          <rect x="360" y="120" width="140" height="55" fill="#ff6b7a10" stroke="#ff6b7a55" stroke-dasharray="4 4" rx="4"/>
+          <text x="390" y="116" fill="#ff6b7a" font-size="10">中枢 2</text>
+          <path class="ln" d="M30 150 L70 178 L110 162 L150 192 L190 205 L230 222 L270 204 L310 228 L350 196 L380 156 L420 140 L455 166 L470 186 L500 152 L540 126 L580 106 L620 92" stroke="#e0b153"/>
+          <circle id="cbK" cx="470" cy="186" r="5" fill="#2ee6a8" opacity="0"/>
+          <text id="cbT1" x="404" y="214" fill="#2ee6a8" font-size="11" opacity="0">第二次下探的低点（低级别一买）</text>
+          <g id="cbX" opacity="0">
+            <line x1="592" y1="52" x2="612" y2="72" stroke="#ff6b7a" stroke-width="2.5"/>
+            <line x1="612" y1="52" x2="592" y2="72" stroke="#ff6b7a" stroke-width="2.5"/>
+            <text x="622" y="66" fill="#ff6b7a" font-size="11">此时不再用三买</text>
+          </g>
+          <text id="cbT2" x="60" y="272" fill="#ff6b7a" font-size="12" opacity="0">日线已有第二个以上中枢：三买的有效性明显下降</text>
+          <text id="cbT3" x="60" y="292" fill="#7f93a8" font-size="12" opacity="0">改用低级别一买，去抓中枢震荡的低点——尤其是第二次下探</text>
+        </g>
+        <text x="20" y="314" fill="#5d7186" font-size="12">止损距离（示意）：入场点到成本区的距离＝三买失效时你要承受的回撤</text>
+        <text x="60" y="344" fill="#22d3ee" font-size="11">底部中枢三买</text>
+        <rect x="200" y="334" width="560" height="13" rx="6" fill="#1b2736"/>
+        <rect id="cRetA" x="200" y="334" width="96" height="13" rx="6" fill="#22d3ee"/>
+        <text id="cRetAT" x="312" y="345" fill="#22d3ee" font-size="11">约 -8%：跌破 ZG 立刻离场</text>
+        <text x="60" y="380" fill="#ff6b7a" font-size="11">第二中枢之后</text>
+        <rect x="200" y="370" width="560" height="13" rx="6" fill="#1b2736"/>
+        <rect id="cRetB" x="200" y="370" width="360" height="13" rx="6" fill="#ff6b7a"/>
+        <text id="cRetBT" x="576" y="381" fill="#ff6b7a" font-size="11">约 -25%：要跌回成本区才有支撑</text>
+      </svg>
+    </div>
+    <div class="demo-readout" id="readC">同一个「回抽不破 ZG」，出现在底部第一个中枢是有效三买，出现在第二个中枢之后就要换工具——下方对比两者失效时的止损距离。</div>
+  </div>
+</section>
+
+<section class="section" id="ask">
+  <h2>八、留给自己的三道题</h2>
+  <ol class="step-list">
+    <li>如果资金只有十万，「7 + 1」这套还成立吗？哪一部分必须改、哪一部分的<b>原则</b>仍然有效？</li>
+    <li>原文说「最有效的三买是最底部那个中枢产生的」，为什么日线已有两个以上中枢之后就不灵了？请用「离成本区的距离」来解释。</li>
+    <li>假如你已经被动陷入持久战，可以动用的手段有哪三个？（提示：降成本、换标的、退出）</li>
+  </ol>
+  <p>原文最后两段盘面点评还提到「下来的第一波级别太低」，那是对「走势必完美」的一次现场应用，属于当时的个例判断，本页不复述具体标的与点位。</p>
+
+  <div class="lesson-nav">
+    <a href="./wanbei.html">← 技·11：买卖点分析的完备性</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./shichang.html">技·13：市场与人生 →</a>
+  </div>
+</section>
+</main>
+
+<footer class="mfoot">
+  <p>本站为个人学习整理，原文版权归原作者。理性看待，独立判断。</p>
+  <p>© <span id="js-year">2026</span> 缠论学习笔记 · 技术前篇 技·12</p>
+</footer>
+
+<script>
+document.getElementById("js-year").textContent = new Date().getFullYear();
+
+var timers = [], flowTimer = null;
+function clearAll(){
+  timers.forEach(function(t){ clearTimeout(t); });
+  timers = [];
+  if (flowTimer) { clearInterval(flowTimer); flowTimer = null; }
+}
+function setOp(id, v){
+  var e = document.getElementById(id);
+  if (e) e.setAttribute("opacity", v ? "1" : "0");
+}
+window.addEventListener("beforeunload", clearAll);
+
+/* 演示一：一次性砸入 vs 7+1 分批与机动仓流动 */
+(function(){
+  var boxes = ["acBoxA","acBoxB","acBoxC","acBoxD","acBoxE"];
+  var chips = ["acChipA","acChipB","acChipC","acChipD","acChipE"];
+  var amts = [2.0, 1.6, 1.4, 1.2, 0.8];
+  var FULL = 650;
+  var read = document.getElementById("readA");
+  var pxBad = document.getElementById("aPxBad");
+  var pxGood = document.getElementById("aPxGood");
+  var prog = document.getElementById("aProg");
+  var progT = document.getElementById("aProgT");
+  var texts = {
+    bad: "<b>一次性砸入</b>　8 亿一口气打进少数标的：成交价被自己推高，成本上来，意图也暴露。对手可以顺势洗盘，或反手拉高，让你陷入长时间的互相消耗。",
+    good: "<b>7 + 1 分批</b>　7 亿分散到 5 个标的慢慢藏，1 亿留在外面做机动：哪个标的不听话（洗盘、砸盘），就用机动仓出手教训。机动仓不固定在任何一个标的上，规模随盘面在 0.5–1.5 亿之间变化。"
+  };
+  var mode = "good";
+  function setProg(v, txt){
+    prog.setAttribute("width", Math.round(v));
+    progT.textContent = txt;
+  }
+  function setOpV(id, v){ var e = document.getElementById(id); if (e) e.setAttribute("opacity", v); }
+  function show(m){
+    mode = m;
+    setOp("acBad", m === "bad");
+    boxes.forEach(function(id){ setOpV(id, m === "bad" ? "0.22" : "1"); });
+    chips.forEach(function(id){ setOp(id, 0); });
+    if (m === "good") setOp("acChipC", 1);
+    setOp("acT1", m === "good");
+    setOp("acT2", m === "good");
+    setOp("acT3", m === "bad");
+    setOp("acT4", m === "bad");
+    setOp("aPxT1", m === "bad");
+    setOp("aPxT2", m === "good");
+    setOp("aPxBad", m === "bad");
+    setOp("aPxGood", m === "good");
+    pxBad.style.strokeDashoffset = "0";
+    pxGood.style.strokeDashoffset = "0";
+    prog.setAttribute("fill", m === "bad" ? "#ff6b7a" : "#22d3ee");
+    if (m === "bad") setProg(FULL, "已建仓 8 / 8 亿：一次打满，没有机动仓，也没有退路");
+    else setProg(FULL * 7 / 8, "已建仓 7 / 8 亿：1 亿机动留在外面");
+    document.getElementById("ac1").classList.toggle("on", m === "bad");
+    document.getElementById("ac2").classList.toggle("on", m === "good");
+    document.getElementById("ac3").classList.toggle("on", m === "good");
+    document.getElementById("a1").classList.toggle("on", m === "bad");
+    document.getElementById("a2").classList.toggle("on", m === "good");
+    read.innerHTML = texts[m];
+  }
+  document.getElementById("a1").addEventListener("click", function(){ clearAll(); show("bad"); });
+  document.getElementById("a2").addEventListener("click", function(){ clearAll(); show("good"); });
+  document.getElementById("areset").addEventListener("click", function(){ clearAll(); show(mode); });
+  document.getElementById("aplay").addEventListener("click", function(){
+    clearAll();
+    show(mode);
+    boxes.forEach(function(id){ setOpV(id, "1"); });
+    chips.forEach(function(id){ setOp(id, 0); });
+    ["acT1","acT2","acT3","acT4"].forEach(function(id){ setOp(id, 0); });
+    var active = mode === "bad" ? pxBad : pxGood;
+    active.style.strokeDashoffset = "100";
+    setProg(0, "已建仓 0 / 8 亿");
+    setOp("aPxT1", 0);
+    setOp("aPxT2", 0);
+    timers.push(setTimeout(function(){ setOp(mode === "bad" ? "aPxT1" : "aPxT2", 1); }, 1300));
+    timers.push(setTimeout(function(){ active.style.strokeDashoffset = "0"; }, 80));
+    if (mode === "bad") {
+      timers.push(setTimeout(function(){
+        boxes.forEach(function(id){ setOpV(id, "0.22"); });
+        setOp("acT3", 1);
+        setProg(FULL, "已建仓 8 / 8 亿：一次打满，没有机动仓，也没有退路");
+      }, 300));
+      timers.push(setTimeout(function(){ setOp("acT4", 1); }, 1100));
+      return;
+    }
+    timers.push(setTimeout(function(){ setOp("acT1", 1); }, 250));
+    chips.forEach(function(id, k){
+      timers.push(setTimeout(function(){
+        chips.forEach(function(o){ setOp(o, 0); });
+        setOp(id, 1);
+        var sum = 0;
+        for (var j = 0; j <= k; j++) sum += amts[j];
+        setProg(FULL * sum / 8, "已建仓 " + sum.toFixed(1) + " / 8 亿（1 亿机动在外）");
+      }, 1000 + k * 750));
+    });
+    timers.push(setTimeout(function(){
+      setOp("acT2", 1);
+      var i = 0;
+      flowTimer = setInterval(function(){
+        chips.forEach(function(o){ setOp(o, 0); });
+        setOp(chips[i % chips.length], 1);
+        i++;
+      }, 900);
+    }, 1000 + chips.length * 750));
+  });
+  show("good");
+})();
+
+/* 演示二：三类买点的资金暴露度 */
+(function(){
+  var groups = { a: "bA", b: "bB", c: "bC" };
+  var steps = {
+    a: ["baK","baT1","baT2","baT3"],
+    b: ["bbK1","bbK2","bbT1","bbT2"],
+    c: ["bcK","bcT1","bcT2","bcT3"]
+  };
+  var gauge = { a: 240, b: 90, c: 40 };
+  var expTxt = { a: "资金暴露度 24%", b: "资金暴露度 9%", c: "资金暴露度 4%" };
+  var numTxt = {
+    a: "一买：当日成交 4.2 亿，1 亿占 24% —— 等于举牌，谁都看得见",
+    b: "二买：当日成交 11 亿，1 亿占 9% —— 藏得住，但只能慢慢吸",
+    c: "三买：当日成交 26 亿，1 亿只占 4% —— 淹没在突破的放量里"
+  };
+  var numColor = { a: "#ff6b7a", b: "#e0b153", c: "#2ee6a8" };
+  var read = document.getElementById("readB");
+  var texts = {
+    a: "<b>第一类买点</b>　位置最便宜，但成交最显眼：你一进去，所有人都看到这里有大资金，找机会吃你——大资金没有潜伏的空间。",
+    b: "<b>第二类买点</b>　可以进，但只能温柔：慢慢吸、分批接，不能扫货。代价是节奏被拉长。",
+    c: "<b>第三类买点</b>　箭在弦上：突破瞬间本来就有大量成交，突然横插一刀最不显眼。前提是位置低、离庄家成本不远，否则顶不住突然的打压。"
+  };
+  var mode = "a";
+  function show(m){
+    mode = m;
+    Object.keys(groups).forEach(function(k){ setOp(groups[k], k === m); });
+    document.getElementById("bFill").setAttribute("width", gauge[m]);
+    document.getElementById("bFill").setAttribute("fill", numColor[m]);
+    document.getElementById("bExpT").textContent = expTxt[m];
+    var numEl = document.getElementById("bNum");
+    numEl.textContent = numTxt[m];
+    numEl.setAttribute("fill", numColor[m]);
+    steps[m].forEach(function(id){ setOp(id, 1); });
+    document.getElementById("b1").classList.toggle("on", m === "a");
+    document.getElementById("b2").classList.toggle("on", m === "b");
+    document.getElementById("b3").classList.toggle("on", m === "c");
+    read.innerHTML = texts[m];
+  }
+  document.getElementById("b1").addEventListener("click", function(){ clearAll(); show("a"); });
+  document.getElementById("b2").addEventListener("click", function(){ clearAll(); show("b"); });
+  document.getElementById("b3").addEventListener("click", function(){ clearAll(); show("c"); });
+  document.getElementById("bplay").addEventListener("click", function(){
+    clearAll();
+    show(mode);
+    steps[mode].forEach(function(id){ setOp(id, 0); });
+    steps[mode].forEach(function(id, k){
+      timers.push(setTimeout(function(){ setOp(id, 1); }, 250 + k * 800));
+    });
+  });
+  show("a");
+})();
+
+/* 演示三：三买的有效位置 */
+(function(){
+  var read = document.getElementById("readC");
+  var texts = {
+    a: "<b>底部第一个中枢</b>　向上离开中枢后回抽不破 ZG，构成三买。位置离成本区最近，即使之后扩张成更大级别中枢，也不会离得太远。",
+    b: "<b>第二个中枢之后</b>　日线已经有两个以上中枢时，同样的「回抽不破 ZG」不再好用：价格离底部成本区太远，一旦转向回撤空间大。这时改用低级别一买，去抓中枢震荡的低点——尤其第二次下探。"
+  };
+  var steps = { a: ["caK","caT1","caT2"], b: ["cbK","cbT1","cbX","cbT2","cbT3"] };
+  var mode = "a";
+  function dim(id, on){ var e = document.getElementById(id); if (e) e.setAttribute("opacity", on ? "1" : "0.28"); }
+  function show(m){
+    mode = m;
+    setOp("cA", m === "a");
+    setOp("cB", m === "b");
+    dim("cRetA", m === "a"); dim("cRetAT", m === "a");
+    dim("cRetB", m === "b"); dim("cRetBT", m === "b");
+    steps[m].forEach(function(id){ setOp(id, 1); });
+    document.getElementById("c1").classList.toggle("on", m === "a");
+    document.getElementById("c2").classList.toggle("on", m === "b");
+    read.innerHTML = texts[m];
+  }
+  document.getElementById("c1").addEventListener("click", function(){ clearAll(); show("a"); });
+  document.getElementById("c2").addEventListener("click", function(){ clearAll(); show("b"); });
+  document.getElementById("creset").addEventListener("click", function(){ clearAll(); show(mode); });
+  document.getElementById("cplay").addEventListener("click", function(){
+    clearAll();
+    show(mode);
+    steps[mode].forEach(function(id){ setOp(id, 0); });
+    steps[mode].forEach(function(id, k){
+      timers.push(setTimeout(function(){ setOp(id, 1); }, 250 + k * 860));
+    });
+  });
+  show("a");
+})();
+</script>
+<script src="../assets/catalog.js"></script>
+</body>
+</html>

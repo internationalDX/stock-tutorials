@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术前篇 · 技·17：盘整背驰与历史性底部</title>
+<meta name="description" content="《教你炒股票27》导读：背驰不会出现在第一个中枢之后；第一个中枢后的只是盘整背驰（脱离中枢失败而回中枢）；二、三类买点＝三段走势＋第三段破前段极限；万科季线 13/23/17 季度与 MACD 双判据；区间套逐级收缩找大级别转折点（CZSC 精确大转折点寻找程序定理）；超大级别只有一个中枢，于是有类第一类与类第二类买点（600685 2005 三季度 2.21 元）；以及「双次拉回」构成最小级别第三类卖点。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='78' font-size='78'>🌀</text></svg>">
+<link rel="stylesheet" href="../assets/module.css">
+<style>
+  .demo{border:1px solid #22303f;border-radius:14px;background:#0d1522;padding:18px 18px 14px;margin:22px 0}
+  .demo-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .dbtn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid #2b3d52;background:#111c2b;color:#9fb3c8;cursor:pointer;transition:all .2s}
+  .dbtn:hover{border-color:#22d3ee;color:#22d3ee}
+  .dbtn.on{background:#22d3ee14;border-color:#22d3ee;color:#22d3ee}
+  .demo-stage{width:100%;overflow:hidden;border-radius:10px;background:#0a121d;border:1px solid #1b2736}
+  .demo-stage svg{display:block;width:100%;height:auto}
+  .demo-caps{display:grid;gap:6px;margin-top:12px}
+  .cap{font-size:12.5px;line-height:1.7;color:#7f93a8;padding:7px 11px;border-left:2px solid #24344a;background:#0b1420;border-radius:0 6px 6px 0;opacity:.35;transition:opacity .35s,border-color .35s,color .35s}
+  .cap.on{opacity:1;border-left-color:#22d3ee;color:#c7d6e5}
+  .demo-readout{margin-top:11px;font-size:13px;color:#8fa6bb;line-height:1.75;min-height:3.4em;border-top:1px dashed #22303f;padding-top:10px}
+  .demo-readout b{color:#22d3ee}
+  .ln{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+  .card{border:1px solid #22303f;border-radius:12px;padding:14px 16px;background:#0d1522}
+  .card h4{margin:0 0 8px;font-size:14px;color:#c7d6e5}
+  .card p{margin:0;font-size:13px;line-height:1.8;color:#8fa6bb}
+  table.table-wrap{width:100%}
+  .sup{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid #7c5a1e;color:#e0b153;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow"></div>
+<nav class="topnav">
+  <span class="brand">🌀 缠论 · 技·17</span>
+  <div class="links">
+    <a href="#where">第几个中枢</a>
+    <a href="#define">盘整背驰</a>
+    <a href="#three">三段结构</a>
+    <a href="#vanke">万科季线</a>
+    <a href="#nested">区间套</a>
+    <a href="#analog">类一买与类二买</a>
+    <a href="#exam">学历与实盘</a>
+    <a href="#ask">自测</a>
+    <a href="./index.html">缠论目录</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">CHAN LUN · 技术前篇 · 技·17</div>
+  <h1>盘整背驰与历史性底部</h1>
+  <p class="lead">同一个词「背驰」，在第一个中枢之后出现时是<strong>假背驰</strong>——原文称为盘整背驰：一次企图脱离中枢、却力度不足而被拉回的运动。可一旦把它放到<strong>周线以上的级别</strong>，这个「假动作」就成了找历史性大底的工具；再配上一层层收缩的<strong>区间套</strong>，大级别转折点可以被压缩到一个极小的时间范围里。</p>
+  <div class="hero-meta">
+    <span>原文：教你炒股票 27</span>
+    <span>类型：大级别 · 找底方法</span>
+    <span>难度：★★★★☆</span>
+  </div>
+</header>
+
+<main>
+<section class="section" id="where">
+  <h2>一、背驰出现在第几个中枢之后</h2>
+  <p>原文开篇先给了一个统计口径：<b>趋势一定有至少两个同级别中枢</b>；对背驰来说，<b>肯定不会发生在第一个中枢之后，肯定是至少第二个中枢之后</b>。对那种延伸的趋势，很可能在第一百个中枢以后才背驰——「这种情况，一般来说，一百年见不到几次」。</p>
+  <p>第二个中枢后就产生背驰的，占了绝大多数；<b>特别在日线以上的级别，几乎达到 90% 以上</b>，所以日线以上级别的第二个中枢，就要密切注意背驰的出现。小级别（例如 1 分钟）里这个比例要小一点，但也是占大多数；四、五个中枢以后才背驰的，都相当罕见。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>背驰出现在</th><th>性质</th><th>概率</th><th>怎么处理</th></tr></thead>
+      <tbody>
+        <tr><td>第 1 个中枢之后</td><td><b>盘整背驰</b>——不是真正意义上的背驰</td><td>最常见，但小级别里意义不大</td><td>必须结合位置：高位是刀口舔血，低位才可能是二、三类买点</td></tr>
+        <tr><td>第 2 个中枢之后</td><td>趋势背驰（技·14 的 A/B/C）</td><td>日线以上约 90%</td><td>密切注意，按标准背驰的四条件核对</td></tr>
+        <tr><td>第 4、5 个中枢之后</td><td>延伸趋势的末端背驰</td><td>相当罕见</td><td>只能往次级别里找，别在大级别上等</td></tr>
+        <tr><td>第 100 个中枢之后</td><td>理论上成立</td><td>百年一遇</td><td>不作为操作依据</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <strong>与技·14 别混用</strong>　技·14 的四个条件（B 中枢级别最大、A 之前已有中枢、B 把黄白线拉回 0 轴、C 面积小于 A）判的是<strong>趋势背驰</strong>；这一篇的盘整背驰只有两段可比，判据换成「破了前段极限，但 MACD 不创新低」。拿四条件去套第一个中枢，永远套不上。
+  </div>
+</section>
+
+<section class="section" id="define">
+  <h2>二、盘整背驰的严格含义</h2>
+  <p>原文给的定义很干净：<b>如果在第一个中枢就出现背驰，那不会是真正意义上的背驰，只能算是盘整背驰</b>。它真正的技术含义是——<b>一个企图脱离中枢的运动，由于力度有限，被阻止而出现回到中枢里</b>。</p>
+  <p>换句话说，趋势背驰说的是「这段趋势走完了」，盘整背驰说的是「这次出走失败了」。前者指向反转，后者只指向<b>回到中枢</b>。</p>
+  <p>接着原文补了一个后面会反复用到的定义：<b>在某级别的某类型走势，如果构成背驰或盘整背驰，就把这段走势类型称为「某级别的背驰段」</b>。区间套正是靠这个术语串起来的。</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>小级别 + 高位 = 刀口舔血</h4>
+      <p>小级别的盘整背驰意义都不太大，而且必须结合位置。如果是高位，风险更大，往往就是刀口舔血的活动。</p>
+    </div>
+    <div class="card">
+      <h4>低位 = 二、三类买点的来源</h4>
+      <p>多数的第二、三类买点，其实都是由盘整背驰构成的；而多数第一类买点，由趋势的背驰构成。位置一换，同一个形态的用途就翻了过来。</p>
+    </div>
+  </div>
+  <div class="callout info">
+    <strong>易误读</strong>　盘整背驰不是「小一号的背驰」，而是<strong>性质不同的另一件事</strong>：它保证的是「回到中枢」，不保证「趋势结束」。把它当反转信号用，等于把一次假突破当成顶或底。
+  </div>
+</section>
+
+<section class="section" id="three">
+  <h2>三、二、三类买点的结构：三段走势，第三段破前段极限</h2>
+  <p>原文把二、三类买点的走势结构说得很具体：<b>都有一个三段的走势，第三段往往都破点第一段的极限位置，从而形成盘整背驰</b>。</p>
+  <p>这里有一个极其重要的限定：<b>是把第一、三段看成两个走势类型之间的比较</b>，这和趋势背驰里的情况有点不同——<b>这两个走势类型是否一定是趋势，都问题不大，两个盘整在盘整背驰中也是可以比较力度的</b>。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>对比项</th><th>趋势背驰（技·14）</th><th>盘整背驰（本讲）</th></tr></thead>
+      <tbody>
+        <tr><td>发生在</td><td>第二个中枢之后</td><td>第一个中枢之后（脱离尝试失败）</td></tr>
+        <tr><td>比较什么</td><td>A 段与 C 段（含中间的 B 中枢）</td><td>第一段与第三段两个<b>走势类型</b></td></tr>
+        <tr><td>前提</td><td>B 中枢级别最大、A 之前已有中枢</td><td>两段是否趋势都无所谓，两个盘整也能比</td></tr>
+        <tr><td>结论</td><td>趋势结束，转向</td><td>回到中枢；低位时可当二、三类买点</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <strong>「三段」不是「三笔」</strong>　比较的是两个<strong>走势类型</strong>的力度（看 MACD 面积与黄白线高度），不是两段价格的涨跌幅。用幅度去比，会把一个横盘中枢当成一段走势。
+  </div>
+</section>
+<section class="section" id="vanke">
+  <h2>四、万科季线：13、23、17 与一个铁底</h2>
+  <p>原文用当时最出名的大牛股举例：万科（000002）。它的历史大底，学过这套理论之后「是谁都可以发现的」——看季线图，也就是<b>三个月当成一根 K 线</b>的图。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>段</th><th>区间</th><th>走势</th><th>幅度与时长</th></tr></thead>
+      <tbody>
+        <tr><td>第一段</td><td>1993 一季度 36.7 元 → 1996 一季度 3.2 元</td><td>单边下跌</td><td>−33.5 元（≈神奇数字 34），13 个季度</td></tr>
+        <tr><td>第二段</td><td>1996 一季度 → 2001 三季度 15.99 元</td><td>典型三角形（中枢的第二段出现三角形很常见）</td><td>23 个季度（与 21 相差不大）</td></tr>
+        <tr><td>第三段</td><td>2001 三季度 → 2005 三季度 3.12 元</td><td>下跌并跌破第一段的低点 3.2 元</td><td>−12.87 元（≈13），17 个季度（34 的一半）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>原文顺手做了一次数字推演：13 的下一个神奇数字是 21，加上前面那个 17，都不可能是第三段的跌幅，所以「站在这种角度，万科的 2.99 元附近就是铁底了」。但它紧接着自己把这条路否掉了——<b>这种数字分析意义不大</b>。</p>
+  <p>真正可用的是 MACD：第三段跌破了第一段的 3.2 元，<b>但 MACD 出现了标准的背驰形态</b>——回抽 0 轴的黄白线再次下跌不创新低，同时柱子的面积明显小于第一段。「一般来说，只要其中一个符合就可以是一个背驰的信号，两个都满足就更标准了」。所以从季度图就能看出：万科一旦跌破 3.2 元，背驰信号就已经发出。</p>
+  <p><span class="sup">本站补充</span>把这段做成一张可勾选的清单：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>判据</th><th>本案例</th><th>地位</th></tr></thead>
+      <tbody>
+        <tr><td>价格跌破前一段的极限位置</td><td>第三段跌到 3.12，跌破 3.2</td><td><b>前提</b>，缺这条就不叫盘整背驰</td></tr>
+        <tr><td>绿柱面积明显小于前一段</td><td>第三段柱高约为第一段的三分之一</td><td>满足其一即可</td></tr>
+        <tr><td>黄白线回抽 0 轴后再跌不创新低</td><td>黄白线最深点明显浅于第一段</td><td>满足其一即可，与上一条都满足则更标准</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout info">
+    <strong>不同资金，用法不同</strong>　光看季度线不可能找到精确买点，但对大资金已经足够——建仓本来就可以越跌越买，只要知道其后是一个<strong>季度级别的行情</strong>。对小资金这太浪费时间，所以精确买点要往下找：月线、周线、日线、30 分钟一直找下去；技术过关的话，甚至可以现场指出「就在这 1 分钟」。
+  </div>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="pzb1">只看价格</button>
+      <button class="dbtn" id="pzb2">配合 MACD</button>
+      <button class="dbtn" id="pzplay">逐步播放</button>
+      <button class="dbtn" id="pzreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg id="pzSvg" viewBox="0 0 840 430" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="24" fill="#5d7186" font-size="12">万科季线（1993—2005）：三段，一段比一段低</text>
+        <line x1="40" y1="190" x2="700" y2="190" stroke="#2b3d52" stroke-dasharray="5 4"/>
+        <text x="704" y="187" fill="#5d7186" font-size="11">前低 3.2 元</text>
+        <g id="pzP1">
+          <path class="ln" d="M60 62 L200 190" stroke="#2ee6a8"/>
+          <text x="64" y="50" fill="#9fb3c8" font-size="11">① 36.7 → 3.2　−33.5 元（≈34），13 季度</text>
+        </g>
+        <g id="pzP2">
+          <path class="ln" d="M200 190 L246 118 L286 158 L330 116 L372 104 L402 112" stroke="#ff6b7a"/>
+          <text x="248" y="100" fill="#9fb3c8" font-size="11">② 三角形，23 季度（≈21）</text>
+        </g>
+        <g id="pzP3">
+          <path class="ln" d="M402 112 L458 168 L504 198" stroke="#2ee6a8"/>
+          <text x="466" y="126" fill="#9fb3c8" font-size="11">③ −12.87 元（≈13），17 季度</text>
+          <circle cx="504" cy="198" r="4" fill="#ff6b7a"/>
+          <text x="516" y="212" fill="#ff6b7a" font-size="11">3.12：跌破前低</text>
+        </g>
+        <text id="pzT1" x="40" y="252" fill="#ff6b7a" font-size="12" opacity="0">只看价格：一段比一段低，看不出任何见底信号</text>
+        <g id="pzM1" opacity="0">
+          <text x="40" y="238" fill="#5d7186" font-size="11">MACD（季线）</text>
+          <line x1="40" y1="272" x2="800" y2="272" stroke="#2b3d52"/>
+          <text x="764" y="266" fill="#5d7186" font-size="10">0 轴</text>
+          <rect x="70" y="272" width="16" height="48" fill="#2ee6a888"/>
+          <rect x="92" y="272" width="16" height="58" fill="#2ee6a888"/>
+          <rect x="114" y="272" width="16" height="64" fill="#2ee6a888"/>
+          <rect x="136" y="272" width="16" height="52" fill="#2ee6a888"/>
+          <rect x="158" y="272" width="16" height="44" fill="#2ee6a888"/>
+          <text x="64" y="356" fill="#9fb3c8" font-size="11">第一段：柱子又长又密</text>
+        </g>
+        <g id="pzM2" opacity="0">
+          <rect x="430" y="272" width="16" height="22" fill="#2ee6a8"/>
+          <rect x="452" y="272" width="16" height="26" fill="#2ee6a8"/>
+          <rect x="474" y="272" width="16" height="20" fill="#2ee6a8"/>
+          <rect x="496" y="272" width="16" height="14" fill="#2ee6a8"/>
+          <text x="424" y="314" fill="#9fb3c8" font-size="11">第三段：柱子明显更小</text>
+        </g>
+        <g id="pzM3" opacity="0">
+          <polyline fill="none" stroke="#e0b153" stroke-width="1.8" points="70,286 92,306 114,318 136,326 158,320 180,324 196,318 220,300 248,284 276,276 304,272 332,276 360,280 388,274 410,282 432,292 454,300 476,296 498,300 516,298"/>
+          <text x="540" y="292" fill="#e0b153" font-size="11">回抽 0 轴后再跌：不创新低</text>
+        </g>
+        <text id="pzT2" x="40" y="392" fill="#2ee6a8" font-size="12" opacity="0">价格创新低 + 柱子更小 + 黄白线不创新低 → 标准盘整背驰成立</text>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap on" id="pzc1">只看价格：三段一段比一段低，跌到 3.12 仍在创新低——纯价格给不出任何底的证据。</div>
+      <div class="cap" id="pzc2">配合 MACD：价格创了新低，但绿柱面积与黄白线的最深点都没跟上，这就是盘整背驰。</div>
+    </div>
+    <div class="demo-readout" id="readZ">切换两种看法：<b>价格负责告诉你创了新低，MACD 负责告诉你力度没跟上</b>。两条判据满足其一即可。</div>
+  </div>
+</section>
+
+<section class="section" id="nested">
+  <h2>五、区间套：一路收到 1 分钟</h2>
+  <p>「往下找」并不是凭感觉换周期。原文用高等数学里的<b>区间套定理</b>做类比：以万科为例，季度图上的第三段，在月线上可以找到针对月线最后中枢的背驰段，而<b>这个背驰段一定落在季度线的背驰段里，而且区间比它小</b>。</p>
+  <p>把这个过程从月线延伸到周线、日线、30 分钟、5 分钟、1 分钟，甚至每笔成交，区间不断缩小。理论上甚至可以说出「就这一笔是万科历史底部的最后一笔成交」——当然，<b>级别不是无限可分的</b>，理论上并不能证明出现像极限那样的点状情况，但用它确认一个十分精确的底部区间，是不难的。</p>
+  <div class="callout info">
+    <strong>CZSC 精确大转折点寻找程序定理</strong>　某大级别的转折点，可以通过不同级别背驰段的逐级收缩范围而确定。具体做法：先找到它的背驰段，再在次级别图里找出相应背驰段在次级别里的背驰段，把过程反复进行下去直到最低级别；转折点就在该级别背驰段确定的范围内。如果最低级别可以达到每笔成交，理论上大级别的转折点可以精确到笔的背驰，甚至就是唯一的一笔。
+  </div>
+  <p>原文还留了一句自嘲：十几年前发现这个定理时有个坏毛病，总想在操作上也精确到笔，为此发明了不少古怪的看盘方法，「不过这些其实都意义不大」——<b>1 分钟的背驰段一般就是以分钟计的事情，对大级别的转折点已经足够精确，对大资金基本没什么用处</b>。</p>
+  <p>它给的参考样本：600640、000001、000006、000009、000012、600643 的季度图（只有特别老的股票才用得上季度图）；月线图看 600663，是一个标准例子。</p>
+  <div class="callout warn">
+    <strong>区间套给的是「区间」，不是「点位」</strong>　级别越小，噪音越多；把下限压到 1 分钟就够了。「精确到唯一的一笔」只满足强迫症，并不会提高胜率。
+  </div>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn" id="qtplay">逐级收缩</button>
+      <button class="dbtn" id="qtreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 360" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="24" fill="#5d7186" font-size="12">每一级的背驰段，都落在上一级背驰段之内，范围越来越小</text>
+        <line x1="150" y1="50" x2="150" y2="310" stroke="#2b3d52"/>
+        <text x="150" y="42" fill="#5d7186" font-size="11" text-anchor="middle">价格</text>
+        <line x1="150" y1="70" x2="240" y2="70" stroke="#2b3d52" stroke-dasharray="4 4" opacity=".6"/>
+        <line x1="150" y1="290" x2="240" y2="290" stroke="#2b3d52" stroke-dasharray="4 4" opacity=".6"/>
+        <g id="qt1" opacity="0">
+          <line x1="240" y1="70" x2="240" y2="290" stroke="#e0b153" stroke-width="2.4"/>
+          <line x1="226" y1="70" x2="254" y2="70" stroke="#e0b153" stroke-width="2.4"/>
+          <line x1="226" y1="290" x2="254" y2="290" stroke="#e0b153" stroke-width="2.4"/>
+          <text x="240" y="62" fill="#e0b153" font-size="11" text-anchor="middle">季度</text>
+        </g>
+        <g id="qt2" opacity="0">
+          <line x1="320" y1="120" x2="320" y2="262" stroke="#e0b153" stroke-width="2.4"/>
+          <line x1="306" y1="120" x2="334" y2="120" stroke="#e0b153" stroke-width="2.4"/>
+          <line x1="306" y1="262" x2="334" y2="262" stroke="#e0b153" stroke-width="2.4"/>
+          <text x="320" y="112" fill="#e0b153" font-size="11" text-anchor="middle">月线</text>
+        </g>
+        <g id="qt3" opacity="0">
+          <line x1="400" y1="152" x2="400" y2="246" stroke="#e0b153" stroke-width="2.4"/>
+          <line x1="386" y1="152" x2="414" y2="152" stroke="#e0b153" stroke-width="2.4"/>
+          <line x1="386" y1="246" x2="414" y2="246" stroke="#e0b153" stroke-width="2.4"/>
+          <text x="400" y="144" fill="#e0b153" font-size="11" text-anchor="middle">周线</text>
+        </g>
+        <g id="qt4" opacity="0">
+          <line x1="480" y1="176" x2="480" y2="232" stroke="#22d3ee" stroke-width="2.4"/>
+          <line x1="466" y1="176" x2="494" y2="176" stroke="#22d3ee" stroke-width="2.4"/>
+          <line x1="466" y1="232" x2="494" y2="232" stroke="#22d3ee" stroke-width="2.4"/>
+          <text x="480" y="168" fill="#22d3ee" font-size="11" text-anchor="middle">日线</text>
+        </g>
+        <g id="qt5" opacity="0">
+          <line x1="560" y1="192" x2="560" y2="220" stroke="#22d3ee" stroke-width="2.4"/>
+          <line x1="546" y1="192" x2="574" y2="192" stroke="#22d3ee" stroke-width="2.4"/>
+          <line x1="546" y1="220" x2="574" y2="220" stroke="#22d3ee" stroke-width="2.4"/>
+          <text x="560" y="184" fill="#22d3ee" font-size="11" text-anchor="middle">30 分钟</text>
+        </g>
+        <g id="qt6" opacity="0">
+          <line x1="640" y1="201" x2="640" y2="211" stroke="#2ee6a8" stroke-width="3"/>
+          <line x1="624" y1="201" x2="656" y2="201" stroke="#2ee6a8" stroke-width="2.4"/>
+          <line x1="624" y1="211" x2="656" y2="211" stroke="#2ee6a8" stroke-width="2.4"/>
+          <text x="640" y="193" fill="#2ee6a8" font-size="11" text-anchor="middle">1 分钟</text>
+          <text x="668" y="212" fill="#2ee6a8" font-size="11">转折点就落在这里</text>
+        </g>
+        <text id="qtT" x="40" y="338" fill="#c7d6e5" font-size="12" opacity="0">不必预测点位：一级级收下来，大级别转折点自己会缩成一个小格子</text>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap on" id="qtc1">先定季度线的背驰段：这是最粗的一层范围，也是唯一需要判断「大方向」的地方。</div>
+      <div class="cap" id="qtc2">月线、周线只做一件事——在上一级的范围里，找更小的背驰段。</div>
+      <div class="cap" id="qtc3">日线、30 分钟、1 分钟把范围收到分钟级；再往下收益极小，1 分钟就是常用的下限。</div>
+    </div>
+    <div class="demo-readout" id="readQ">点「逐级收缩」：<b>每一级都以上一级为边界</b>，这就是区间套——不是换周期猜，而是层层套娃。</div>
+  </div>
+</section>
+<section class="section" id="analog">
+  <h2>六、类第一类买点与类第二类买点</h2>
+  <p>第一类买点<b>肯定是趋势背驰构成的</b>，这一点没有例外。而盘整背驰构成的买点，在小级别里意义不大，所以原文说「以前也没专门当成一种买点」；但在大级别里，它构成了一个类似第一类买点的买点。</p>
+  <p>依据是一句很反直觉的话：<b>在超大级别里，往往不会形成一个明显的趋势</b>——「站在最大的级别看，所有股票都只有一个中枢」。所以站在大级别里，绝大多数的股票其实都是一个盘整，这时候就必须用到这个「因为盘整背驰而形成的类第一类买点」。<b>这个级别，至少应该是周线以上。</b></p>
+  <p>同理，大级别里如果不出现新低，也可以构成类似第二类买点的买点：MACD 上显示出类似背驰时的表现——<b>黄白线回拉 0 轴上下，而后一根柱子的面积小于前一根</b>。典型的例子是季度图上的 600685，2005 年三季度的 2.21 元；这个 2.21 元相应区间的寻找，同样是用上面逐级往下找背驰段的方法。</p>
+  <div class="callout info">
+    <strong>与技·11 的完备性对齐</strong>　这不是第四类买点，完备性并没有被打破。它仍然是某级别的一买或二买，只是「构成方式」从趋势背驰换成了盘整背驰——同一位置、同一用途，换了一种生成路径。
+  </div>
+
+  <div class="demo">
+    <div class="demo-toolbar">
+      <button class="dbtn on" id="clb1">第三段破前低：类一买</button>
+      <button class="dbtn" id="clb2">第三段不破前低：类二买</button>
+      <button class="dbtn" id="clplay">逐步播放</button>
+      <button class="dbtn" id="clreset">重置</button>
+    </div>
+    <div class="demo-stage">
+      <svg viewBox="0 0 840 340" preserveAspectRatio="xMidYMid meet">
+        <text x="20" y="24" fill="#5d7186" font-size="12">两种「类买点」只差一件事：第三段破不破前低</text>
+        <line x1="40" y1="140" x2="560" y2="140" stroke="#2b3d52" stroke-dasharray="5 4"/>
+        <text x="566" y="137" fill="#5d7186" font-size="11">前低</text>
+        <path class="ln" d="M60 60 L180 140" stroke="#2ee6a8"/>
+        <path class="ln" d="M180 140 L240 96 L300 124 L360 92 L412 100" stroke="#ff6b7a"/>
+        <line x1="40" y1="248" x2="560" y2="248" stroke="#2b3d52"/>
+        <text x="564" y="244" fill="#5d7186" font-size="10">0 轴</text>
+        <rect x="70" y="248" width="18" height="40" fill="#2ee6a888"/>
+        <rect x="100" y="248" width="18" height="50" fill="#2ee6a888"/>
+        <rect x="130" y="248" width="18" height="56" fill="#2ee6a888"/>
+        <rect x="160" y="248" width="18" height="42" fill="#2ee6a888"/>
+        <rect x="440" y="248" width="18" height="20" fill="#2ee6a8"/>
+        <rect x="468" y="248" width="18" height="24" fill="#2ee6a8"/>
+        <rect x="496" y="248" width="18" height="16" fill="#2ee6a8"/>
+        <polyline fill="none" stroke="#e0b153" stroke-width="1.8" points="70,258 92,272 114,282 136,290 158,286 178,290 200,272 230,256 260,248 290,252 320,248 350,244 380,248 405,252 430,262 458,274 486,278 514,274"/>
+        <g id="clA1" opacity="0">
+          <path class="ln" d="M412 100 L470 156 L520 176" stroke="#2ee6a8"/>
+          <circle cx="520" cy="176" r="4" fill="#ff6b7a"/>
+        </g>
+        <text id="clA2" x="470" y="76" fill="#ff6b7a" font-size="11" opacity="0">第三段跌破前低 → 与第一段比力度，MACD 不创新低</text>
+        <text id="clAT" x="40" y="320" fill="#ff6b7a" font-size="12" opacity="0">类第一类买点：价格创新低、指标不创新低；至少周线以上才用</text>
+        <g id="clB1" opacity="0">
+          <path class="ln" d="M412 100 L470 122 L520 112" stroke="#2ee6a8"/>
+          <circle cx="470" cy="122" r="4" fill="#22d3ee"/>
+        </g>
+        <text id="clB2" x="470" y="76" fill="#22d3ee" font-size="11" opacity="0">第三段不再创新低 → 黄白线回拉 0 轴、后柱面积更小</text>
+        <text id="clBT" x="40" y="320" fill="#22d3ee" font-size="12" opacity="0">类第二类买点：不破前低也能买；例 600685 季度图 2005 三季度 2.21 元</text>
+      </svg>
+    </div>
+    <div class="demo-caps">
+      <div class="cap on" id="clc1">第三段破前低：与第一段比，MACD 绿柱更小、黄白线不创新低 → 类第一类买点。</div>
+      <div class="cap" id="clc2">第三段不破前低：黄白线回拉 0 轴上下、后柱面积更小 → 类第二类买点。</div>
+    </div>
+    <div class="demo-readout" id="readC">两种买点的 MACD 表现几乎一样，<b>区别只在价格那一笔：破不破前低</b>。所以先看价格，再用指标确认力度。</div>
+  </div>
+
+  <div class="callout warn">
+    <strong>「类」字是关键词</strong>　它不是一买、二买本身，只是「同一位置、同一用途」。差别在于它后面<strong>没有一段趋势可以依靠</strong>，所以必须放在周线以上的级别，也不能指望「一个背驰就反转」。这与技·15「日线 MACD 回抽 0 轴只是至少该级别」是同一个逻辑：级别越大，中枢越少，趋势越难成形。
+  </div>
+</section>
+
+<section class="section" id="exam">
+  <h2>七、学历标准与一段现场解盘</h2>
+  <p>这一篇末尾附了一份「学历标准」，其实是三句自查题：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>学历</th><th>要求</th></tr></thead>
+      <tbody>
+        <tr><td>幼儿园毕业</td><td>精通找出各级别中枢</td></tr>
+        <tr><td>学前班毕业</td><td>精通分别中枢的新生、延伸、扩展</td></tr>
+        <tr><td>小学毕业</td><td>精通分辨盘整背驰与背驰，<b>躲过盘整背驰转化为第三类买卖点</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>「躲过盘整背驰转化为第三类买卖点」，说的就是技·14 的三种结局：盘整背驰之后向上突破且不再回到中枢，那就不是背驰，而是<b>第三类买点</b>。分不清这两件事，会把一个刚起步的走势当成到头的走势卖掉。</p>
+  <p>随后是一段即时解盘（2007-01-26 16:06），正好当练习看：昨天 13:40 开始的下跌，把 MACD 黄白线带到 0 轴之下并远远离开；今天 9:30 黄白线与柱子同时最低；随后三波反抽到 9:50 结束，第三波很弱，但黄白线已经重新拉回 0 轴附近；其后第二轮下跌一直到 10:57，<b>和上一轮比 MACD 没创新低</b>，于是引起标准背驰。</p>
+  <p>它在 10:17 还点了一个细节：<b>此时 MACD 更靠近 0 轴，这叫「双次拉回」</b>。一般双次拉回都上不去，一定有再次下跌；而这种「双次来回的第二次」，往往就是下跌中的第一个中枢——特别是在跌破前面中枢之后，它刚好构成一个<b>标准的最小级别的第三类卖点</b>。</p>
+  <div class="callout info">
+    <strong>转写说明</strong>　原文后面还接着 1 月 30 日至 2 月 6 日的几段大盘点评（5 分钟背驰引发调整、2720 阻力、周线中枢震荡、按短线背驰找买卖点）。那是当时的即时判断，本页只保留与「盘整背驰／背驰段／双次拉回」直接有关的判断句，点位与日期不作为教学结论。
+  </div>
+</section>
+
+<section class="section" id="ask">
+  <h2>八、留给自己的三道题</h2>
+  <ol class="step-list">
+    <li>打开一只票的周线或季线：它现在处在第几个中枢之后？如果只有第一个中枢，你看到的是背驰，还是盘整背驰？</li>
+    <li>找一段「第三段破前段极限」的走势，只用 MACD 回答两问：绿柱面积是否明显更小？黄白线是否不创新低？两问答案冲突时，你按哪一条？</li>
+    <li>用区间套的思路，把上周的一笔交易从日线收到 30 分钟、5 分钟：转折点真正落在哪个区间里？你的买卖点离那个区间差了几级？</li>
+  </ol>
+  <p>这一篇的方法只对大级别有效：<b>级别越大，中枢越少，趋势越难成形</b>，于是盘整背驰就从「假信号」变成了「找底工具」。同一件事，在 1 分钟上是刀口舔血，在季线上是历史性大底。</p>
+
+  <div class="lesson-nav">
+    <a href="./fengxian.html">← 技·16：市场风险如何回避</a>
+    <a href="./index.html">缠论目录</a>
+    <a href="./jijin.html">技·18：下一目标：摧毁基金 →</a>
+  </div>
+</section>
+</main>
+
+<footer class="mfoot">
+  <p>本站为个人学习整理，原文版权归原作者。理性看待，独立判断。</p>
+  <p>© <span id="js-year">2026</span> 缠论学习笔记 · 技术前篇 技·17</p>
+</footer>
+
+<script>
+document.getElementById("js-year").textContent = new Date().getFullYear();
+
+var timers = [];
+function clearAll(){
+  timers.forEach(function(t){ clearTimeout(t); });
+  timers = [];
+}
+function setOp(id, v){
+  var e = document.getElementById(id);
+  if (e) e.setAttribute("opacity", v ? "1" : "0");
+}
+function setList(ids, v){ ids.forEach(function(id){ setOp(id, v); }); }
+window.addEventListener("beforeunload", clearAll);
+
+/* 演示一：只看价格 / 配合 MACD */
+(function(){
+  var read = document.getElementById("readZ");
+  var steps = {
+    price: ["pzP1","pzP2","pzP3","pzT1"],
+    macd: ["pzP1","pzP2","pzP3","pzM1","pzM2","pzM3","pzT2"]
+  };
+  var texts = {
+    price: "<b>只看价格</b>　三段一段比一段低，最后还创了新低。价格本身从不告诉你「力度」这件事。",
+    macd: "<b>配合 MACD</b>　价格创新低，绿柱面积却只有第一段的三分之一，黄白线的最深点也没跟上——标准盘整背驰。"
+  };
+  var mode = "price";
+  function show(m){
+    mode = m;
+    document.getElementById("pzSvg").setAttribute("viewBox", m === "price" ? "0 0 840 286" : "0 0 840 430");
+    steps.price.concat(steps.macd).forEach(function(id){ setOp(id, 0); });
+    steps[m].forEach(function(id){ setOp(id, 1); });
+    document.getElementById("pzb1").classList.toggle("on", m === "price");
+    document.getElementById("pzb2").classList.toggle("on", m === "macd");
+    document.getElementById("pzc1").classList.toggle("on", m === "price");
+    document.getElementById("pzc2").classList.toggle("on", m === "macd");
+    read.innerHTML = texts[m];
+  }
+  document.getElementById("pzb1").addEventListener("click", function(){ clearAll(); show("price"); });
+  document.getElementById("pzb2").addEventListener("click", function(){ clearAll(); show("macd"); });
+  document.getElementById("pzreset").addEventListener("click", function(){ clearAll(); show(mode); });
+  document.getElementById("pzplay").addEventListener("click", function(){
+    clearAll();
+    show(mode);
+    steps[mode].forEach(function(id){ setOp(id, 0); });
+    steps[mode].forEach(function(id, k){
+      timers.push(setTimeout(function(){ setOp(id, 1); }, 250 + k * 620));
+    });
+  });
+  show("price");
+})();
+
+/* 演示二：区间套逐级收缩 */
+(function(){
+  var read = document.getElementById("readQ");
+  var bars = ["qt1","qt2","qt3","qt4","qt5","qt6"];
+  var caps = ["qtc1","qtc2","qtc3"];
+  function setCaps(n){ caps.forEach(function(id, i){ document.getElementById(id).classList.toggle("on", i < n); }); }
+  function settled(){
+    setList(bars.concat(["qtT"]), 1);
+    setCaps(3);
+    read.innerHTML = "<b>六级收缩</b>　季度 → 月 → 周 → 日 → 30 分钟 → 1 分钟，每一级都在上一级里再切一刀，最后只留下一个小格子。";
+  }
+  document.getElementById("qtreset").addEventListener("click", function(){ clearAll(); settled(); });
+  document.getElementById("qtplay").addEventListener("click", function(){
+    clearAll();
+    settled();
+    setList(bars.concat(["qtT"]), 0);
+    setCaps(0);
+    bars.forEach(function(id, k){
+      timers.push(setTimeout(function(){
+        setOp(id, 1);
+        if (k === 0) setCaps(1);
+        if (k === 2) setCaps(2);
+        if (k === 5) setCaps(3);
+      }, 300 + k * 620));
+    });
+    timers.push(setTimeout(function(){
+      setOp("qtT", 1);
+      read.innerHTML = "<b>收缩完成</b>　转折点不必预测——它自己缩成了一个小格子；再往下压到笔，收益已经可以忽略。";
+    }, 300 + 6 * 620));
+  });
+  settled();
+})();
+
+/* 演示三：类一买 / 类二买 */
+(function(){
+  var read = document.getElementById("readC");
+  var steps = {
+    one: ["clA1","clA2","clAT"],
+    two: ["clB1","clB2","clBT"]
+  };
+  var texts = {
+    one: "<b>破前低</b>　第三段跌破前低，但与第一段比，绿柱更小、黄白线不创新低 → 类第一类买点（周线以上）。",
+    two: "<b>不破前低</b>　第三段没有创新低，黄白线回拉 0 轴上下、后柱面积更小 → 类第二类买点。"
+  };
+  var mode = "one";
+  function show(m){
+    mode = m;
+    steps.one.concat(steps.two).forEach(function(id){ setOp(id, 0); });
+    steps[m].forEach(function(id){ setOp(id, 1); });
+    document.getElementById("clb1").classList.toggle("on", m === "one");
+    document.getElementById("clb2").classList.toggle("on", m === "two");
+    document.getElementById("clc1").classList.toggle("on", m === "one");
+    document.getElementById("clc2").classList.toggle("on", m === "two");
+    read.innerHTML = texts[m];
+  }
+  document.getElementById("clb1").addEventListener("click", function(){ clearAll(); show("one"); });
+  document.getElementById("clb2").addEventListener("click", function(){ clearAll(); show("two"); });
+  document.getElementById("clreset").addEventListener("click", function(){ clearAll(); show(mode); });
+  document.getElementById("clplay").addEventListener("click", function(){
+    clearAll();
+    show(mode);
+    steps[mode].forEach(function(id){ setOp(id, 0); });
+    steps[mode].forEach(function(id, k){
+      timers.push(setTimeout(function(){ setOp(id, 1); }, 250 + k * 700));
+    });
+  });
+  show("one");
+})();
+</script>
+<script src="../assets/catalog.js"></script>
+</body>
+</html>
